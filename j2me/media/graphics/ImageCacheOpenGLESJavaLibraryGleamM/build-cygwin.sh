@@ -11,6 +11,10 @@
 set -uo pipefail
 
 export PATH="/usr/local/bin:/usr/bin:/bin:$PATH"
+# gleam check runs escript (Erlang target): under Git Bash (MSYS) the Erlang bin folder is not on PATH like it is in Cygwin
+if ! command -v escript > /dev/null 2>&1 && [ -d "$(cygpath -u 'C:/Erlang_OTP/bin')" ]; then
+    export PATH="$PATH:$(cygpath -u 'C:/Erlang_OTP/bin')"
+fi
 
 source_dir="$(cygpath -u "$1")"
 output_dir="$(cygpath -u "$2")"

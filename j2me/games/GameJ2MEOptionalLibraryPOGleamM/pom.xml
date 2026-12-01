@@ -63,7 +63,7 @@
         <module>../../../../workgleam/j2me/media/graphics/FormJSEJavaLibraryGleamM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryGleamM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryGleamM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryGleamM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryGleamM</module>-->
 
