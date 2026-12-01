@@ -268,7 +268,7 @@ fn c1_class() -> jr.Class {
         [#("moveForSmallScreen", jr.JBool(False)), #("updateMyFontProcessor", jr.JNull), #("myFontProcessor", jr.JNull), #("processor", jr.JNull), #("preItemIndexDx", jr.JNull), #("dx", jr.JInt(0)), #("dy", jr.JInt(0)), #("maxWidth", jr.JInt(0))],
         [],
         [
-            jr.Method("init_2", ["Rectangle", "FormType"], False, c1_m10__init), 
+            jr.Method("init_2", ["GameRectangle", "FormType"], False, c1_m10__init), 
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m11__updatemeasurement), 
             jr.Method("processTempHorizontalForm_0", [], False, c1_m12__processtemphorizontalform), 
             jr.Method("processHorizontalForm_0", [], False, c1_m13__processhorizontalform), 

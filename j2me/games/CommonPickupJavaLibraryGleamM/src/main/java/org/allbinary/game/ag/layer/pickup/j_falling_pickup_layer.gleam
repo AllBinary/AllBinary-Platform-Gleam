@@ -28,7 +28,7 @@ fn c1_m4__implmentstickableinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_remote_info] = jargs
-        jr.super_init("PickupLayer", this, [jr.get_static("FallingPickupLayer", "NAME"), l_remote_info, jr.JInt(0), jr.get_static("CountedPickedUpLayerInterfaceFactory", "NULL_COUNTED_PICKUP_LAYER_FACTORY"), jr.call(jr.call_static("NullAnimationFactory", "getFactoryInstance_0", []), "getInstance_1", [jr.JInt(0)]), jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]), jr.call_static("ViewPosition", "getInstanceD_0", [])])
+        jr.super_init("PickupLayer", this, [jr.get_static("FallingPickupLayer", "NAME"), l_remote_info, jr.JInt(0), jr.get_static("CountedPickedUpLayerInterfaceFactory", "NULL_COUNTED_PICKUP_LAYER_FACTORY"), jr.call(jr.call_static("NullAnimationFactory", "getFactoryInstance_0", []), "getInstance_1", [jr.JInt(0)]), jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]), jr.call_static("ViewPosition", "getInstanceD_0", [])])
         c1_jfields(this)
     this
 }

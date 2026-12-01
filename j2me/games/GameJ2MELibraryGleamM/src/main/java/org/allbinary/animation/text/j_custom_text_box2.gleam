@@ -36,7 +36,7 @@ fn c1_class() -> jr.Class {
         [],
         [],
         [
-            jr.Method("jinit_8", ["CommandListener", "String", "String", "int", "int", "Font", "BasicColor", "BasicColor"], False, c1_jinit1)],
+            jr.Method("jinit_8", ["CommandListener", "String", "String", "int", "int", "MidpFont", "BasicColor", "BasicColor"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,
     )

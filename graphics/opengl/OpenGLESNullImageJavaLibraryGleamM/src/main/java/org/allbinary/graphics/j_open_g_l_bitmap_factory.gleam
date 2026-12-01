@@ -58,7 +58,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
             jr.Method("createBitmap_3", ["int", "int", "OpenGLBitmapConfig"], False, c1_m4__createbitmap), 
             jr.Method("decodeStream_1", ["InputStream"], False, c1_m5__decodestream), 
-            jr.Method("createBitmap_1", ["Image"], False, c1_m6__createbitmap), 
+            jr.Method("createBitmap_1", ["MidpImage"], False, c1_m6__createbitmap), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

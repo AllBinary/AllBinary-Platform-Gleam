@@ -51,7 +51,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("getInstance_1", ["int"], False, c1_m4__getinstance), 
             jr.Method("getInstanceAnimation_1", ["Animation"], False, c1_m5__getinstanceanimation), 
-            jr.Method("jinit_5", ["Image", "BasicColorArr", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit3)],
+            jr.Method("jinit_5", ["MidpImage", "BasicColorArr", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

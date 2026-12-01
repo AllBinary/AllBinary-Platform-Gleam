@@ -668,7 +668,7 @@ fn c1_m42__updatefullscreen(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_main_feature_factory = jr.call_static("MainFeatureFactory", "getInstance_0", [])
         let l_is_full_screen = jr.call(jr.get_field(this, "features"), "isFeature_1", [jr.get_field(l_main_feature_factory, "FULL_SCREEN")])
         let l_displayable = jr.call(jr.call_inherited(this, "GameMidlet", "getDisplay_0", []), "getCurrent_0", [])
-        case jr.truth(jr.instance_of(l_displayable, "Canvas")) {
+        case jr.truth(jr.instance_of(l_displayable, "MidpCanvas")) {
             True -> {
             let l_canvas = l_displayable
             jr.call(l_canvas, "setFullScreenMode_1", [l_is_full_screen])
@@ -710,7 +710,7 @@ fn c1_m48__createhighscorescanvas(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m49__startgamecanvasrunnableinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_thread_factory_util = jr.call_static("ThreadFactoryUtil", "getInstance_0", [])
         jr.set_field(this, "thread", jr.call(l_thread_factory_util, "getInstanceGameCanvasRunnable_1", [jr.get_field(this, "allbinaryGameCanvasRunnableInterface")]))
-        jr.call(jr.get_inherited(this, "GameMidlet", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Thread Priority: ")]), "appendint_1", [jr.call(jr.get_field(this, "thread"), "getPriority_0", [])]), "toString_0", []), this, jr.JStr("startGameCanvasRunnableInterface")])
+        jr.call(jr.get_inherited(this, "GameMidlet", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Thread Priority: ")]), "appendint_1", [jr.to_i(jr.call(jr.get_field(this, "thread"), "getPriority_0", []))]), "toString_0", []), this, jr.JStr("startGameCanvasRunnableInterface")])
         jr.call(jr.get_field(this, "allbinaryGameCanvasRunnableInterface"), "setThread_1", [jr.get_field(this, "thread")])
         jr.call(l_thread_factory_util, "start_1", [jr.get_field(this, "thread")])
     jr.JNull

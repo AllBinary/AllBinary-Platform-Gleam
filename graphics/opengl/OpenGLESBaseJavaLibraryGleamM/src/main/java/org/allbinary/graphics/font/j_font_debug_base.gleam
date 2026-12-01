@@ -58,9 +58,9 @@ fn c1_class() -> jr.Class {
         [#("instanceBase", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("debugMetrics_4", ["Font", "float", "Object", "StringMaker"], False, c1_m4__debugmetrics), 
+            jr.Method("debugMetrics_4", ["MidpFont", "float", "Object", "StringMaker"], False, c1_m4__debugmetrics), 
             jr.Method("debugDpi_2", ["int", "StringMaker"], False, c1_m5__debugdpi), 
-            jr.Method("debugDimension_4", ["Font", "float", "int", "StringMaker"], False, c1_m6__debugdimension), 
+            jr.Method("debugDimension_4", ["MidpFont", "float", "int", "StringMaker"], False, c1_m6__debugdimension), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

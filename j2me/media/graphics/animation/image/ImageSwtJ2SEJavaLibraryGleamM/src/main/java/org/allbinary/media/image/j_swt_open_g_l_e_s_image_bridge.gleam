@@ -57,9 +57,9 @@ fn c1_class() -> jr.Class {
         [],
         [],
         [
-            jr.Method("addImage_2", ["OpenGLUtil", "Image"], True, c1_m2__addimage), 
-            jr.Method("isCustomScaling_2", ["OpenGLESImageExclusionUtil", "Image"], True, c1_m3__iscustomscaling), 
-            jr.Method("getOpenGLESImage_1", ["Image"], True, c1_m4__getopenglesimage), 
+            jr.Method("addImage_2", ["OpenGLUtil", "MidpImage"], True, c1_m2__addimage), 
+            jr.Method("isCustomScaling_2", ["OpenGLESImageExclusionUtil", "MidpImage"], True, c1_m3__iscustomscaling), 
+            jr.Method("getOpenGLESImage_1", ["MidpImage"], True, c1_m4__getopenglesimage), 
             jr.Method("getBitmapImage_1", ["OpenGLESImage"], True, c1_m5__getbitmapimage), 
             jr.Method("asImage_1", ["OpenGLESImage"], True, c1_m6__asimage), 
             jr.Method("jinit_0", [], False, c1_jinit1)],

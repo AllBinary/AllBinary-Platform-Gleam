@@ -62,8 +62,8 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("scaleArray_3", ["ImageArr", "int", "int"], False, c1_m4__scalearray), 
-            jr.Method("scale_3", ["Image", "int", "int"], False, c1_m5__scale), 
+            jr.Method("scaleArray_3", ["MidpImageArr", "int", "int"], False, c1_m4__scalearray), 
+            jr.Method("scale_3", ["MidpImage", "int", "int"], False, c1_m5__scale), 
             jr.Method("jinit_0", [], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,

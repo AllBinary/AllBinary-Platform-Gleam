@@ -64,7 +64,7 @@ fn c1_class() -> jr.Class {
         [#("NULL_PAINTABLE_FORM", jr.JNull)],
         [
             jr.Method("getNullPaintableForm_0", [], True, c1_m2__getnullpaintableform), 
-            jr.Method("init_2", ["Rectangle", "FormType"], False, c1_m9__init), 
+            jr.Method("init_2", ["GameRectangle", "FormType"], False, c1_m9__init), 
             jr.Method("getWidth_0", [], False, c1_m10__getwidth), 
             jr.Method("jinit_4", ["String", "ABCustomItemArr", "BasicColor", "BasicColor"], False, c1_jinit8)],
         c1_jfields,

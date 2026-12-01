@@ -14,7 +14,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "gameTickTimeDelayHelper", jr.call_static("GameTickTimeDelayHelperFactory", "getInstance_0", []))
     jr.set_field(this, "timeDelayHelper", jr.new("TimeDelayHelper", [jr.JInt(500)]))
     jr.set_field(this, "list", jr.new("BasicArrayListD", []))
-    jr.set_field(this, "directionToKeyMap", jr.array_of("I", [jr.get_static("Canvas", "LEFT"), jr.get_static("Canvas", "DOWN"), jr.get_static("Canvas", "UP"), jr.get_static("Canvas", "RIGHT")]))
+    jr.set_field(this, "directionToKeyMap", jr.array_of("I", [jr.get_static("MidpCanvas", "LEFT"), jr.get_static("MidpCanvas", "DOWN"), jr.get_static("MidpCanvas", "UP"), jr.get_static("MidpCanvas", "RIGHT")]))
     jr.set_field(this, "directionOfTarget", jr.call_static("Direction", "getInstance_1", [jr.JInt(0)]))
     jr.set_field(this, "MIN_DISTANCE", jr.as_i(jr.JInt(40)))
     jr.set_field(this, "lastTrackingLayerInterface", jr.get_static("AllBinaryLayer", "NULL_ALLBINARY_LAYER"))
@@ -251,7 +251,7 @@ fn c1_m28__dive(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m29__attack(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+        jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
     jr.JNull
 }
 
@@ -380,22 +380,22 @@ fn c1_m36__setlastkey(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_last_key] = jargs
     let l_last_key = jr.as_i(l_last_key)
         jr.call_super("BasicAI", this, "setLastKey_1", [l_last_key])
-        case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("Canvas", "LEFT"))) {
+        case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("MidpCanvas", "LEFT"))) {
             True -> {
             jr.set_field(this, "lastDirection", jr.get_field(jr.call_static("DirectionFactory", "getInstance_0", []), "LEFT"))
             Nil
         }
-            False -> case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("Canvas", "DOWN"))) {
+            False -> case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("MidpCanvas", "DOWN"))) {
             True -> {
             jr.set_field(this, "lastDirection", jr.get_field(jr.call_static("DirectionFactory", "getInstance_0", []), "DOWN"))
             Nil
         }
-            False -> case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("Canvas", "UP"))) {
+            False -> case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("MidpCanvas", "UP"))) {
             True -> {
             jr.set_field(this, "lastDirection", jr.get_field(jr.call_static("DirectionFactory", "getInstance_0", []), "UP"))
             Nil
         }
-            False -> case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("Canvas", "RIGHT"))) {
+            False -> case jr.truth(jr.eq(jr.call_inherited(this, "DiveAndDirectionalTrackingAI", "getLastKey_0", []), jr.get_static("MidpCanvas", "RIGHT"))) {
             True -> {
             jr.set_field(this, "lastDirection", jr.get_field(jr.call_static("DirectionFactory", "getInstance_0", []), "RIGHT"))
             Nil

@@ -116,7 +116,7 @@ fn c1_class() -> jr.Class {
             jr.Method("update_0", [], False, c1_m21__update), 
             jr.Method("setBasicColorP_1", ["BasicColor"], False, c1_m22__setbasiccolorp), 
             jr.Method("getBasicColorP_0", [], False, c1_m23__getbasiccolorp), 
-            jr.Method("jinit_4", ["AllBinaryGameCanvas", "StringArr", "BasicColor", "Font"], False, c1_jinit16)],
+            jr.Method("jinit_4", ["AllBinaryGameCanvas", "StringArr", "BasicColor", "MidpFont"], False, c1_jinit16)],
         c1_jfields,
         c1_jclinit,
     )

@@ -14,7 +14,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
 
 fn c1_jclinit(this: jr.V) -> jr.V {
     jr.set_static("NullImage", "NULL_IMAGE_ARRAY", jr.new_array("L", 1, [jr.JInt(0)]))
-    jr.set_static("NullImage", "NULL_IMAGE", jr.new("Image", []))
+    jr.set_static("NullImage", "NULL_IMAGE", jr.new("MidpImage", []))
     jr.JNull
 }
 

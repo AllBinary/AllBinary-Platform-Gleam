@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class AlwaysRepaintBehavior
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "NAME_AlwaysRepaintBehavior", jr.JStr("AlwaysRepaintBehavior"))
+    jr.set_field(this, "NAME", jr.JStr("AlwaysRepaintBehavior"))
     jr.JNull
 }
 
@@ -32,7 +32,7 @@ fn c1_m4__repaint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             Nil
         }
             False -> {
-            let l_thread = jr.new("Thread", [jr.new("RepaintRunnable", [l_canvas]), jr.get_field(this, "NAME_AlwaysRepaintBehavior")])
+            let l_thread = jr.new("Thread", [jr.new("RepaintRunnable", [l_canvas]), jr.get_field(this, "NAME")])
             jr.call(l_thread, "start_0", [])
             Nil
         }
@@ -58,12 +58,12 @@ fn c1_class() -> jr.Class {
         "RepaintBehavior",
         [],
         False,
-        [#("NAME_AlwaysRepaintBehavior", jr.JNull)],
+        [#("NAME", jr.JNull)],
         [#("instanceC", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("repaint_1", ["Canvas"], False, c1_m4__repaint), 
-            jr.Method("onChangeRepaint_1", ["Canvas"], False, c1_m5__onchangerepaint), 
+            jr.Method("repaint_1", ["MidpCanvas"], False, c1_m4__repaint), 
+            jr.Method("onChangeRepaint_1", ["MidpCanvas"], False, c1_m5__onchangerepaint), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

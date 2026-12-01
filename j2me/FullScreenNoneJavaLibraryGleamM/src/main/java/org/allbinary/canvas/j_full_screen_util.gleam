@@ -77,10 +77,10 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("initOnRun_2", ["Canvas", "CommandListener"], False, c1_m3__initonrun), 
-            jr.Method("init_1", ["Canvas"], False, c1_m4__init), 
+            jr.Method("initOnRun_2", ["MidpCanvas", "CommandListener"], False, c1_m3__initonrun), 
+            jr.Method("init_1", ["MidpCanvas"], False, c1_m4__init), 
             jr.Method("isScreenChange_1", ["boolean"], False, c1_m5__isscreenchange), 
-            jr.Method("isScreenChangeCanvas_1", ["Canvas"], False, c1_m6__isscreenchangecanvas), 
+            jr.Method("isScreenChangeCanvas_1", ["MidpCanvas"], False, c1_m6__isscreenchangecanvas), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

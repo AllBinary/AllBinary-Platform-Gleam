@@ -68,7 +68,7 @@ fn c1_m5__scale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         })
             Nil
         }
-        let l_scaled_image = jr.call_static("Image", "createRGBImage_4", [l_scaled_data, l_width, l_height, jr.JBool(True)])
+        let l_scaled_image = jr.call_static("MidpImage", "createRGBImage_4", [l_scaled_data, l_width, l_height, jr.JBool(True)])
     l_scaled_image
 }
 
@@ -89,8 +89,8 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("scaleArray_3", ["ImageArr", "int", "int"], False, c1_m4__scalearray), 
-            jr.Method("scale_3", ["Image", "int", "int"], False, c1_m5__scale), 
+            jr.Method("scaleArray_3", ["MidpImageArr", "int", "int"], False, c1_m4__scalearray), 
+            jr.Method("scale_3", ["MidpImage", "int", "int"], False, c1_m5__scale), 
             jr.Method("jinit_0", [], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,

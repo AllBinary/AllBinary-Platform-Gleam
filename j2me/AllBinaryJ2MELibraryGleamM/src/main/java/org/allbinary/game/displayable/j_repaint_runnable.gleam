@@ -49,7 +49,7 @@ fn c1_class() -> jr.Class {
         [],
         [
             jr.Method("run_0", [], False, c1_m3__run), 
-            jr.Method("jinit_1", ["Canvas"], False, c1_jinit2)],
+            jr.Method("jinit_1", ["MidpCanvas"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

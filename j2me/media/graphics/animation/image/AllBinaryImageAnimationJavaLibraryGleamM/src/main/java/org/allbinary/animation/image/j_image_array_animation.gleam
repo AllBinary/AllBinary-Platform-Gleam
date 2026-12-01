@@ -111,9 +111,9 @@ fn c1_class() -> jr.Class {
             jr.Method("getSequence_0", [], False, c1_m12__getsequence), 
             jr.Method("getImage_1", ["int"], False, c1_m13__getimage), 
             jr.Method("getImageArray_0", [], False, c1_m14__getimagearray), 
-            jr.Method("setImageArray_1", ["ImageArr"], False, c1_m15__setimagearray), 
+            jr.Method("setImageArray_1", ["MidpImageArr"], False, c1_m15__setimagearray), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m17__paintxy), 
-            jr.Method("jinit_2", ["ImageArr", "AnimationBehavior"], False, c1_jinit4)],
+            jr.Method("jinit_2", ["MidpImageArr", "AnimationBehavior"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

@@ -34,7 +34,7 @@ fn c1_m8__vibrate(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_duration = jr.as_i(l_duration)
     let l_type = jr.as_i(l_type)
     let l_volume = jr.as_i(l_volume)
-        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.as_i(l_duration))
+        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", l_duration)
     jr.JNull
 }
 
@@ -42,7 +42,7 @@ fn c1_m9__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         case jr.truth(jr.call(jr.get_field(this, "timeDelayHelper"), "isTimeTNT_0", [])) {
             True -> {
-            jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.as_i(jr.get_static("Integer", "MAX_VALUE")))
+            jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.get_static("Integer", "MAX_VALUE"))
             jr.call(jr.get_field(this, "myFontProcessor"), "process_1", [l_graphics])
             jr.call(l_graphics, "drawString_4", [jr.get_field(this, "VIBRATING"), jr.sub(jr.call(jr.get_field(this, "displayInfoSingleton"), "getLastHalfWidth_0", []), jr.shr(jr.get_field(this, "width"), jr.JInt(1))), jr.JInt(0), jr.get_field(this, "anchor")])
             Nil

@@ -41,7 +41,7 @@ fn c1_m12__setdisplay(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.ne(l_new_display, jr.get_static("NullCanvas", "NULL_CANVAS"))) {
             True -> {
             jr.set(l_title, jr.call(l_new_display, "getTitle_0", []))
-            jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "SETTING_")]), "append_1", [jr.get(l_title)]), "append_1", [jr.get_field(this, "_DISPLAY_")]), "append_1", [jr.call(jr.call_static("StringUtil", "getInstance_0", []), "toString_1", [l_new_display])]), "toString_0", []), this, jr.get_field(this, "SET_DISPLAY")])
+            jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "SETTING_")]), "append_1", [case jr.get(l_title) { jr.JNull -> jr.JStr("No Title") title -> title }]), "append_1", [jr.get_field(this, "_DISPLAY_")]), "append_1", [jr.call(jr.call_static("StringUtil", "getInstance_0", []), "toString_1", [l_new_display])]), "toString_0", []), this, jr.get_field(this, "SET_DISPLAY")])
             Nil
         }
             False -> Nil

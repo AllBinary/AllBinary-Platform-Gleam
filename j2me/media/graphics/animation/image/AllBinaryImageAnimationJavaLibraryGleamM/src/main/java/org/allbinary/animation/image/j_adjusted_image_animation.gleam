@@ -81,7 +81,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getDx_0", [], False, c1_m7__getdx), 
             jr.Method("setDy_1", ["int"], False, c1_m8__setdy), 
             jr.Method("getDy_0", [], False, c1_m9__getdy), 
-            jr.Method("jinit_4", ["Image", "int", "int", "AnimationBehavior"], False, c1_jinit3)],
+            jr.Method("jinit_4", ["MidpImage", "int", "int", "AnimationBehavior"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

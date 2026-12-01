@@ -54,12 +54,12 @@ fn c1_m4__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_owner_layer_interface, "setPosition_3", [jr.get(l_x), jr.call(l_owner_layer_interface, "getYP_0", []), jr.call(l_owner_layer_interface, "getZP_0", [])])
         case jr.truth(jr.eq(jr.get_field(this, "currentRelativeAngle"), jr.JInt(0))) {
             True -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM0")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM0")])
             Nil
         }
             False -> case jr.truth(jr.eq(jr.get_field(this, "currentRelativeAngle"), jr.JInt(180))) {
             True -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_POUND")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_POUND")])
             Nil
         }
             False -> Nil

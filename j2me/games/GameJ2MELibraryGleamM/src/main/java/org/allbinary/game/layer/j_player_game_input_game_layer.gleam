@@ -37,7 +37,7 @@ fn c1_m6__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_jinit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_player_input_id] = jargs
     let l_player_input_id = jr.as_i(l_player_input_id)
-        jr.super_init("AllBinaryGameLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]), jr.new("StaticViewPosition", [jr.JInt(0), jr.JInt(0), jr.JInt(0)])])
+        jr.super_init("AllBinaryGameLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]), jr.new("StaticViewPosition", [jr.JInt(0), jr.JInt(0), jr.JInt(0)])])
         c1_jfields(this)
         jr.set_field(this, "playerGameInput", jr.new("PlayerGameInput", [jr.call_inherited(this, "PlayerGameInputGameLayer", "getGameKeyEventList_0", []), jr.new("BasicArrayListD", []), l_player_input_id]))
         let l_canvas_strings = jr.call_static("CanvasStrings", "getInstance_0", [])

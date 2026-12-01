@@ -39,7 +39,7 @@ fn c1_class() -> jr.Class {
         [],
         [#("NULL_OPENGL_IMAGE_FACTORY", jr.JNull)],
         [
-            jr.Method("getInstance_3", ["Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_m2__getinstance), 
+            jr.Method("getInstance_3", ["MidpImage", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_m2__getinstance), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

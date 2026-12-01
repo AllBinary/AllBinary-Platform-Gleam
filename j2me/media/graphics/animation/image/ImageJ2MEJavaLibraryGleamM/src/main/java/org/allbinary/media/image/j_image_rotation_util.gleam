@@ -45,7 +45,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("createRotatedImage_2", ["Image", "int"], False, c1_m5__createrotatedimage), 
+            jr.Method("createRotatedImage_2", ["MidpImage", "int"], False, c1_m5__createrotatedimage), 
             jr.Method("jinit_0", [], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,

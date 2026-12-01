@@ -50,8 +50,8 @@ fn c1_m7__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_dx, l_dy] = jargs
     let l_dx = jr.as_i(l_dx)
     let l_dy = jr.as_i(l_dy)
-        jr.set_field(jr.get_inherited(this, "OneRowSpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.as_i(l_dx))
-        jr.set_field(jr.get_inherited(this, "OneRowSpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.as_i(l_dy))
+        jr.set_field(jr.get_inherited(this, "OneRowSpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", l_dx)
+        jr.set_field(jr.get_inherited(this, "OneRowSpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dy", l_dy)
     jr.JNull
 }
 
@@ -103,14 +103,14 @@ fn c1_class() -> jr.Class {
         [#("animationFactorySpriteScaleUtil", jr.JNull)],
         [],
         [
-            jr.Method("createFactoryDX_3", ["Image", "int", "AnimationBehaviorFactory"], True, c1_m1__createfactorydx), 
-            jr.Method("createFactoryDXY_4", ["Image", "int", "int", "AnimationBehaviorFactory"], True, c1_m2__createfactorydxy), 
-            jr.Method("createFactoryWH_4", ["Image", "int", "int", "AnimationBehaviorFactory"], True, c1_m3__createfactorywh), 
-            jr.Method("createFactory_2", ["Image", "AnimationBehaviorFactory"], True, c1_m4__createfactory), 
+            jr.Method("createFactoryDX_3", ["MidpImage", "int", "AnimationBehaviorFactory"], True, c1_m1__createfactorydx), 
+            jr.Method("createFactoryDXY_4", ["MidpImage", "int", "int", "AnimationBehaviorFactory"], True, c1_m2__createfactorydxy), 
+            jr.Method("createFactoryWH_4", ["MidpImage", "int", "int", "AnimationBehaviorFactory"], True, c1_m3__createfactorywh), 
+            jr.Method("createFactory_2", ["MidpImage", "AnimationBehaviorFactory"], True, c1_m4__createfactory), 
             jr.Method("init_2", ["int", "int"], False, c1_m7__init), 
             jr.Method("initW_1", ["int"], False, c1_m8__initw), 
             jr.Method("getInstance_1", ["int"], False, c1_m9__getinstance), 
-            jr.Method("jinit_7", ["Image", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit6)],
+            jr.Method("jinit_7", ["MidpImage", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit6)],
         c1_jfields,
         c1_jclinit,
     )

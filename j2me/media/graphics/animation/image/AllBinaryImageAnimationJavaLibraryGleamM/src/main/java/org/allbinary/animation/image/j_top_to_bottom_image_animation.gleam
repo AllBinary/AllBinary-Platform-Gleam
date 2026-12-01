@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class TopToBottomImageAnimation
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "anchor_TopToBottomImageAnimation", jr.as_i(jr.get_static("Anchor", "TOP_LEFT")))
+    jr.set_field(this, "anchor", jr.as_i(jr.get_static("Anchor", "TOP_LEFT")))
     jr.JNull
 }
 
@@ -64,7 +64,7 @@ fn c1_m8__paintxy(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics, l_x, l_y] = jargs
     let l_x = jr.as_i(l_x)
     let l_y = jr.as_i(l_y)
-        jr.call(l_graphics, "drawRegion_9", [jr.call_inherited(this, "TopToBottomImageAnimation", "getImage_0", []), jr.call_inherited(this, "TopToBottomImageAnimation", "getStartX_0", []), jr.call_inherited(this, "TopToBottomImageAnimation", "getStartY_0", []), jr.call_inherited(this, "TopToBottomImageAnimation", "getDrawWidth_0", []), jr.get_field(this, "currentHeight"), jr.get_static("Sprite", "TRANS_NONE"), l_x, l_y, jr.get_field(this, "anchor_TopToBottomImageAnimation")])
+        jr.call(l_graphics, "drawRegion_9", [jr.call_inherited(this, "TopToBottomImageAnimation", "getImage_0", []), jr.call_inherited(this, "TopToBottomImageAnimation", "getStartX_0", []), jr.call_inherited(this, "TopToBottomImageAnimation", "getStartY_0", []), jr.call_inherited(this, "TopToBottomImageAnimation", "getDrawWidth_0", []), jr.get_field(this, "currentHeight"), jr.get_static("Sprite", "TRANS_NONE"), l_x, l_y, jr.get_field(this, "anchor")])
     jr.JNull
 }
 
@@ -90,7 +90,7 @@ fn c1_class() -> jr.Class {
         "ImageSegmentAnimation",
         [],
         False,
-        [#("currentHeight", jr.JInt(0)), #("anchor_TopToBottomImageAnimation", jr.JInt(0))],
+        [#("currentHeight", jr.JInt(0)), #("anchor", jr.JInt(0))],
         [],
         [
             jr.Method("nextFrame_0", [], False, c1_m3__nextframe), 
@@ -98,7 +98,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setFrame_1", ["int"], False, c1_m5__setframe), 
             jr.Method("update_0", [], False, c1_m6__update), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m8__paintxy), 
-            jr.Method("jinit_3", ["Image", "intArr", "AnimationBehavior"], False, c1_jinit2)],
+            jr.Method("jinit_3", ["MidpImage", "intArr", "AnimationBehavior"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

@@ -69,10 +69,10 @@ fn c1_jinit11(this: jr.V, jargs: List(jr.V)) -> jr.V {
     c1_jfields(this)
         jr.set_field(this, "scaleProperties", jr.new("ScaleProperties", []))
         jr.set_field(this, "text", l_text)
-        jr.set_field(jr.get_field(this, "scaleProperties"), "scaleHeight", jr.as_i(jr.sub(l_font_size, jr.div(l_font_size, jr.JInt(4)))))
+        jr.set_field(jr.get_field(this, "scaleProperties"), "scaleHeight", jr.sub(l_font_size, jr.div(l_font_size, jr.JInt(4))))
         jr.set_field(this, "initScaleHeight", jr.as_i(jr.get_field(jr.get_field(this, "scaleProperties"), "scaleHeight")))
         jr.set_field(this, "animationBehaviorFactory", l_animation_behavior_factory)
-        jr.set_field(this, "font", jr.call_static("Font", "getFont_3", [jr.get_static("Font", "FACE_SYSTEM"), jr.get_static("Font", "STYLE_PLAIN"), jr.get_field(this, "initScaleHeight")]))
+        jr.set_field(this, "font", jr.call_static("MidpFont", "getFont_3", [jr.get_static("MidpFont", "FACE_SYSTEM"), jr.get_static("MidpFont", "STYLE_PLAIN"), jr.get_field(this, "initScaleHeight")]))
     this
 }
 

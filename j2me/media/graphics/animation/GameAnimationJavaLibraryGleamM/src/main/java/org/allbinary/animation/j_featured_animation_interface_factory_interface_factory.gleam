@@ -44,7 +44,7 @@ fn c1_m5__getrectanglexy(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 let l_rectangle = jr.call(l_feature_interface, "getRectangle_1", [l_resource])
                 case jr.truth(jr.ne(l_rectangle, jr.get_static("RectangleFactory", "SINGLETON"))) {
                     True -> {
-                    jr.ret(jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [l_x, l_y]), jr.shr(jr.mul(jr.call(l_rectangle, "getWidth_0", []), l_scale), jr.JInt(1)), jr.shr(jr.mul(jr.call(l_rectangle, "getHeight_0", []), l_scale), jr.JInt(1))]))
+                    jr.ret(jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [l_x, l_y]), jr.shr(jr.mul(jr.call(l_rectangle, "getWidth_0", []), l_scale), jr.JInt(1)), jr.shr(jr.mul(jr.call(l_rectangle, "getHeight_0", []), l_scale), jr.JInt(1))]))
                     Nil
                 }
                     False -> Nil

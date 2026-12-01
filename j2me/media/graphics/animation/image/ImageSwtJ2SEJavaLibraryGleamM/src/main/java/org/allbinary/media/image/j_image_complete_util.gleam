@@ -43,7 +43,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("waitForImage_2", ["Image", "String"], False, c1_m3__waitforimage), 
+            jr.Method("waitForImage_2", ["MidpImage", "String"], False, c1_m3__waitforimage), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

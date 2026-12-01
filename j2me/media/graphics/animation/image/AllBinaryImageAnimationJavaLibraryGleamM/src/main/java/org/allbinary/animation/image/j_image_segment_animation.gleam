@@ -141,7 +141,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setDrawWidth_1", ["int"], False, c1_m21__setdrawwidth), 
             jr.Method("getDrawHeight_0", [], False, c1_m22__getdrawheight), 
             jr.Method("setDrawHeight_1", ["int"], False, c1_m23__setdrawheight), 
-            jr.Method("jinit_3", ["Image", "intArr", "AnimationBehavior"], False, c1_jinit7)],
+            jr.Method("jinit_3", ["MidpImage", "intArr", "AnimationBehavior"], False, c1_jinit7)],
         c1_jfields,
         c1_jclinit,
     )

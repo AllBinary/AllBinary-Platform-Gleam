@@ -48,8 +48,8 @@ fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
             Nil
         })
         jr.set_field(this, "STANDARD_BUTTON_SIZE", jr.as_i(jr.get(l_common_button_size)))
-        jr.set_field(this, "NORMAL_BUTTON", jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.get_field(this, "STANDARD_BUTTON_SIZE"), jr.get_field(this, "STANDARD_BUTTON_SIZE")]))
-        jr.set_field(this, "LARGE_BUTTON", jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.shl(jr.get_field(this, "STANDARD_BUTTON_SIZE"), jr.JInt(1)), jr.shl(jr.get_field(this, "STANDARD_BUTTON_SIZE"), jr.JInt(1))]))
+        jr.set_field(this, "NORMAL_BUTTON", jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.get_field(this, "STANDARD_BUTTON_SIZE"), jr.get_field(this, "STANDARD_BUTTON_SIZE")]))
+        jr.set_field(this, "LARGE_BUTTON", jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.shl(jr.get_field(this, "STANDARD_BUTTON_SIZE"), jr.JInt(1)), jr.shl(jr.get_field(this, "STANDARD_BUTTON_SIZE"), jr.JInt(1))]))
     this
 }
 

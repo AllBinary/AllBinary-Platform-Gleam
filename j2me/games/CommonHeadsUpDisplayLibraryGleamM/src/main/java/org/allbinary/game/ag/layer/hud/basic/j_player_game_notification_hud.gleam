@@ -11,7 +11,7 @@ pub fn jclasses() -> List(jr.Class) {
 fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "gameTickTimeDelayHelper", jr.call_static("GameTickTimeDelayHelperFactory", "getInstance_0", []))
     jr.set_field(this, "EMPTY_STRING", jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"))
-    jr.set_field(this, "displayInfo_PlayerGameNotificationHud", jr.call_static("DisplayInfoSingleton", "getInstance_0", []))
+    jr.set_field(this, "displayInfo", jr.call_static("DisplayInfoSingleton", "getInstance_0", []))
     jr.set_field(this, "timeDelayHelper", jr.new("TimeDelayHelper", [jr.JInt(0)]))
     jr.set_field(this, "gameNotification", jr.new("GameNotification", []))
     jr.set_field(this, "permanentGameNotification", jr.new("GameNotification", []))
@@ -125,7 +125,7 @@ fn c1_m21__setandremove(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m22__setandremoveprocess(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call_inherited(this, "PlayerGameNotificationHud", "setX_1", [jr.shr(jr.sub(jr.call(jr.get_field(this, "displayInfo_PlayerGameNotificationHud"), "getLastWidth_0", []), jr.get_field(this, "width")), jr.JInt(1))])
+        jr.call_inherited(this, "PlayerGameNotificationHud", "setX_1", [jr.shr(jr.sub(jr.call(jr.get_field(this, "displayInfo"), "getLastWidth_0", []), jr.get_field(this, "width")), jr.JInt(1))])
         jr.call(jr.get_field(this, "point"), "setX_1", [jr.call_inherited(this, "PlayerGameNotificationHud", "getX_0", [])])
         jr.call(jr.get_field(this, "point"), "setY_1", [jr.call_inherited(this, "PlayerGameNotificationHud", "getY_0", [])])
         let l_time = jr.call(jr.get_field(jr.get_field(this, "gameNotification"), "timeList"), "removeAt_1", [jr.JInt(0)])
@@ -137,7 +137,7 @@ fn c1_m22__setandremoveprocess(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> Nil
         }
-        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.as_i(jr.get(l_i_time)))
+        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.get(l_i_time))
         jr.call_inherited(this, "PlayerGameNotificationHud", "setBasicColorP_1", [jr.call(jr.get_field(jr.get_field(this, "gameNotification"), "colorList"), "removeAt_1", [jr.JInt(0)])])
     jr.JNull
 }
@@ -151,11 +151,11 @@ fn c1_m23__setnextunremoveable(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m24__setnextunremoveableprocess(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_index = jr.as_i(jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", []))
-        jr.call_inherited(this, "PlayerGameNotificationHud", "setX_1", [jr.shr(jr.sub(jr.call(jr.get_field(this, "displayInfo_PlayerGameNotificationHud"), "getLastWidth_0", []), jr.get_field(this, "width")), jr.JInt(1))])
+        jr.call_inherited(this, "PlayerGameNotificationHud", "setX_1", [jr.shr(jr.sub(jr.call(jr.get_field(this, "displayInfo"), "getLastWidth_0", []), jr.get_field(this, "width")), jr.JInt(1))])
         jr.call(jr.get_field(this, "point"), "setX_1", [jr.call_inherited(this, "PlayerGameNotificationHud", "getX_0", [])])
         jr.call(jr.get_field(this, "point"), "setY_1", [jr.call_inherited(this, "PlayerGameNotificationHud", "getY_0", [])])
         let l_time = jr.aget(jr.get_field(jr.get_field(jr.get_field(this, "permanentGameNotification"), "timeList"), "objectArray"), l_index)
-        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.as_i(jr.mul(jr.call(l_time, "intValue_0", []), jr.JInt(1000))))
+        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.mul(jr.call(l_time, "intValue_0", []), jr.JInt(1000)))
         jr.call_inherited(this, "PlayerGameNotificationHud", "setBasicColorP_1", [jr.aget(jr.get_field(jr.get_field(jr.get_field(this, "permanentGameNotification"), "colorList"), "objectArray"), l_index)])
         jr.call(jr.get_field(this, "circularIndexUtil"), "next_0", [])
     jr.JNull
@@ -195,7 +195,7 @@ fn c1_class() -> jr.Class {
         "GameNotificationHud",
         ["UpdateMyFontInterface"],
         False,
-        [#("gameTickTimeDelayHelper", jr.JNull), #("EMPTY_STRING", jr.JNull), #("displayInfo_PlayerGameNotificationHud", jr.JNull), #("timeDelayHelper", jr.JNull), #("circularIndexUtil", jr.JNull), #("gameNotification", jr.JNull), #("permanentGameNotification", jr.JNull), #("setAndRemoveProcessor", jr.JNull), #("nextUnremoveableProcessor", jr.JNull), #("processor", jr.JNull), #("PERMANENT_GAME_NOTIFICATION", jr.JNull), #("lastString", jr.JNull), #("string", jr.JNull), #("point", jr.JNull), #("width", jr.JInt(0))],
+        [#("gameTickTimeDelayHelper", jr.JNull), #("EMPTY_STRING", jr.JNull), #("displayInfo", jr.JNull), #("timeDelayHelper", jr.JNull), #("circularIndexUtil", jr.JNull), #("gameNotification", jr.JNull), #("permanentGameNotification", jr.JNull), #("setAndRemoveProcessor", jr.JNull), #("nextUnremoveableProcessor", jr.JNull), #("processor", jr.JNull), #("PERMANENT_GAME_NOTIFICATION", jr.JNull), #("lastString", jr.JNull), #("string", jr.JNull), #("point", jr.JNull), #("width", jr.JInt(0))],
         [],
         [
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m17__updatemeasurement), 

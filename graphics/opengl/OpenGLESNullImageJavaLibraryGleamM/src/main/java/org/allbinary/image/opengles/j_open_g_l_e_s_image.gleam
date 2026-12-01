@@ -60,7 +60,7 @@ fn c1_m15__gettype(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit9(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_image, l_bitmap_factory, l_texture_factory] = jargs
-    jr.super_init("Image", this, [])
+    jr.super_init("MidpImage", this, [])
     c1_jfields(this)
         jr.set_field(this, "openGLBitmap", jr.call(l_bitmap_factory, "createBitmap_1", [l_image]))
         jr.set_field(this, "textureFactory", l_texture_factory)
@@ -71,7 +71,7 @@ fn c1_class() -> jr.Class {
     jr.Class(
         "OpenGLESImage",
         "org.allbinary.image.opengles.OpenGLESImage",
-        "Image",
+        "MidpImage",
         ["OpenGLSurfaceChangedInterface"],
         False,
         [#("commonStrings", jr.JNull), #("textureFactory", jr.JNull), #("openGLBitmap", jr.JNull), #("openGLESImageProperties", jr.JNull), #("imageProcessor", jr.JNull), #("openGLESImageTranslate", jr.JNull)],
@@ -82,7 +82,7 @@ fn c1_class() -> jr.Class {
             jr.Method("drawRegion_9", ["GL10", "int", "float", "float", "float", "float", "int", "int", "int"], False, c1_m12__drawregion), 
             jr.Method("draw_4", ["GL10", "int", "int", "int"], False, c1_m13__draw), 
             jr.Method("getType_0", [], False, c1_m15__gettype), 
-            jr.Method("jinit_3", ["Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_jinit9)],
+            jr.Method("jinit_3", ["MidpImage", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_jinit9)],
         c1_jfields,
         c1_jclinit,
     )

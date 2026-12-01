@@ -313,12 +313,12 @@ fn c1_m30__processinputkey(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_index = jr.cell(jr.as_i(jr.call_inherited(this, "ScrollSelectionForm", "getSelectedIndex_0", [])))
             case jr.truth(case jr.truth(jr.eq(jr.get_inherited(this, "ScrollSelectionForm", "formType"), jr.get_field(l_form_type_factory, "HORIZONTAL_FORM"))) { True -> jr.JBool(True) False -> jr.eq(jr.get_inherited(this, "ScrollSelectionForm", "formType"), jr.get_field(l_form_type_factory, "TEMP_HORIZONTAL_FORM")) }) {
             True -> {
-            case jr.truth(jr.eq(l_game_key_code, jr.get_static("Canvas", "RIGHT"))) {
+            case jr.truth(jr.eq(l_game_key_code, jr.get_static("MidpCanvas", "RIGHT"))) {
                 True -> {
                 jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
                 Nil
             }
-                False -> case jr.truth(jr.eq(l_game_key_code, jr.get_static("Canvas", "LEFT"))) {
+                False -> case jr.truth(jr.eq(l_game_key_code, jr.get_static("MidpCanvas", "LEFT"))) {
                 True -> {
                 jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True)
                 Nil
@@ -330,12 +330,12 @@ fn c1_m30__processinputkey(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> case jr.truth(jr.eq(jr.get_inherited(this, "ScrollSelectionForm", "formType"), jr.get_field(l_form_type_factory, "VERTICAL_CENTER_FORM"))) {
             True -> {
-            case jr.truth(jr.eq(l_game_key_code, jr.get_static("Canvas", "DOWN"))) {
+            case jr.truth(jr.eq(l_game_key_code, jr.get_static("MidpCanvas", "DOWN"))) {
                 True -> {
                 jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
                 Nil
             }
-                False -> case jr.truth(jr.eq(l_game_key_code, jr.get_static("Canvas", "UP"))) {
+                False -> case jr.truth(jr.eq(l_game_key_code, jr.get_static("MidpCanvas", "UP"))) {
                 True -> {
                 jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True)
                 Nil
@@ -468,7 +468,7 @@ fn c1_class() -> jr.Class {
             jr.Method("createForm_6", ["String", "ABCustomItemArr", "ItemPaintableFactory", "int", "BasicColor", "BasicColor"], True, c1_m1__createform), 
             jr.Method("getNullScrollSelectionForm_0", [], True, c1_m3__getnullscrollselectionform), 
             jr.Method("getNullScrollSelectionFormHorizontal_0", [], True, c1_m5__getnullscrollselectionformhorizontal), 
-            jr.Method("init_2", ["Rectangle", "FormType"], False, c1_m17__init), 
+            jr.Method("init_2", ["GameRectangle", "FormType"], False, c1_m17__init), 
             jr.Method("paintItemHorizontal_5", ["Graphics", "int", "ABCustomItem", "int", "int"], False, c1_m18__paintitemhorizontal), 
             jr.Method("paintItemVertical_5", ["Graphics", "int", "ABCustomItem", "int", "int"], False, c1_m19__paintitemvertical), 
             jr.Method("paintItemTempHorizontal_5", ["Graphics", "int", "ABCustomItem", "int", "int"], False, c1_m20__paintitemtemphorizontal), 

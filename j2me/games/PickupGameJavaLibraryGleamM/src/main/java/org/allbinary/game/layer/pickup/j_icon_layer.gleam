@@ -37,7 +37,7 @@ fn c1_jinit3(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_animation_interface, l_width, l_height] = jargs
     let l_width = jr.as_i(l_width)
     let l_height = jr.as_i(l_height)
-        jr.super_init("AllBinaryLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), l_width, l_height]), jr.call_static("ViewPosition", "getInstanceD_0", [])])
+        jr.super_init("AllBinaryLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), l_width, l_height]), jr.call_static("ViewPosition", "getInstanceD_0", [])])
         c1_jfields(this)
         jr.set_field(this, "animationInterface", l_animation_interface)
     this

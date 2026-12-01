@@ -31,7 +31,7 @@ fn c1_m18__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         let l_font = jr.call(l_graphics, "getFont_0", [])
         let l_update_my_font_properties = jr.new("UpdateMyFontProperties", [])
-        jr.set_field(l_update_my_font_properties, "charHeight", jr.as_i(jr.call(l_font, "getHeight_0", [])))
+        jr.set_field(l_update_my_font_properties, "charHeight", jr.call(l_font, "getHeight_0", []))
         let l_string_maker = jr.new("StringMaker", [])
         let l_input_info = jr.get_inherited(this, "InputMappingHelpPaintable", "inputInfo")
         let l_size = jr.as_i(jr.alen(l_input_info))

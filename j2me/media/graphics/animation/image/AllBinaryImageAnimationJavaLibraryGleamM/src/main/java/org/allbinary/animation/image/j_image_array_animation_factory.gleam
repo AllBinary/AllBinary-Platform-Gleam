@@ -66,7 +66,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("getInstance_1", ["int"], False, c1_m6__getinstance), 
             jr.Method("setInitialScale_1", ["ScaleProperties"], False, c1_m7__setinitialscale), 
-            jr.Method("jinit_4", ["ImageArr", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit5)],
+            jr.Method("jinit_4", ["MidpImageArr", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit5)],
         c1_jfields,
         c1_jclinit,
     )

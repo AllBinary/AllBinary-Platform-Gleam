@@ -83,7 +83,7 @@ fn c1_m13__submit(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_high_scores_factory_interface, l_high_scores_helper, l_abe_client_information, l_game_info, l_cmd_listener, l_name, l_high_score, l_backgroun_basic_color, l_foreground_basic_color] = jargs
-        jr.super_init("CustomTextBox", this, [l_cmd_listener, jr.JStr("New High Score Enter Name:"), l_name, jr.JInt(12), jr.get_static("TextField", "ANY"), jr.call_static("Font", "getDefaultFont_0", []), l_backgroun_basic_color, l_foreground_basic_color])
+        jr.super_init("CustomTextBox", this, [l_cmd_listener, jr.JStr("New High Score Enter Name:"), l_name, jr.JInt(12), jr.get_static("TextField", "ANY"), jr.call_static("MidpFont", "getDefaultFont_0", []), l_backgroun_basic_color, l_foreground_basic_color])
         c1_jfields(this)
         jr.set_field(this, "highScoreUtil", jr.new("HighScoreUtil", [l_high_scores_factory_interface, l_high_scores_helper, l_abe_client_information, l_game_info, l_cmd_listener, l_name, l_high_score]))
         let l_operating_system_interface = jr.call(jr.call_static("OperatingSystemFactory", "getInstance_0", []), "getOperatingSystemInstance_0", [])

@@ -21,27 +21,27 @@ fn c1_m2__getkeyname(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_key = jr.as_i(l_key)
     jr.method(fn() {
             let l_common_phone_strings = jr.call_static("CommonPhoneStrings", "getInstance_0", [])
-            case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "UP"))) {
+            case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "UP"))) {
             True -> {
             jr.ret(jr.get_field(l_common_phone_strings, "UP"))
             Nil
         }
-            False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "DOWN"))) {
+            False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "DOWN"))) {
             True -> {
             jr.ret(jr.get_field(l_common_phone_strings, "DOWN"))
             Nil
         }
-            False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "RIGHT"))) {
+            False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "RIGHT"))) {
             True -> {
             jr.ret(jr.get_field(l_common_phone_strings, "RIGHT"))
             Nil
         }
-            False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "LEFT"))) {
+            False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "LEFT"))) {
             True -> {
             jr.ret(jr.get_field(l_common_phone_strings, "LEFT"))
             Nil
         }
-            False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "FIRE"))) {
+            False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "FIRE"))) {
             True -> {
             jr.ret(jr.get_field(l_common_phone_strings, "FIRE"))
             Nil

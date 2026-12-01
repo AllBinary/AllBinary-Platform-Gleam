@@ -25,7 +25,7 @@ fn c1_m4__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
             Nil
         }
             False -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
             jr.set_field(this, "isEven", jr.JBool(True))
             Nil
         }

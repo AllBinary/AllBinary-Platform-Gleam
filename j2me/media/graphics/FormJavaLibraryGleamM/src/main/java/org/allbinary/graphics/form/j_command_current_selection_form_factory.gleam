@@ -52,7 +52,7 @@ fn c1_class() -> jr.Class {
         [],
         [],
         [
-            jr.Method("getInstance_8", ["String", "ABCustomItemArr", "Rectangle", "FormType", "int", "boolean", "BasicColor", "BasicColor"], True, c1_m1__getinstance), 
+            jr.Method("getInstance_8", ["String", "ABCustomItemArr", "GameRectangle", "FormType", "int", "boolean", "BasicColor", "BasicColor"], True, c1_m1__getinstance), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

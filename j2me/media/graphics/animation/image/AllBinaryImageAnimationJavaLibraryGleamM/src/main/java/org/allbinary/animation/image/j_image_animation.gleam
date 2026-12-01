@@ -104,7 +104,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getImage_0", [], False, c1_m13__getimage), 
             jr.Method("close_0", [], False, c1_m14__close), 
             jr.Method("finalize_0", [], False, c1_m15__finalize), 
-            jr.Method("jinit_2", ["Image", "AnimationBehavior"], False, c1_jinit2)],
+            jr.Method("jinit_2", ["MidpImage", "AnimationBehavior"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

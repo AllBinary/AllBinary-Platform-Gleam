@@ -23,7 +23,7 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m3__createimageurl(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_url] = jargs
-    jr.call_static("Image", "createImage_1", [l_url])
+    jr.call_static("MidpImage", "createImage_1", [l_url])
 }
 
 fn c1_m4__createimage(this: jr.V, jargs: List(jr.V)) -> jr.V {

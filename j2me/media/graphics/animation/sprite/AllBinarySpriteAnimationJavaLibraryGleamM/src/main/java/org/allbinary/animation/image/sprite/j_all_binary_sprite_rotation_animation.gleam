@@ -64,7 +64,7 @@ fn c1_m8__adjustframe(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit1(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_sprite, l_image, l_animation_behavior] = jargs
-        jr.super_init("HackRotationSpriteIndexedAnimation", this, [l_sprite, l_image, jr.call_static("AngleInfo", "getInstance_1", [jr.to_s(jr.div(jr.to_i(jr.get_field(jr.call_static("AngleFactory", "getInstance_0", []), "TOTAL_ANGLE")), jr.call(l_sprite, "getRawFrameCount_0", [])))]), l_animation_behavior])
+        jr.super_init("HackRotationSpriteIndexedAnimation", this, [l_sprite, l_image, jr.call_static("AngleInfo", "getInstance_1", [jr.to_s(jr.div(jr.get_field(jr.call_static("AngleFactory", "getInstance_0", []), "TOTAL_ANGLE"), jr.call(l_sprite, "getRawFrameCount_0", [])))]), l_animation_behavior])
         c1_jfields(this)
         jr.call(jr.get_inherited(this, "AllBinarySpriteRotationAnimation", "angleInfo"), "adjustAngle_1", [jr.call(jr.get_inherited(this, "AllBinarySpriteRotationAnimation", "sprite"), "getFrame_0", [])])
     this
@@ -87,7 +87,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setFrame_1", ["int"], False, c1_m6__setframe), 
             jr.Method("adjustFrameToAngle_1", ["Angle"], False, c1_m7__adjustframetoangle), 
             jr.Method("adjustFrame_1", ["short"], False, c1_m8__adjustframe), 
-            jr.Method("jinit_3", ["Sprite", "Image", "AnimationBehavior"], False, c1_jinit1)],
+            jr.Method("jinit_3", ["Sprite", "MidpImage", "AnimationBehavior"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,
     )

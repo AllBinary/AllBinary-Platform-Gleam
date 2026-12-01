@@ -132,7 +132,7 @@ fn c1_class() -> jr.Class {
             jr.Method("damage_2", ["int", "int"], False, c1_m13__damage), 
             jr.Method("getDamage_1", ["int"], False, c1_m14__getdamage), 
             jr.Method("set_1", ["GL"], False, c1_m15__set), 
-            jr.Method("jinit_7", ["String", "RemoteInfo", "int", "PickedUpLayerInterfaceFactoryInterface", "Animation", "Rectangle", "ViewPositionBase"], False, c1_jinit4)],
+            jr.Method("jinit_7", ["String", "RemoteInfo", "int", "PickedUpLayerInterfaceFactoryInterface", "Animation", "GameRectangle", "ViewPositionBase"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

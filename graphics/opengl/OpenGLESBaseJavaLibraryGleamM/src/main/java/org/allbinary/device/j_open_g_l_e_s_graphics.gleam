@@ -77,7 +77,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setOrthoginalMode_0", [], False, c1_m8__setorthoginalmode), 
             jr.Method("setCameraMode_0", [], False, c1_m9__setcameramode), 
             jr.Method("getGl10_0", [], False, c1_m10__getgl10), 
-            jr.Method("setFontDebug_2", ["Font", "FontDebugBase"], False, c1_m11__setfontdebug), 
+            jr.Method("setFontDebug_2", ["MidpFont", "FontDebugBase"], False, c1_m11__setfontdebug), 
             jr.Method("jinit_0", [], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,

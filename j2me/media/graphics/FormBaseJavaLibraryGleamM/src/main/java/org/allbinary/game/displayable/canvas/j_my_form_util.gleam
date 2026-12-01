@@ -35,11 +35,11 @@ fn c1_m6__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
         case jr.truth(jr.lt(jr.call(l_display_info, "getLastHeight_0", []), jr.JInt(320))) {
             True -> {
-            jr.set_field(this, "popupMenuRectangle", jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(0), jr.JInt(25)]), l_width, jr.add(jr.mul(jr.call(l_font, "getHeight_0", []), jr.JInt(4)), jr.JInt(2))]))
+            jr.set_field(this, "popupMenuRectangle", jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(0), jr.JInt(25)]), l_width, jr.add(jr.mul(jr.call(l_font, "getHeight_0", []), jr.JInt(4)), jr.JInt(2))]))
             Nil
         }
             False -> {
-            jr.set_field(this, "popupMenuRectangle", jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(0), jr.sub(jr.call(l_display_info, "getLastHalfHeight_0", []), jr.JInt(70))]), l_width, jr.mul(jr.call(l_font, "getHeight_0", []), jr.JInt(5))]))
+            jr.set_field(this, "popupMenuRectangle", jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(0), jr.sub(jr.call(l_display_info, "getLastHalfHeight_0", []), jr.JInt(70))]), l_width, jr.mul(jr.call(l_font, "getHeight_0", []), jr.JInt(5))]))
             Nil
         }
         }

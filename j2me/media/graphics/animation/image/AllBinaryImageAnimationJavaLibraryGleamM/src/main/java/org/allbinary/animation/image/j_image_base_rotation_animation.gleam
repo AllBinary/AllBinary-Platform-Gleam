@@ -88,7 +88,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getHeight_0", [], False, c1_m10__getheight), 
             jr.Method("close_0", [], False, c1_m11__close), 
             jr.Method("finalize_0", [], False, c1_m12__finalize), 
-            jr.Method("jinit_4", ["Image", "AngleInfo", "short", "AnimationBehavior"], False, c1_jinit2)],
+            jr.Method("jinit_4", ["MidpImage", "AngleInfo", "short", "AnimationBehavior"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

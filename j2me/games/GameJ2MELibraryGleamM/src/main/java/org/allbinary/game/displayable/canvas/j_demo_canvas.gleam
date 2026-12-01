@@ -990,16 +990,8 @@ fn c1_jinit35(this: jr.V, jargs: List(jr.V)) -> jr.V {
     this
 }
 
-fn c1_class() -> jr.Class {
-    jr.Class(
-        "DemoCanvas",
-        "org.allbinary.game.displayable.canvas.DemoCanvas",
-        "RunnableCanvas",
-        ["GameCanvasRunnableInterface", "MenuListener", "DisplayChangeEventListener", "DemoPaintableInterface"],
-        False,
-        [#("basicColorFactory", jr.JNull), #("myCommandsFactory", jr.JNull), #("gameAdStateFactory", jr.JNull), #("gameInputStrings", jr.JNull), #("gameStateFactory", jr.JNull), #("threadFactoryUtil", jr.JNull), #("formUtil", jr.JNull), #("fullscreenPaintable", jr.JNull), #("basicGameDemoPaintable", jr.JNull), #("specialAnimationInterface", jr.JNull), #("paintedSpecialAnimationInterface", jr.JNull), #("fullScreenUtil", jr.JNull), #("gameCanvas", jr.JNull), #("highScoresHelper", jr.JNull), #("realHighScoresPaintable", jr.JNull), #("highScoresPaintable", jr.JNull), #("state", jr.JInt(0)), #("canvasThread", jr.JNull), #("timeDelayHelper", jr.JNull), #("basicColor", jr.JNull), #("abeClientInformation", jr.JNull), #("highScoresFactoryInterface", jr.JNull), #("menuInputProcessor", jr.JNull), #("menuForm", jr.JNull), #("gameInitializationInterfaceFactoryInterface", jr.JNull), #("initialized", jr.JBool(False)), #("demoGameRunnable", jr.JNull), #("defaultPaintableInterface", jr.JNull), #("paintableInterface", jr.JNull), #("overlayPaintable", jr.JNull), #("progressPaintable", jr.JNull), #("tempWait", jr.JInt(0)), #("inputToGameKeyMapping", jr.JNull), #("gameRunnable", jr.JNull), #("isSingleKeyRepeatableProcessing", jr.JBool(False)), #("NONE", jr.JNull), #("gameKeyEventFactory", jr.JNull), #("lastKeyNotMapped", jr.JInt(0)), #("SET_STATE", jr.JNull), #("baseGameStatistics", jr.JNull)],
-        [#("id", jr.as_i(jr.JInt(0))), #("BOT_GAME_STATS", jr.JStr("Bot Game Statistics: ")), #("TYPE", jr.as_i(jr.JInt(3)))],
-        [
+fn c1_methods_1(tail: List(jr.Method)) -> List(jr.Method) {
+    [
             jr.Method("onEvent_1", ["AllBinaryEventObject"], False, c1_m36__onevent), 
             jr.Method("onDisplayChangeEvent_1", ["DisplayChangeEvent"], False, c1_m37__ondisplaychangeevent), 
             jr.Method("getCustomCommands_0", [], False, c1_m38__getcustomcommands), 
@@ -1063,7 +1055,11 @@ fn c1_class() -> jr.Class {
             jr.Method("setDefaultPaintableInterface_1", ["Paintable"], False, c1_m104__setdefaultpaintableinterface), 
             jr.Method("getDefaultPaintableInterface_0", [], False, c1_m105__getdefaultpaintableinterface), 
             jr.Method("getHighScoresFactoryInterface_0", [], False, c1_m106__gethighscoresfactoryinterface), 
-            jr.Method("setMenuInputProcessor_1", ["BasicMenuInputProcessor"], False, c1_m107__setmenuinputprocessor), 
+            jr.Method("setMenuInputProcessor_1", ["BasicMenuInputProcessor"], False, c1_m107__setmenuinputprocessor), ..c1_methods_2(tail)]
+}
+
+fn c1_methods_2(tail: List(jr.Method)) -> List(jr.Method) {
+    [
             jr.Method("getMenuInputProcessor_0", [], False, c1_m108__getmenuinputprocessor), 
             jr.Method("getMenuForm_0", [], False, c1_m109__getmenuform), 
             jr.Method("setMenuForm_1", ["ScrollSelectionForm"], False, c1_m110__setmenuform), 
@@ -1078,8 +1074,20 @@ fn c1_class() -> jr.Class {
             jr.Method("getGameInitializationInterfaceFactoryInterface_0", [], False, c1_m119__getgameinitializationinterfacefactoryinterface), 
             jr.Method("getType_0", [], False, c1_m121__gettype), 
             jr.Method("getTitle_0", [], False, c1_m122__gettitle), 
-            jr.Method("isPaused_0", [], False, c1_m123__ispaused), 
-            jr.Method("jinit_7", ["AbeClientInformationInterface", "CommandListener", "HighScoresFactoryInterface", "Paintable", "InitUpdatePaintable", "BasicBuildGameInitializerFactory", "boolean"], False, c1_jinit35)],
+            jr.Method("isPaused_0", [], False, c1_m123__ispaused), ..tail]
+}
+
+fn c1_class() -> jr.Class {
+    jr.Class(
+        "DemoCanvas",
+        "org.allbinary.game.displayable.canvas.DemoCanvas",
+        "RunnableCanvas",
+        ["GameCanvasRunnableInterface", "MenuListener", "DisplayChangeEventListener", "DemoPaintableInterface"],
+        False,
+        [#("basicColorFactory", jr.JNull), #("myCommandsFactory", jr.JNull), #("gameAdStateFactory", jr.JNull), #("gameInputStrings", jr.JNull), #("gameStateFactory", jr.JNull), #("threadFactoryUtil", jr.JNull), #("formUtil", jr.JNull), #("fullscreenPaintable", jr.JNull), #("basicGameDemoPaintable", jr.JNull), #("specialAnimationInterface", jr.JNull), #("paintedSpecialAnimationInterface", jr.JNull), #("fullScreenUtil", jr.JNull), #("gameCanvas", jr.JNull), #("highScoresHelper", jr.JNull), #("realHighScoresPaintable", jr.JNull), #("highScoresPaintable", jr.JNull), #("state", jr.JInt(0)), #("canvasThread", jr.JNull), #("timeDelayHelper", jr.JNull), #("basicColor", jr.JNull), #("abeClientInformation", jr.JNull), #("highScoresFactoryInterface", jr.JNull), #("menuInputProcessor", jr.JNull), #("menuForm", jr.JNull), #("gameInitializationInterfaceFactoryInterface", jr.JNull), #("initialized", jr.JBool(False)), #("demoGameRunnable", jr.JNull), #("defaultPaintableInterface", jr.JNull), #("paintableInterface", jr.JNull), #("overlayPaintable", jr.JNull), #("progressPaintable", jr.JNull), #("tempWait", jr.JInt(0)), #("inputToGameKeyMapping", jr.JNull), #("gameRunnable", jr.JNull), #("isSingleKeyRepeatableProcessing", jr.JBool(False)), #("NONE", jr.JNull), #("gameKeyEventFactory", jr.JNull), #("lastKeyNotMapped", jr.JInt(0)), #("SET_STATE", jr.JNull), #("baseGameStatistics", jr.JNull)],
+        [#("id", jr.as_i(jr.JInt(0))), #("BOT_GAME_STATS", jr.JStr("Bot Game Statistics: ")), #("TYPE", jr.as_i(jr.JInt(3)))],
+        c1_methods_1([
+            jr.Method("jinit_7", ["AbeClientInformationInterface", "CommandListener", "HighScoresFactoryInterface", "Paintable", "InitUpdatePaintable", "BasicBuildGameInitializerFactory", "boolean"], False, c1_jinit35)]),
         c1_jfields,
         c1_jclinit,
     )

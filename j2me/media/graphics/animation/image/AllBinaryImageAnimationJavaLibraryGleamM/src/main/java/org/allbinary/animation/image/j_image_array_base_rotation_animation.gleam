@@ -140,7 +140,7 @@ fn c1_m18__finalize(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_original_image_array, l_angle_info, l_animation_behavior] = jargs
-        jr.super_init("RotationAnimation", this, [l_angle_info, jr.call_static("CircularIndexUtil", "createInstance_1", [jr.div(jr.JInt(360), jr.to_i(jr.call(jr.call(l_angle_info, "getAngleIncrementInfo_0", []), "getAngleIncrement_0", [])))]), l_animation_behavior])
+        jr.super_init("RotationAnimation", this, [l_angle_info, jr.call_static("CircularIndexUtil", "createInstance_1", [jr.div(jr.JInt(360), jr.call(jr.call(l_angle_info, "getAngleIncrementInfo_0", []), "getAngleIncrement_0", []))]), l_animation_behavior])
         c1_jfields(this)
         jr.set_field(this, "originalImageArray", l_original_image_array)
         jr.call(this, "setImageArray_1", [jr.call(jr.get_field(this, "imageModifierUtil"), "getImageArray_1", [l_original_image_array])])
@@ -165,11 +165,11 @@ fn c1_class() -> jr.Class {
             jr.Method("setFrame_1", ["int"], False, c1_m11__setframe), 
             jr.Method("setSequence_1", ["intArr"], False, c1_m12__setsequence), 
             jr.Method("getSequence_0", [], False, c1_m13__getsequence), 
-            jr.Method("setImageArray_1", ["ImageArr"], False, c1_m14__setimagearray), 
+            jr.Method("setImageArray_1", ["MidpImageArr"], False, c1_m14__setimagearray), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m16__paintxy), 
             jr.Method("close_0", [], False, c1_m17__close), 
             jr.Method("finalize_0", [], False, c1_m18__finalize), 
-            jr.Method("jinit_3", ["ImageArr", "AngleInfo", "AnimationBehavior"], False, c1_jinit6)],
+            jr.Method("jinit_3", ["MidpImageArr", "AngleInfo", "AnimationBehavior"], False, c1_jinit6)],
         c1_jfields,
         c1_jclinit,
     )

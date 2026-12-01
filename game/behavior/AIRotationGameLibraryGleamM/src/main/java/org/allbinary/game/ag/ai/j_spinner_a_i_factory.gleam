@@ -18,7 +18,7 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 
 fn c1_m1__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_hashtable, l_owner_layer_interface, l_game_input] = jargs
-        let l_direction = jr.array_of("I", [jr.get_static("Canvas", "LEFT")])
+        let l_direction = jr.array_of("I", [jr.get_static("MidpCanvas", "LEFT")])
     jr.new("SpinnerAI", [l_direction, l_owner_layer_interface, l_game_input])
 }
 

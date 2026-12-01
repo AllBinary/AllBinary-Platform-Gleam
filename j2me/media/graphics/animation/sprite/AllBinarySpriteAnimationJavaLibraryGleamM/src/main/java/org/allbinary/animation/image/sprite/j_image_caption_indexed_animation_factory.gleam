@@ -87,7 +87,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("getInstance_1", ["int"], False, c1_m16__getinstance), 
             jr.Method("setInitialScale_1", ["ScaleProperties"], False, c1_m17__setinitialscale), 
-            jr.Method("jinit_11", ["Image", "Image", "Sound", "int", "int", "int", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit15)],
+            jr.Method("jinit_11", ["MidpImage", "MidpImage", "Sound", "int", "int", "int", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit15)],
         c1_jfields,
         c1_jclinit,
     )

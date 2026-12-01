@@ -67,7 +67,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setCanvas_1", ["MyCanvas"], False, c1_m6__setcanvas), 
             jr.Method("getCanvas_0", [], False, c1_m7__getcanvas), 
             jr.Method("processInputList_0", [], False, c1_m8__processinputlist), 
-            jr.Method("jinit_3", ["BasicArrayList", "int", "Canvas"], False, c1_jinit3)],
+            jr.Method("jinit_3", ["BasicArrayList", "int", "MidpCanvas"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

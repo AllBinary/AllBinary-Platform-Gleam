@@ -44,7 +44,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("setFont_2", ["Font", "Graphics"], False, c1_m3__setfont), 
+            jr.Method("setFont_2", ["MidpFont", "Graphics"], False, c1_m3__setfont), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

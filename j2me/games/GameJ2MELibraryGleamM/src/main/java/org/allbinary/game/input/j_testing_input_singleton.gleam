@@ -31,12 +31,12 @@ fn c1_m7__initinputprocessorsfortestinput(this: jr.V, jargs: List(jr.V)) -> jr.V
     let assert [l_a_test_input_interface] = jargs
         let l_test_input_interface = l_a_test_input_interface
         jr.set_field(this, "testInputPaintable", l_test_input_interface)
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "UP"), jr.new_with("TestingInputSingleton$1", this, [#("jc_testInputInterface", l_test_input_interface)], []))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "DOWN"), jr.new_with("TestingInputSingleton$2", this, [#("jc_testInputInterface", l_test_input_interface)], []))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "LEFT"), jr.new_with("TestingInputSingleton$3", this, [#("jc_testInputInterface", l_test_input_interface)], []))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "RIGHT"), jr.new_with("TestingInputSingleton$4", this, [#("jc_testInputInterface", l_test_input_interface)], []))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM7"), jr.new_with("TestingInputSingleton$5", this, [#("jc_testInputInterface", l_test_input_interface)], []))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM9"), jr.new_with("TestingInputSingleton$6", this, [#("jc_testInputInterface", l_test_input_interface)], []))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "UP"), jr.new_with("TestingInputSingleton$1", this, [#("jc_testInputInterface", l_test_input_interface)], []))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "DOWN"), jr.new_with("TestingInputSingleton$2", this, [#("jc_testInputInterface", l_test_input_interface)], []))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "LEFT"), jr.new_with("TestingInputSingleton$3", this, [#("jc_testInputInterface", l_test_input_interface)], []))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "RIGHT"), jr.new_with("TestingInputSingleton$4", this, [#("jc_testInputInterface", l_test_input_interface)], []))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM7"), jr.new_with("TestingInputSingleton$5", this, [#("jc_testInputInterface", l_test_input_interface)], []))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM9"), jr.new_with("TestingInputSingleton$6", this, [#("jc_testInputInterface", l_test_input_interface)], []))
         jr.call_static("GameInputProcessorUtil", "init_1", [jr.get_field(this, "inputProcessorArray")])
     jr.JNull
 }

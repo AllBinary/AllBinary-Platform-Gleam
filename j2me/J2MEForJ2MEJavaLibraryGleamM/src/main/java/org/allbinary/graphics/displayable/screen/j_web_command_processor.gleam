@@ -54,7 +54,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
-            jr.Method("process_3", ["CommandListener", "Command", "Canvas"], False, c1_m6__process), 
+            jr.Method("process_3", ["CommandListener", "Command", "MidpCanvas"], False, c1_m6__process), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

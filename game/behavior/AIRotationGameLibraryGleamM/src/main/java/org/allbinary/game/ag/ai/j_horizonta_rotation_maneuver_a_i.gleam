@@ -55,7 +55,7 @@ fn c1_m8__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_index = jr.as_i(jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", []))
         case jr.truth(case jr.truth(jr.eq(jr.rem(l_index, jr.get_field(this, "currentSpeedDivisor")), jr.JInt(0))) { True -> jr.eq(jr.rem(l_index, jr.JInt(2)), jr.JInt(0)) False -> jr.JBool(False) }) {
             True -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "UP")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "UP")])
             jr.call(jr.get_field(this, "velocityInterface"), "limitMaxXYVelocity_1", [jr.div(jr.call(jr.get_field(this, "velocityInterface"), "getMaxForwardVelocity_0", []), jr.get_field(this, "currentSpeedDivisor"))])
             Nil
         }
@@ -64,12 +64,12 @@ fn c1_m8__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_field(this, "circularIndexUtil"), "next_0", [])
         case jr.truth(jr.eq(l_frame, jr.call(jr.get_field(l_angle_increment_info, "LEFT_FRAME"), "intValue_0", []))) {
             True -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM0")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM0")])
             Nil
         }
             False -> case jr.truth(jr.eq(l_frame, jr.call(jr.get_field(l_angle_increment_info, "RIGHT_FRAME"), "intValue_0", []))) {
             True -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_POUND")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_POUND")])
             Nil
         }
             False -> Nil

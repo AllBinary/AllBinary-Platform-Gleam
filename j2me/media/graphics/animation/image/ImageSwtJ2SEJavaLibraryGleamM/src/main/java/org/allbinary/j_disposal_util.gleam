@@ -76,7 +76,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("disposeImage_1", ["Image"], False, c1_m4__disposeimage), 
+            jr.Method("disposeImage_1", ["MidpImage"], False, c1_m4__disposeimage), 
             jr.Method("disposeResource_1", ["Resource"], False, c1_m5__disposeresource), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,

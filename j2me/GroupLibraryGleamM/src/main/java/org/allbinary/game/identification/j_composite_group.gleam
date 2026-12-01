@@ -77,10 +77,10 @@ fn c1_class() -> jr.Class {
         [],
         [
             jr.Method("clear_0", [], False, c1_m5__clear), 
-            jr.Method("add_1", ["Group"], False, c1_m6__add), 
-            jr.Method("isInGroup_1", ["Group"], False, c1_m7__isingroup), 
+            jr.Method("add_1", ["GameGroup"], False, c1_m6__add), 
+            jr.Method("isInGroup_1", ["GameGroup"], False, c1_m7__isingroup), 
             jr.Method("getGroup_0", [], False, c1_m8__getgroup), 
-            jr.Method("jinit_1", ["Group"], False, c1_jinit4)],
+            jr.Method("jinit_1", ["GameGroup"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

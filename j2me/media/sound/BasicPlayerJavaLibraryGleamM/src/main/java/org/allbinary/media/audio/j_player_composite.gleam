@@ -160,7 +160,7 @@ fn c1_jinit5(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.super_init("Object", this, [])
     c1_jfields(this)
         jr.set_field(this, "player", l_player)
-        jr.set_field(jr.get_field(this, "timeElapsedHelper"), "delay", jr.as_i(l_repeat_time))
+        jr.set_field(jr.get_field(this, "timeElapsedHelper"), "delay", l_repeat_time)
     this
 }
 

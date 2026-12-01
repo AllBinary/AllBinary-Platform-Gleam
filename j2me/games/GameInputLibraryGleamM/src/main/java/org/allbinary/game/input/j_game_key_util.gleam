@@ -21,7 +21,7 @@ fn c1_m2__isdirectionkey(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_key] = jargs
     let l_key = jr.as_i(l_key)
     jr.method(fn() {
-            case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "UP"))) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "DOWN")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "LEFT")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "RIGHT")) }) {
+            case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "UP"))) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "DOWN")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "LEFT")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "RIGHT")) }) {
             True -> {
             jr.ret(jr.JBool(True))
             Nil

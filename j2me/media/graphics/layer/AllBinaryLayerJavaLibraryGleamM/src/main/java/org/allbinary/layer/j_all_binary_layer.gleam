@@ -92,7 +92,7 @@ fn c1_m21__gety2(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m22__getz2(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_i(jr.to_i(jr.add(jr.to_j(jr.call(this, "getZP_0", [])), jr.call_inherited(this, "AllBinaryLayer", "getDepth_0", []))))
+    jr.as_i(jr.to_i(jr.add(jr.call(this, "getZP_0", []), jr.call_inherited(this, "AllBinaryLayer", "getDepth_0", []))))
 }
 
 fn c1_m23__getname(this: jr.V, jargs: List(jr.V)) -> jr.V {
@@ -259,7 +259,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getMultiPlayerType_0", [], False, c1_m38__getmultiplayertype), 
             jr.Method("toStringAppend_1", ["StringMaker"], False, c1_m40__tostringappend), 
             jr.Method("toString_0", [], False, c1_m41__tostring), 
-            jr.Method("jinit_3", ["String", "Rectangle", "ViewPositionBase"], False, c1_jinit7)],
+            jr.Method("jinit_3", ["String", "GameRectangle", "ViewPositionBase"], False, c1_jinit7)],
         c1_jfields,
         c1_jclinit,
     )

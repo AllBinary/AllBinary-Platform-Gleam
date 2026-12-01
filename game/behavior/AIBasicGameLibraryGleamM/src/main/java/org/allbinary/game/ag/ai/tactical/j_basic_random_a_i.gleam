@@ -10,7 +10,7 @@ pub fn jclasses() -> List(jr.Class) {
 
 fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "i_random", jr.as_i(jr.JInt(0)))
-    jr.set_field(this, "keyArray", jr.array_of("I", [jr.get_static("Canvas", "UP"), jr.get_static("Canvas", "DOWN"), jr.get_static("Canvas", "LEFT"), jr.get_static("Canvas", "RIGHT"), jr.get_static("Canvas", "KEY_NUM1"), jr.get_static("Canvas", "KEY_NUM7"), jr.get_static("Canvas", "KEY_NUM9")]))
+    jr.set_field(this, "keyArray", jr.array_of("I", [jr.get_static("MidpCanvas", "UP"), jr.get_static("MidpCanvas", "DOWN"), jr.get_static("MidpCanvas", "LEFT"), jr.get_static("MidpCanvas", "RIGHT"), jr.get_static("MidpCanvas", "KEY_NUM1"), jr.get_static("MidpCanvas", "KEY_NUM7"), jr.get_static("MidpCanvas", "KEY_NUM9")]))
     jr.set_field(this, "myRandomFactory", jr.call_static("MyRandomFactory", "getInstance_0", []))
     jr.JNull
 }

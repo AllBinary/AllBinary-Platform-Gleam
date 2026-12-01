@@ -44,8 +44,8 @@ fn c1_m3__createwh(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m7__inithwh(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.as_i(jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "width"), jr.JInt(2)))))
-        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.as_i(jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "height"), jr.JInt(2)))))
+        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "width"), jr.JInt(2))))
+        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "height"), jr.JInt(2))))
         case jr.truth(jr.call_static("AndroidUtil", "isAndroid_0", [])) {
             True -> {
             jr.compound(fn() { jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx") }, fn(jv) { jr.add(jv, jr.JInt(3)) }, fn(jv) { jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jv) })
@@ -102,13 +102,13 @@ fn c1_class() -> jr.Class {
         [#("animationFactorySpriteScaleUtil", jr.JNull), #("basicColorArray", jr.JNull)],
         [],
         [
-            jr.Method("createCWHDXY_7", ["Image", "BasicColorArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], True, c1_m1__createcwhdxy), 
-            jr.Method("createCWH_5", ["Image", "BasicColorArr", "int", "int", "AnimationBehaviorFactory"], True, c1_m2__createcwh), 
-            jr.Method("createWH_4", ["Image", "int", "int", "AnimationBehaviorFactory"], True, c1_m3__createwh), 
+            jr.Method("createCWHDXY_7", ["MidpImage", "BasicColorArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], True, c1_m1__createcwhdxy), 
+            jr.Method("createCWH_5", ["MidpImage", "BasicColorArr", "int", "int", "AnimationBehaviorFactory"], True, c1_m2__createcwh), 
+            jr.Method("createWH_4", ["MidpImage", "int", "int", "AnimationBehaviorFactory"], True, c1_m3__createwh), 
             jr.Method("initHWH_0", [], False, c1_m7__inithwh), 
             jr.Method("getInstance_1", ["int"], False, c1_m8__getinstance), 
             jr.Method("getInstanceAnimation_1", ["Animation"], False, c1_m9__getinstanceanimation), 
-            jr.Method("jinit_8", ["Image", "BasicColorArr", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit6)],
+            jr.Method("jinit_8", ["MidpImage", "BasicColorArr", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit6)],
         c1_jfields,
         c1_jclinit,
     )

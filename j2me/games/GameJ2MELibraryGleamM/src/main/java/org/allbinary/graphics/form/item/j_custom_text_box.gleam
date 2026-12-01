@@ -147,7 +147,7 @@ fn c1_class() -> jr.Class {
             jr.Method("paint_1", ["Graphics"], False, c1_m11__paint), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m12__paintxy), 
             jr.Method("getTextFieldItem_0", [], False, c1_m13__gettextfielditem), 
-            jr.Method("jinit_8", ["CommandListener", "String", "String", "int", "int", "Font", "BasicColor", "BasicColor"], False, c1_jinit2)],
+            jr.Method("jinit_8", ["CommandListener", "String", "String", "int", "int", "MidpFont", "BasicColor", "BasicColor"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

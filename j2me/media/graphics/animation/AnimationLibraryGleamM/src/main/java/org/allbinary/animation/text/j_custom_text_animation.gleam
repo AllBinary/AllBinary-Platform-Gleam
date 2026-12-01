@@ -43,7 +43,7 @@ fn c1_m8__setscale(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> Nil
         }
         jr.set_field(this, "hasChanged", jr.JBool(True))
-        jr.set_field(this, "font", jr.call_static("Font", "getFont_3", [jr.get_static("Font", "FACE_SYSTEM"), jr.get_static("Font", "STYLE_PLAIN"), jr.to_i(jr.mul(jr.to_f(jr.get_field(this, "fontSize")), l_scale_x))]))
+        jr.set_field(this, "font", jr.call_static("MidpFont", "getFont_3", [jr.get_static("MidpFont", "FACE_SYSTEM"), jr.get_static("MidpFont", "STYLE_PLAIN"), jr.to_i(jr.mul(jr.to_f(jr.get_field(this, "fontSize")), l_scale_x))]))
     jr.JNull
 }
 
@@ -93,7 +93,7 @@ fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.super_init("TextAnimation", this, [l_text, l_animation_behavior])
         c1_jfields(this)
         jr.set_field(this, "fontSize", jr.as_i(l_font_size))
-        jr.set_field(this, "font", jr.call_static("Font", "getFont_3", [jr.get_static("Font", "FACE_SYSTEM"), jr.get_static("Font", "STYLE_PLAIN"), l_font_size]))
+        jr.set_field(this, "font", jr.call_static("MidpFont", "getFont_3", [jr.get_static("MidpFont", "FACE_SYSTEM"), jr.get_static("MidpFont", "STYLE_PLAIN"), l_font_size]))
     this
 }
 

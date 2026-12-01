@@ -121,7 +121,7 @@ fn c1_m18__processtick(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> Nil
         }
         jr.call(jr.get_field(this, "movement"), "process_1", [this])
-        jr.compound(fn() { jr.get_field(this, "totalDamage") }, fn(jv) { jr.add(jv, jr.to_i(jr.call(jr.get_field(this, "weaponProperties"), "getDissipation_0", []))) }, fn(jv) { jr.set_field(this, "totalDamage", jv) })
+        jr.compound(fn() { jr.get_field(this, "totalDamage") }, fn(jv) { jr.add(jv, jr.call(jr.get_field(this, "weaponProperties"), "getDissipation_0", [])) }, fn(jv) { jr.set_field(this, "totalDamage", jv) })
     jr.JNull
 }
 
@@ -339,7 +339,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getWeaponPropertiesP_0", [], False, c1_m41__getweaponpropertiesp), 
             jr.Method("implmentsTickableInterface_0", [], False, c1_m42__implmentstickableinterface), 
             jr.Method("set_1", ["GL"], False, c1_m43__set), 
-            jr.Method("jinit_8", ["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "Rectangle", "ViewPositionBase"], False, c1_jinit12)],
+            jr.Method("jinit_8", ["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "GameRectangle", "ViewPositionBase"], False, c1_jinit12)],
         c1_jfields,
         c1_jclinit,
     )

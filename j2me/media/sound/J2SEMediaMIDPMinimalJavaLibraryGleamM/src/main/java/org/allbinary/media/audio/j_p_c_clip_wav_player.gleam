@@ -103,7 +103,7 @@ fn c1_m17__setvolumef(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m18__getduration(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_j(jr.div(jr.call(jr.get_field(this, "clip"), "getMicrosecondLength_0", []), jr.JLong(1000)))
+    jr.as_j(jr.div(jr.call(jr.get_field(this, "clip"), "getMicrosecondLength_0", []), jr.JInt(1000)))
 }
 
 fn c1_m19__update(this: jr.V, jargs: List(jr.V)) -> jr.V {

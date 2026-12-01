@@ -81,7 +81,7 @@ fn c1_m14__getsequence(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit3(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_sprite, l_image, l_angle_info, l_animation_behavior] = jargs
-        jr.super_init("RotationAnimation", this, [l_angle_info, jr.call_static("CircularIndexUtil", "createInstance_1", [jr.div(jr.JInt(360), jr.to_i(jr.call(jr.call(l_angle_info, "getAngleIncrementInfo_0", []), "getAngleIncrement_0", [])))]), l_animation_behavior])
+        jr.super_init("RotationAnimation", this, [l_angle_info, jr.call_static("CircularIndexUtil", "createInstance_1", [jr.div(jr.JInt(360), jr.call(jr.call(l_angle_info, "getAngleIncrementInfo_0", []), "getAngleIncrement_0", []))]), l_animation_behavior])
         c1_jfields(this)
         jr.set_field(this, "sprite", l_sprite)
         jr.set_field(this, "image", l_image)
@@ -109,7 +109,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getFrame_0", [], False, c1_m12__getframe), 
             jr.Method("setSequence_1", ["intArr"], False, c1_m13__setsequence), 
             jr.Method("getSequence_0", [], False, c1_m14__getsequence), 
-            jr.Method("jinit_4", ["Sprite", "Image", "AngleInfo", "AnimationBehavior"], False, c1_jinit3)],
+            jr.Method("jinit_4", ["Sprite", "MidpImage", "AngleInfo", "AnimationBehavior"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

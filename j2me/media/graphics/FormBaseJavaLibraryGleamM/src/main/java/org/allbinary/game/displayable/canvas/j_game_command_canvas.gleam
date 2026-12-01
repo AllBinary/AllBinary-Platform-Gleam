@@ -34,7 +34,7 @@ fn c1_m22__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         jr.try_catch(fn() {
             let l_font = jr.call(l_graphics, "getFont_0", [])
-            jr.call(jr.get_inherited(this, "GameCommandCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "commonStrings"), "START")]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_WIDTH")]), "appendint_1", [jr.call_static("MyFontProcessor", "defaultCharWidth_1", [l_font])]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_HEIGHT")]), "appendint_1", [jr.call(l_font, "getHeight_0", [])]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "UPDATE_MEASUREMENT")])
+            jr.call(jr.get_inherited(this, "GameCommandCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "commonStrings"), "START")]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_WIDTH")]), "appendint_1", [jr.to_i(jr.call_static("MyFontProcessor", "defaultCharWidth_1", [l_font]))]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_HEIGHT")]), "appendint_1", [jr.to_i(jr.call(l_font, "getHeight_0", []))]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "UPDATE_MEASUREMENT")])
             jr.set_field(this, "fontHeight", jr.as_i(jr.call(l_font, "getHeight_0", [])))
             let l_rectangle = jr.call(this, "createRectangle_1", [jr.call(jr.get_field(this, "menuForm"), "size_0", [])])
             jr.call(jr.get_field(this, "menuForm"), "init_2", [l_rectangle, jr.get_field(jr.call_static("FormTypeFactory", "getInstance_0", []), "VERTICAL_CENTER_FORM")])
@@ -96,7 +96,7 @@ fn c1_m28__createrectangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_height = jr.as_i(jr.mul(l_size, jr.get_field(this, "fontHeight")))
         let l_start_y = jr.as_i(jr.sub(jr.div(jr.mul(jr.call(jr.get_inherited(this, "GameCommandCanvas", "displayInfo"), "getLastHeight_0", []), jr.JInt(2)), jr.JInt(3)), l_height))
         let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
-        let l_rectangle = jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(30), l_start_y]), jr.sub(jr.call(jr.get_inherited(this, "GameCommandCanvas", "displayInfo"), "getLastWidth_0", []), jr.JInt(30)), l_start_y])
+        let l_rectangle = jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(30), l_start_y]), jr.sub(jr.call(jr.get_inherited(this, "GameCommandCanvas", "displayInfo"), "getLastWidth_0", []), jr.JInt(30)), l_start_y])
     l_rectangle
 }
 

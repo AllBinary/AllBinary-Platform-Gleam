@@ -143,7 +143,7 @@ fn c1_class() -> jr.Class {
             jr.Method("set_1", ["GL"], False, c1_m5__set), 
             jr.Method("drawRegion_9", ["GL10", "int", "float", "float", "float", "float", "int", "int", "int"], False, c1_m10__drawregion), 
             jr.Method("draw_4", ["GL10", "int", "int", "int"], False, c1_m11__draw), 
-            jr.Method("jinit_3", ["Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_jinit3)],
+            jr.Method("jinit_3", ["MidpImage", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

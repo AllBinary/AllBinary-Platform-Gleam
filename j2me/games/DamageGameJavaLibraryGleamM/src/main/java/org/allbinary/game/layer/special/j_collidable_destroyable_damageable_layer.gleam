@@ -320,7 +320,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getDamage_1", ["int"], False, c1_m21__getdamage), 
             jr.Method("isDestroyed_0", [], False, c1_m22__isdestroyed), 
             jr.Method("getGroupInterface_0", [], False, c1_m23__getgroupinterface), 
-            jr.Method("setGroupInterface_1", ["GroupArr"], False, c1_m24__setgroupinterface), 
+            jr.Method("setGroupInterface_1", ["GameGroupArr"], False, c1_m24__setgroupinterface), 
             jr.Method("setAllBinaryGameLayerManager_1", ["AllBinaryGameLayerManager"], False, c1_m25__setallbinarygamelayermanager), 
             jr.Method("isReadyForExplosion_0", [], False, c1_m26__isreadyforexplosion), 
             jr.Method("setReadyForExplosion_1", ["boolean"], False, c1_m27__setreadyforexplosion), 
@@ -354,7 +354,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getPartInterfaceArray_0", [], False, c1_m55__getpartinterfacearray), 
             jr.Method("toStringAppend_1", ["StringMaker"], False, c1_m57__tostringappend), 
             jr.Method("toString_0", [], False, c1_m58__tostring), 
-            jr.Method("jinit_4", ["GroupArr", "String", "Rectangle", "ViewPositionBase"], False, c1_jinit16)],
+            jr.Method("jinit_4", ["GameGroupArr", "String", "GameRectangle", "ViewPositionBase"], False, c1_jinit16)],
         c1_jfields,
         c1_jclinit,
     )

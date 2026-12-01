@@ -53,8 +53,8 @@ fn c1_class() -> jr.Class {
         [],
         [#("instance", jr.JNull)],
         [
-            jr.Method("defaultCharWidth_1", ["Font"], True, c1_m1__defaultcharwidth), 
-            jr.Method("defaultStringWidth_2", ["Font", "int"], True, c1_m2__defaultstringwidth), 
+            jr.Method("defaultCharWidth_1", ["MidpFont"], True, c1_m1__defaultcharwidth), 
+            jr.Method("defaultStringWidth_2", ["MidpFont", "int"], True, c1_m2__defaultstringwidth), 
             jr.Method("getInstance_0", [], True, c1_m4__getinstance), 
             jr.Method("process_1", ["Graphics"], False, c1_m5__process), 
             jr.Method("jinit_0", [], False, c1_jinit)],

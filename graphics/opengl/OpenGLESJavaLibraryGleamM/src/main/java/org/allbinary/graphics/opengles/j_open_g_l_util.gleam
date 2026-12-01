@@ -183,7 +183,7 @@ fn c1_class() -> jr.Class {
             jr.Method("onSurfaceCreated_1", ["GL10"], False, c1_m14__onsurfacecreated), 
             jr.Method("onSurfaceCreated_2", ["GL10", "LoadTextures"], False, c1_m15__onsurfacecreated), 
             jr.Method("onSurfaceChanged_2", ["GL10", "OpenGLESGraphics"], False, c1_m17__onsurfacechanged), 
-            jr.Method("addImage_1", ["Image"], False, c1_m18__addimage), 
+            jr.Method("addImage_1", ["MidpImage"], False, c1_m18__addimage), 
             jr.Method("clear_0", [], False, c1_m19__clear), 
             jr.Method("addRunnable_1", ["Runnable"], False, c1_m20__addrunnable), 
             jr.Method("processRunnables_0", [], False, c1_m21__processrunnables), 

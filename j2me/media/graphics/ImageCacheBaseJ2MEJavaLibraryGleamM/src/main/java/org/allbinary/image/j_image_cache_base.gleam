@@ -214,7 +214,7 @@ fn c1_class() -> jr.Class {
             jr.Method("createImageFromInputStream_2", ["Object", "InputStream"], False, c1_m19__createimagefrominputstream), 
             jr.Method("toString_0", [], False, c1_m20__tostring), 
             jr.Method("getHashtableP_0", [], False, c1_m21__gethashtablep), 
-            jr.Method("init_1", ["Image"], False, c1_m22__init), 
+            jr.Method("init_1", ["MidpImage"], False, c1_m22__init), 
             jr.Method("initProgress_0", [], False, c1_m23__initprogress), 
             jr.Method("jinit_0", [], False, c1_jinit11)],
         c1_jfields,

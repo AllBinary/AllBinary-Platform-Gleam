@@ -122,7 +122,7 @@ fn c1_m22__pointerreleased(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_jinit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.super_init("Canvas", this, [])
+    jr.super_init("MidpCanvas", this, [])
     c1_jfields(this)
     this
 }
@@ -131,7 +131,7 @@ fn c1_class() -> jr.Class {
     jr.Class(
         "NullCanvas",
         "javax.microedition.lcdui.NullCanvas",
-        "Canvas",
+        "MidpCanvas",
         [],
         False,
         [],

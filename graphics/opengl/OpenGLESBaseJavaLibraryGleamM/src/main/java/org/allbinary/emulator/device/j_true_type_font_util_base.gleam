@@ -16,7 +16,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "characterArray", jr.new_array("C", 1, [jr.JInt(1)]))
     jr.set_field(this, "size", jr.as_i(jr.call(jr.get_field(this, "pattern"), "length_0", [])))
     jr.set_field(this, "lastCapIndex", jr.as_i(jr.call(jr.get_field(this, "pattern"), "indexOf_1", [jr.JChar(90)])))
-    jr.set_field(this, "currentFont", jr.call_static("Font", "getDefaultFont_0", []))
+    jr.set_field(this, "currentFont", jr.call_static("MidpFont", "getDefaultFont_0", []))
     jr.JNull
 }
 

@@ -150,7 +150,7 @@ fn c1_class() -> jr.Class {
             jr.Method("createImage_3", ["String", "int", "int"], False, c1_m10__createimage), 
             jr.Method("createImageFromInputStream_2", ["Object", "InputStream"], False, c1_m11__createimagefrominputstream), 
             jr.Method("getGlP_0", [], False, c1_m12__getglp), 
-            jr.Method("init_1", ["Image"], False, c1_m13__init), 
+            jr.Method("init_1", ["MidpImage"], False, c1_m13__init), 
             jr.Method("jinit_0", [], False, c1_jinit7)],
         c1_jfields,
         c1_jclinit,

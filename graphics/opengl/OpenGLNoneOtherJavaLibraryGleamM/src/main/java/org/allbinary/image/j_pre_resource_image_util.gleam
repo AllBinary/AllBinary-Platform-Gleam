@@ -53,9 +53,9 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("encapsulate_1", ["Image"], False, c1_m3__encapsulate), 
-            jr.Method("updateGL_2", ["GL", "Image"], False, c1_m4__updategl), 
-            jr.Method("update_2", ["Graphics", "Image"], False, c1_m5__update), 
+            jr.Method("encapsulate_1", ["MidpImage"], False, c1_m3__encapsulate), 
+            jr.Method("updateGL_2", ["GL", "MidpImage"], False, c1_m4__updategl), 
+            jr.Method("update_2", ["Graphics", "MidpImage"], False, c1_m5__update), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

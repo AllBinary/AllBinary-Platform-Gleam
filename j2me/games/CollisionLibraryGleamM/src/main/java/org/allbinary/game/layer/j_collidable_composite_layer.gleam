@@ -94,7 +94,7 @@ fn c1_class() -> jr.Class {
             jr.Method("implmentsCollidableInterface_0", [], False, c1_m8__implmentscollidableinterface), 
             jr.Method("toStringAppend_1", ["StringMaker"], False, c1_m9__tostringappend), 
             jr.Method("toString_0", [], False, c1_m10__tostring), 
-            jr.Method("jinit_4", ["String", "Rectangle", "ViewPositionBase", "CollidableBaseBehaviorFactory"], False, c1_jinit4)],
+            jr.Method("jinit_4", ["String", "GameRectangle", "ViewPositionBase", "CollidableBaseBehaviorFactory"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

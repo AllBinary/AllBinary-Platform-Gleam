@@ -72,8 +72,8 @@ fn c1_m13__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> Nil
         }
-            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getWidth_0", [])), l_canvas_scale))))
-            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getHeight_0", [])), l_canvas_scale))))
+            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getWidth_0", []), l_canvas_scale))))
+            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getHeight_0", []), l_canvas_scale))))
             case jr.truth(l_resize) {
             True -> {
             case jr.truth(jr.lt(jr.get(l_new_width), jr.get(l_new_height))) {
@@ -130,9 +130,9 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
-            jr.Method("createImageForRotation_1", ["Image"], False, c1_m11__createimageforrotation), 
-            jr.Method("createImage_1", ["Image"], False, c1_m12__createimage), 
-            jr.Method("createImageScale_3", ["Image", "float", "boolean"], False, c1_m13__createimagescale), 
+            jr.Method("createImageForRotation_1", ["MidpImage"], False, c1_m11__createimageforrotation), 
+            jr.Method("createImage_1", ["MidpImage"], False, c1_m12__createimage), 
+            jr.Method("createImageScale_3", ["MidpImage", "float", "boolean"], False, c1_m13__createimagescale), 
             jr.Method("jinit_0", [], False, c1_jinit6)],
         c1_jfields,
         c1_jclinit,

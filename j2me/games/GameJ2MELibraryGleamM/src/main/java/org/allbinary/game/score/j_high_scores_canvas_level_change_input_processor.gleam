@@ -47,12 +47,12 @@ fn c1_m10__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_any_type = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             let l_key = jr.as_i(jr.call_static("GameKeyEventUtil", "getKey_1", [l_any_type]))
-            case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "RIGHT"))) {
+            case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "RIGHT"))) {
                 True -> {
                 jr.call(jr.call(jr.call_inherited(this, "HighScoresCanvasLevelChangeInputProcessor", "getHighScoresCanvas_0", []), "getGameInfo_0", []), "nextGameLevel_0", [])
                 Nil
             }
-                False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "LEFT"))) {
+                False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "LEFT"))) {
                 True -> {
                 jr.call(jr.call(jr.call_inherited(this, "HighScoresCanvasLevelChangeInputProcessor", "getHighScoresCanvas_0", []), "getGameInfo_0", []), "previousGameLevel_0", [])
                 Nil

@@ -42,7 +42,7 @@ fn c1_class() -> jr.Class {
         [#("commonStrings", jr.JNull)],
         [#("NULL_PLATFORM_TEXTURE_BASE_FACTORY", jr.JNull)],
         [
-            jr.Method("load_6", ["GL10", "int", "int", "Image", "int", "boolean"], False, c1_m3__load), 
+            jr.Method("load_6", ["GL10", "int", "int", "MidpImage", "int", "boolean"], False, c1_m3__load), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

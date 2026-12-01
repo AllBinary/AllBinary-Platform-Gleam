@@ -82,7 +82,7 @@ fn c1_class() -> jr.Class {
             jr.Method("onDisplayChangeEvent_1", ["DisplayChangeEvent"], False, c1_m5__ondisplaychangeevent), 
             jr.Method("set_1", ["GL"], False, c1_m6__set), 
             jr.Method("draw_4", ["GL10", "int", "int", "int"], False, c1_m7__draw), 
-            jr.Method("jinit_3", ["Image", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_jinit4)],
+            jr.Method("jinit_3", ["MidpImage", "PlatformBitmapBaseFactory", "PlatformTextureBaseFactory"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

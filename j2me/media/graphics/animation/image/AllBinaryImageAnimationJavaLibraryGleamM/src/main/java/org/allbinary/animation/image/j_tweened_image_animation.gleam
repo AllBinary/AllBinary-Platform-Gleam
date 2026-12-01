@@ -112,7 +112,7 @@ fn c1_class() -> jr.Class {
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m16__paintxy), 
             jr.Method("close_0", [], False, c1_m17__close), 
             jr.Method("finalize_0", [], False, c1_m18__finalize), 
-            jr.Method("jinit_5", ["Image", "int", "int", "int", "AnimationBehavior"], False, c1_jinit6)],
+            jr.Method("jinit_5", ["MidpImage", "int", "int", "int", "AnimationBehavior"], False, c1_jinit6)],
         c1_jfields,
         c1_jclinit,
     )

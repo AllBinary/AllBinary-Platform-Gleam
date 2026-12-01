@@ -27,7 +27,7 @@ fn c1_class() -> jr.Class {
         "NullControl",
         "org.allbinary.media.audio.NullControl",
         "Object",
-        ["Control"],
+        ["MidpMediaControl"],
         False,
         [],
         [],

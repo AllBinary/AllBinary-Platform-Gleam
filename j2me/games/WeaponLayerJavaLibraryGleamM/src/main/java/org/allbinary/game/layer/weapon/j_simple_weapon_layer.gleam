@@ -40,7 +40,7 @@ fn c1_class() -> jr.Class {
         [],
         [
             jr.Method("createDestroyed_0", [], True, c1_m1__createdestroyed), 
-            jr.Method("jinit_8", ["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "Rectangle", "ViewPositionBase"], False, c1_jinit2)],
+            jr.Method("jinit_8", ["String", "RemoteInfo", "int", "Movement", "Animation", "Animation", "GameRectangle", "ViewPositionBase"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

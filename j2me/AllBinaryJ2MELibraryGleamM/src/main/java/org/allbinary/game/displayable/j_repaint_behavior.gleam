@@ -63,8 +63,8 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
-            jr.Method("repaint_1", ["Canvas"], False, c1_m4__repaint), 
-            jr.Method("onChangeRepaint_1", ["Canvas"], False, c1_m6__onchangerepaint), 
+            jr.Method("repaint_1", ["MidpCanvas"], False, c1_m4__repaint), 
+            jr.Method("onChangeRepaint_1", ["MidpCanvas"], False, c1_m6__onchangerepaint), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

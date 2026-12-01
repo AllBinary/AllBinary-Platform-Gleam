@@ -22,7 +22,7 @@ fn c1_m2__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_jinit1(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.super_init("Canvas", this, [])
+    jr.super_init("MidpCanvas", this, [])
     c1_jfields(this)
     this
 }
@@ -31,7 +31,7 @@ fn c1_class() -> jr.Class {
     jr.Class(
         "GameFeatureCanvas",
         "org.allbinary.game.configuration.feature.GameFeatureCanvas",
-        "Canvas",
+        "MidpCanvas",
         [],
         False,
         [],

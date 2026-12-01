@@ -61,7 +61,7 @@ fn c1_m9__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 Nil
             }
             }
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.new("Group", [jr.get(l_name), jr.to_s(jr.add(jr.get(l_size), jr.JInt(3)))])])
+            jr.call(jr.get_field(this, "list"), "add_1", [jr.new("GameGroup", [jr.get(l_name), jr.to_s(jr.add(jr.get(l_size), jr.JInt(3)))])])
             jr.incr(fn() { jr.get(l_size) }, fn(jv) { jr.set(l_size, jv) }, 1, True)
             Nil
         })

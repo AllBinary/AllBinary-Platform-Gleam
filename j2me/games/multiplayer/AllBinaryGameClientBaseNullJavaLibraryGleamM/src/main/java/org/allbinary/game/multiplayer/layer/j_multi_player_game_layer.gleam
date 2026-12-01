@@ -56,7 +56,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setPingInfo_1", ["boolean"], False, c1_m3__setpinginfo), 
             jr.Method("setFiring_1", ["short"], False, c1_m4__setfiring), 
             jr.Method("getFiring_0", [], False, c1_m5__getfiring), 
-            jr.Method("jinit_5", ["RemoteInfo", "GroupArr", "String", "Rectangle", "ViewPositionBase"], False, c1_jinit1)],
+            jr.Method("jinit_5", ["RemoteInfo", "GameGroupArr", "String", "GameRectangle", "ViewPositionBase"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,
     )

@@ -29,7 +29,7 @@ fn c1_m7__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_key] = jargs
     let l_key = jr.as_i(l_key)
     jr.method(fn() {
-            case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "KEY_STAR"))) {
+            case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "KEY_STAR"))) {
             True -> {
             let l_game_canvas = jr.call_inherited(this, "PopupMenuInputProcessor", "getCanvas_0", [])
             jr.call(l_game_canvas, "toggleMenu_0", [])
@@ -166,12 +166,12 @@ fn c1_class() -> jr.Class {
         [#("rectangleCollisionUtil", jr.JNull), #("CLICK_DELAY", jr.JInt(0)), #("clickTimeHelper", jr.JNull), #("rectangle", jr.JNull)],
         [],
         [
-            jr.Method("init_1", ["Rectangle"], False, c1_m6__init), 
+            jr.Method("init_1", ["GameRectangle"], False, c1_m6__init), 
             jr.Method("processInput_1", ["int"], False, c1_m7__processinput), 
             jr.Method("processInputList_0", [], False, c1_m8__processinputlist), 
             jr.Method("processMotionInputs_0", [], False, c1_m9__processmotioninputs), 
             jr.Method("processMotionInput_1", ["MotionGestureEvent"], False, c1_m10__processmotioninput), 
-            jr.Method("jinit_4", ["BasicArrayList", "int", "MyCanvas", "Rectangle"], False, c1_jinit5)],
+            jr.Method("jinit_4", ["BasicArrayList", "int", "MyCanvas", "GameRectangle"], False, c1_jinit5)],
         c1_jfields,
         c1_jclinit,
     )

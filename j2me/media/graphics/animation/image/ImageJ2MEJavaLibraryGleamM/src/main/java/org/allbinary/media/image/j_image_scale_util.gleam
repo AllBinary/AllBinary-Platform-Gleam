@@ -56,8 +56,8 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("createImage2_7", ["ImageCache", "Image", "float", "float", "float", "float", "boolean"], False, c1_m4__createimage2), 
-            jr.Method("createImage3_8", ["ImageCache", "Image", "float", "float", "float", "float", "boolean", "boolean"], False, c1_m5__createimage3), 
+            jr.Method("createImage2_7", ["ImageCache", "MidpImage", "float", "float", "float", "float", "boolean"], False, c1_m4__createimage2), 
+            jr.Method("createImage3_8", ["ImageCache", "MidpImage", "float", "float", "float", "float", "boolean", "boolean"], False, c1_m5__createimage3), 
             jr.Method("jinit_0", [], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,

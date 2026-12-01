@@ -24,7 +24,7 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m3__createformrectangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_display_info = jr.call_static("DisplayInfoSingleton", "getInstance_0", [])
         let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
-        let l_rectangle = jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(30), jr.JInt(10)]), jr.sub(jr.call(l_display_info, "getLastWidth_0", []), jr.JInt(30)), jr.sub(jr.call(l_display_info, "getLastHeight_0", []), jr.JInt(35))])
+        let l_rectangle = jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [jr.JInt(30), jr.JInt(10)]), jr.sub(jr.call(l_display_info, "getLastWidth_0", []), jr.JInt(30)), jr.sub(jr.call(l_display_info, "getLastHeight_0", []), jr.JInt(35))])
     l_rectangle
 }
 

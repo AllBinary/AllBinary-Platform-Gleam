@@ -79,7 +79,7 @@ fn c1_jinit4(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.to_i(jr.call(jr.call(this, "getLifeInterface_0", []), "getMaxlives_0", [])))
         jr.set_field(this, "xArray", jr.new_array("I", 1, [l_size]))
         jr.set_field(this, "animationInterface", l_animation_interface)
-        jr.set_inherited(this, "LivesHudWidget", "updateMaxWidth", jr.mul(jr.to_i(jr.call(jr.get_field(this, "lifeInterface"), "getMaxlives_0", [])), jr.JInt(16)))
+        jr.set_inherited(this, "LivesHudWidget", "updateMaxWidth", jr.mul(jr.call(jr.get_field(this, "lifeInterface"), "getMaxlives_0", []), jr.JInt(16)))
         jr.set_inherited(this, "LivesHudWidget", "updateMaxHeight", jr.JInt(16))
     this
 }

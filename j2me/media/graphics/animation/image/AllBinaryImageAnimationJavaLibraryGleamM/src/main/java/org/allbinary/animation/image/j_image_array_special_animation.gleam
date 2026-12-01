@@ -108,7 +108,7 @@ fn c1_class() -> jr.Class {
             jr.Method("nextFrame_0", [], False, c1_m7__nextframe), 
             jr.Method("isComplete_0", [], False, c1_m9__iscomplete), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m10__paintxy), 
-            jr.Method("jinit_2", ["ImageArr", "AnimationBehavior"], False, c1_jinit2)],
+            jr.Method("jinit_2", ["MidpImageArr", "AnimationBehavior"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

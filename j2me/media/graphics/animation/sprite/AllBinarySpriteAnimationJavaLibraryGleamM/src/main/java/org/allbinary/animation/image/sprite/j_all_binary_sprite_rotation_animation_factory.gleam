@@ -63,8 +63,8 @@ fn c1_m9__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_dx, l_dy] = jargs
     let l_dx = jr.as_i(l_dx)
     let l_dy = jr.as_i(l_dy)
-        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.as_i(l_dx))
-        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.as_i(l_dy))
+        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dx", l_dx)
+        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dy", l_dy)
     jr.JNull
 }
 
@@ -130,17 +130,17 @@ fn c1_class() -> jr.Class {
         [#("animationFactorySpriteScaleUtil", jr.JNull)],
         [],
         [
-            jr.Method("createWHDY_4", ["Image", "int", "int", "AnimationBehaviorFactory"], True, c1_m1__createwhdy), 
-            jr.Method("createWH_2", ["Image", "AnimationBehaviorFactory"], True, c1_m2__createwh), 
-            jr.Method("createDXY_4", ["Image", "int", "int", "AnimationBehaviorFactory"], True, c1_m3__createdxy), 
-            jr.Method("createDXYQ_4", ["Image", "int", "int", "AnimationBehaviorFactory"], True, c1_m4__createdxyq), 
-            jr.Method("createQ_2", ["Image", "AnimationBehaviorFactory"], True, c1_m5__createq), 
-            jr.Method("createWHF_2", ["Image", "AnimationBehaviorFactory"], True, c1_m6__createwhf), 
+            jr.Method("createWHDY_4", ["MidpImage", "int", "int", "AnimationBehaviorFactory"], True, c1_m1__createwhdy), 
+            jr.Method("createWH_2", ["MidpImage", "AnimationBehaviorFactory"], True, c1_m2__createwh), 
+            jr.Method("createDXY_4", ["MidpImage", "int", "int", "AnimationBehaviorFactory"], True, c1_m3__createdxy), 
+            jr.Method("createDXYQ_4", ["MidpImage", "int", "int", "AnimationBehaviorFactory"], True, c1_m4__createdxyq), 
+            jr.Method("createQ_2", ["MidpImage", "AnimationBehaviorFactory"], True, c1_m5__createq), 
+            jr.Method("createWHF_2", ["MidpImage", "AnimationBehaviorFactory"], True, c1_m6__createwhf), 
             jr.Method("init_2", ["int", "int"], False, c1_m9__init), 
             jr.Method("initWH_2", ["int", "int"], False, c1_m10__initwh), 
             jr.Method("getInstance_1", ["int"], False, c1_m11__getinstance), 
             jr.Method("getInstanceAnimation_1", ["Animation"], False, c1_m12__getinstanceanimation), 
-            jr.Method("jinit_7", ["Image", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit8)],
+            jr.Method("jinit_7", ["MidpImage", "intArr", "int", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit8)],
         c1_jfields,
         c1_jclinit,
     )

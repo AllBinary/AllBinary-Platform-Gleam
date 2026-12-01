@@ -22,7 +22,7 @@ fn c1_m4__visit(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_any_type] = jargs
         jr.try_catch(fn() {
             let l_basic_a_i = l_any_type
-            jr.call(l_basic_a_i, "processKeyAI_1", [jr.get_static("Canvas", "UP")])
+            jr.call(l_basic_a_i, "processKeyAI_1", [jr.get_static("MidpCanvas", "UP")])
             Nil
         }, [#(["Exception"], fn(l_e) { {
             let l_common_strings = jr.call_static("CommonStrings", "getInstance_0", [])

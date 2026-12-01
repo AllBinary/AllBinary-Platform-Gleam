@@ -70,7 +70,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
             jr.Method("getImageArray_0", [], False, c1_m17__getimagearray), 
-            jr.Method("init_1", ["ImageArr"], False, c1_m18__init), 
+            jr.Method("init_1", ["MidpImageArr"], False, c1_m18__init), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

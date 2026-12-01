@@ -48,7 +48,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("load_6", ["GL10", "int", "int", "Image", "int", "boolean"], False, c1_m5__load), 
+            jr.Method("load_6", ["GL10", "int", "int", "MidpImage", "int", "boolean"], False, c1_m5__load), 
             jr.Method("jinit_0", [], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,

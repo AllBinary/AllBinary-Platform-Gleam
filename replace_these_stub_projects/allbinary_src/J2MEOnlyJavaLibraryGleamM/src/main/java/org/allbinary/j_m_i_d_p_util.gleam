@@ -25,19 +25,19 @@ fn c1_m3__createimagewh(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_width, l_height] = jargs
     let l_width = jr.as_i(l_width)
     let l_height = jr.as_i(l_height)
-    jr.call_static("Image", "createImage_2", [l_width, l_height])
+    jr.call_static("MidpImage", "createImage_2", [l_width, l_height])
 }
 
 fn c1_m4__createimagefrombytearray(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_image_data, l_image_offset, l_image_length] = jargs
     let l_image_offset = jr.as_i(l_image_offset)
     let l_image_length = jr.as_i(l_image_length)
-    jr.call_static("Image", "createImage_3", [l_image_data, l_image_offset, l_image_length])
+    jr.call_static("MidpImage", "createImage_3", [l_image_data, l_image_offset, l_image_length])
 }
 
 fn c1_m5__createimagefrominputstream(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input_stream] = jargs
-    jr.call_static("Image", "createImage_1", [l_input_stream])
+    jr.call_static("MidpImage", "createImage_1", [l_input_stream])
 }
 
 fn c1_m6__createplayerfrominputstream(this: jr.V, jargs: List(jr.V)) -> jr.V {

@@ -52,7 +52,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("addImage_1", ["Image"], False, c1_m3__addimage), 
+            jr.Method("addImage_1", ["MidpImage"], False, c1_m3__addimage), 
             jr.Method("clear_0", [], False, c1_m4__clear), 
             jr.Method("addRunnable_1", ["Runnable"], False, c1_m5__addrunnable), 
             jr.Method("jinit_0", [], False, c1_jinit)],

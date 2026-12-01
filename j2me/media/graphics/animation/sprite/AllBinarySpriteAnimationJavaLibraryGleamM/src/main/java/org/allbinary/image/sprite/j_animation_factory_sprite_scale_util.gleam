@@ -107,7 +107,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("createImage_5", ["Image", "int", "int", "int", "int"], False, c1_m8__createimage), 
+            jr.Method("createImage_5", ["MidpImage", "int", "int", "int", "int"], False, c1_m8__createimage), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

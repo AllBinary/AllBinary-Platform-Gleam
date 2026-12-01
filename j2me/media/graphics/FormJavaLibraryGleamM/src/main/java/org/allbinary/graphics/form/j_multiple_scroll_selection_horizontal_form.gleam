@@ -121,7 +121,7 @@ fn c1_m15__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     }
                         False -> {
                         jr.set_field(this, "logged", jr.JBool(True))
-                        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("painting beyond maxx: ")]), "appendint_1", [jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", [])]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "canvasStrings"), "PAINT")])
+                        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("painting beyond maxx: ")]), "appendint_1", [jr.to_i(jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", []))]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "canvasStrings"), "PAINT")])
                         Nil
                     }
                     }
@@ -169,9 +169,9 @@ fn c1_class() -> jr.Class {
         [#("rectPaintable", jr.JNull), #("multipleScrollSelectionHorizontalFormTypeItemIndexPaintable", jr.JNull), #("backgroundColor", jr.JInt(0)), #("myFontProcessor", jr.JNull), #("logged", jr.JBool(False)), #("fontHeight", jr.JInt(0))],
         [],
         [
-            jr.Method("createForm_7", ["String", "ABCustomItemArr", "Rectangle", "FormType", "int", "BasicColor", "BasicColor"], True, c1_m1__createform), 
+            jr.Method("createForm_7", ["String", "ABCustomItemArr", "GameRectangle", "FormType", "int", "BasicColor", "BasicColor"], True, c1_m1__createform), 
             jr.Method("fillRect_1", ["Graphics"], False, c1_m9__fillrect), 
-            jr.Method("init_2", ["Rectangle", "FormType"], False, c1_m10__init), 
+            jr.Method("init_2", ["GameRectangle", "FormType"], False, c1_m10__init), 
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m11__updatemeasurement), 
             jr.Method("paintHorizontal_5", ["Graphics", "int", "ABCustomItem", "int", "int"], False, c1_m12__painthorizontal), 
             jr.Method("paintVertical_5", ["Graphics", "int", "ABCustomItem", "int", "int"], False, c1_m13__paintvertical), 

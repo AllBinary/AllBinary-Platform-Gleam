@@ -105,7 +105,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
             jr.Method("logError_1", ["GL10"], False, c1_m4__logerror), 
-            jr.Method("logError_2", ["GL10", "Image"], False, c1_m7__logerror), 
+            jr.Method("logError_2", ["GL10", "MidpImage"], False, c1_m7__logerror), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

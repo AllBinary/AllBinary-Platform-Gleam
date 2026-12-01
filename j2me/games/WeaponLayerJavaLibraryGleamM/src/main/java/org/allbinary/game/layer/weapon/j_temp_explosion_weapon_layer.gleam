@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class TempExplosionWeaponLayer
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "weaponProperties_TempExplosionWeaponLayer", jr.new("WeaponProperties", [jr.JLong(-1), jr.JLong(-1), jr.JInt(0), jr.JInt(1000), jr.to_s(jr.JInt(0))]))
+    jr.set_field(this, "weaponProperties", jr.new("WeaponProperties", [jr.JLong(-1), jr.JLong(-1), jr.JInt(0), jr.JInt(1000), jr.to_s(jr.JInt(0))]))
     jr.set_field(this, "timeDelayHelper", jr.new("TimeDelayHelper", [jr.JInt(0)]))
     jr.JNull
 }
@@ -37,7 +37,7 @@ fn c1_jinit3(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_time_delay = jr.as_i(l_time_delay)
         jr.super_init("SimpleWeaponLayer", this, [l_name, jr.get_static("RemoteInfo", "REMOTE_INFO"), jr.JInt(-1), l_movement, l_animation_interface, jr.call_static("SimpleWeaponLayer", "createDestroyed_0", []), l_rectangle, l_view_position])
         c1_jfields(this)
-        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", jr.as_i(l_time_delay))
+        jr.set_field(jr.get_field(this, "timeDelayHelper"), "delay", l_time_delay)
     this
 }
 
@@ -48,11 +48,11 @@ fn c1_class() -> jr.Class {
         "SimpleWeaponLayer",
         [],
         False,
-        [#("weaponProperties_TempExplosionWeaponLayer", jr.JNull), #("timeDelayHelper", jr.JNull)],
+        [#("weaponProperties", jr.JNull), #("timeDelayHelper", jr.JNull)],
         [],
         [
             jr.Method("processTick_1", ["AllBinaryLayerManager"], False, c1_m4__processtick), 
-            jr.Method("jinit_6", ["String", "Movement", "Animation", "Rectangle", "ViewPositionBase", "int"], False, c1_jinit3)],
+            jr.Method("jinit_6", ["String", "Movement", "Animation", "GameRectangle", "ViewPositionBase", "int"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

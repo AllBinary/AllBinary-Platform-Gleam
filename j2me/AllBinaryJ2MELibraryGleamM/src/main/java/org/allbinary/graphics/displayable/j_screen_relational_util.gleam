@@ -86,7 +86,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("getScaleImage_1", ["Image"], False, c1_m3__getscaleimage), 
+            jr.Method("getScaleImage_1", ["MidpImage"], False, c1_m3__getscaleimage), 
             jr.Method("getScaleWH_2", ["int", "int"], False, c1_m4__getscalewh), 
             jr.Method("getScaleWHA_3", ["int", "int", "int"], False, c1_m5__getscalewha), 
             jr.Method("getScaledHeight_2", ["int", "int"], False, c1_m6__getscaledheight), 

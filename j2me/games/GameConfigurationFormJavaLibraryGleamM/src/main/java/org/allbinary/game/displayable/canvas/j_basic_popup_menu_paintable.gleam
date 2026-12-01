@@ -132,9 +132,9 @@ fn c1_class() -> jr.Class {
         [#("NAME", jr.JStr("MENU"))],
         [
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m13__updatemeasurement), 
-            jr.Method("init_1", ["Rectangle"], False, c1_m14__init), 
+            jr.Method("init_1", ["GameRectangle"], False, c1_m14__init), 
             jr.Method("paint_1", ["Graphics"], False, c1_m15__paint), 
-            jr.Method("jinit_3", ["Rectangle", "BasicColor", "BasicColor"], False, c1_jinit12)],
+            jr.Method("jinit_3", ["GameRectangle", "BasicColor", "BasicColor"], False, c1_jinit12)],
         c1_jfields,
         c1_jclinit,
     )

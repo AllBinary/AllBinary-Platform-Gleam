@@ -108,8 +108,8 @@ fn c1_class() -> jr.Class {
         [],
         [
             jr.Method("keyPressedByDevice_2", ["int", "int"], False, c1_m11__keypressedbydevice), 
-            jr.Method("keyReleasedByDevice_3", ["Canvas", "int", "int"], False, c1_m12__keyreleasedbydevice), 
-            jr.Method("removeGameKeyEvent_4", ["Canvas", "int", "int", "boolean"], False, c1_m13__removegamekeyevent), 
+            jr.Method("keyReleasedByDevice_3", ["MidpCanvas", "int", "int"], False, c1_m12__keyreleasedbydevice), 
+            jr.Method("removeGameKeyEvent_4", ["MidpCanvas", "int", "int", "boolean"], False, c1_m13__removegamekeyevent), 
             jr.Method("jinit_1", ["AllBinaryGameCanvas"], False, c1_jinit8)],
         c1_jfields,
         c1_jclinit,

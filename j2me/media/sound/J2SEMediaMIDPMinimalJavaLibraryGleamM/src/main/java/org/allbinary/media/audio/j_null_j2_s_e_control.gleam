@@ -18,7 +18,7 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 
 fn c1_jinit1(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_type] = jargs
-        jr.super_init("Control", this, [l_type])
+        jr.super_init("SoundControl", this, [l_type])
         c1_jfields(this)
     this
 }
@@ -27,7 +27,7 @@ fn c1_class() -> jr.Class {
     jr.Class(
         "NullJ2SEControl",
         "org.allbinary.media.audio.NullJ2SEControl",
-        "Control",
+        "SoundControl",
         [],
         False,
         [],

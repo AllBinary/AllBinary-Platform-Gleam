@@ -67,7 +67,7 @@ fn c1_class() -> jr.Class {
             jr.Method("paintFrame_4", ["Graphics", "int", "int", "int"], False, c1_m4__paintframe), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m5__paintxy), 
             jr.Method("paint_1", ["Graphics"], False, c1_m6__paint), 
-            jr.Method("jinit_6", ["Sprite", "Image", "BasicColorArr", "int", "int", "AnimationBehavior"], False, c1_jinit3)],
+            jr.Method("jinit_6", ["Sprite", "MidpImage", "BasicColorArr", "int", "int", "AnimationBehavior"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

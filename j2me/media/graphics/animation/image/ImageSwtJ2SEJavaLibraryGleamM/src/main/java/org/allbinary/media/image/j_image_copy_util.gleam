@@ -227,16 +227,16 @@ fn c1_m18__createimage2(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 jr.set(l_image, l_original_image)
                 let l_open_g_l_e_s_image = jr.call_static("SwtOpenGLESImageBridge", "getOpenGLESImage_1", [jr.call_static("SwtOpenGLESImageBridge", "addImage_2", [jr.get_field(this, "openGLUtil"), jr.get(l_image)])])
                 let l_open_g_l_e_s_image_properties = jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties")
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jr.div(jr.to_f(l_width), jr.to_f(jr.call(l_open_g_l_e_s_image, "getWidth_0", []))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jr.to_f(jr.div(jr.to_f(l_width), jr.call(l_open_g_l_e_s_image, "getWidth_0", []))))
                 jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.get_field(l_open_g_l_e_s_image_properties, "scaleX2"))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY2", jr.div(jr.to_f(l_height), jr.to_f(jr.call(l_open_g_l_e_s_image, "getHeight_0", []))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY2", jr.to_f(jr.div(jr.to_f(l_height), jr.call(l_open_g_l_e_s_image, "getHeight_0", []))))
                 jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.get_field(l_open_g_l_e_s_image_properties, "scaleY2"))
                 case jr.truth(jr.call(jr.call(jr.get(l_image), "getName_0", []), "startsWith_1", [jr.get_field(this, "INFORMATION")])) {
                     True -> {
                     jr.set_field(l_open_g_l_e_s_image, "openGLESImageTranslate", jr.new("OpenGLESDeviceImageTranslate", []))
                     let l_open_g_l_e_s_device_image_translate = jr.get_field(l_open_g_l_e_s_image, "openGLESImageTranslate")
-                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.as_f(jr.div(jr.div(jr.call(l_display_info_singleton, "getLastWidth_0", []), jr.JFloat(1.4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"))))
-                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateY", jr.as_f(jr.div(jr.div(jr.call(l_display_info_singleton, "getLastHeight_0", []), jr.JInt(4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"))))
+                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.div(jr.div(jr.call(l_display_info_singleton, "getLastWidth_0", []), jr.JFloat(1.4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX")))
+                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateY", jr.div(jr.div(jr.call(l_display_info_singleton, "getLastHeight_0", []), jr.JInt(4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleY")))
                     jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.25)))
                     jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.25)))
                     Nil
@@ -248,7 +248,7 @@ fn c1_m18__createimage2(this: jr.V, jargs: List(jr.V)) -> jr.V {
                         True -> {
                         jr.set_field(l_open_g_l_e_s_image, "openGLESImageTranslate", jr.new("OpenGLESDeviceImageTranslate", []))
                         let l_open_g_l_e_s_device_image_translate = jr.get_field(l_open_g_l_e_s_image, "openGLESImageTranslate")
-                        jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.as_f(jr.div(jr.div(jr.neg(jr.call(l_display_info_singleton, "getLastWidth_0", [])), jr.JInt(40)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"))))
+                        jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.div(jr.div(jr.neg(jr.call(l_display_info_singleton, "getLastWidth_0", [])), jr.JInt(40)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX")))
                         Nil
                     }
                         False -> Nil
@@ -328,8 +328,8 @@ fn c1_m19__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> Nil
         }
-            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getWidth_0", [])), l_canvas_scale))))
-            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getHeight_0", [])), l_canvas_scale))))
+            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getWidth_0", []), l_canvas_scale))))
+            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getHeight_0", []), l_canvas_scale))))
             case jr.truth(l_resize) {
             True -> {
             case jr.truth(jr.lt(jr.get(l_new_width), jr.get(l_new_height))) {
@@ -446,11 +446,11 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
-            jr.Method("createImageForRotation_1", ["Image"], False, c1_m13__createimageforrotation), 
-            jr.Method("createImage_1", ["Image"], False, c1_m14__createimage), 
-            jr.Method("createImageWH_4", ["Image", "int", "int", "boolean"], False, c1_m15__createimagewh), 
-            jr.Method("createImage2_4", ["Image", "int", "int", "boolean"], False, c1_m18__createimage2), 
-            jr.Method("createImageScale_3", ["Image", "float", "boolean"], False, c1_m19__createimagescale), 
+            jr.Method("createImageForRotation_1", ["MidpImage"], False, c1_m13__createimageforrotation), 
+            jr.Method("createImage_1", ["MidpImage"], False, c1_m14__createimage), 
+            jr.Method("createImageWH_4", ["MidpImage", "int", "int", "boolean"], False, c1_m15__createimagewh), 
+            jr.Method("createImage2_4", ["MidpImage", "int", "int", "boolean"], False, c1_m18__createimage2), 
+            jr.Method("createImageScale_3", ["MidpImage", "float", "boolean"], False, c1_m19__createimagescale), 
             jr.Method("jinit_0", [], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,

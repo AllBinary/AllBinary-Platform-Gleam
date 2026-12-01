@@ -37,7 +37,7 @@ fn c1_class() -> jr.Class {
         [],
         [],
         [
-            jr.Method("jinit_11", ["String", "RemoteInfo", "Movement", "Animation", "Animation", "Rectangle", "ViewPositionBase", "String", "int", "int", "int"], False, c1_jinit1)],
+            jr.Method("jinit_11", ["String", "RemoteInfo", "Movement", "Animation", "Animation", "GameRectangle", "ViewPositionBase", "String", "int", "int", "int"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,
     )

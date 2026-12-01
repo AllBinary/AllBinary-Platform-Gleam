@@ -23,23 +23,23 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m3__disable(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input_processor_array, l_collidable_destroyable_damageable_layer] = jargs
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "UP"), jr.new("SpecialUpGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "DOWN"), jr.new("SpecialDownGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "RIGHT"), jr.new("SpecialRightGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "LEFT"), jr.new("SpecialLeftGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "KEY_NUM0"), jr.new("Special1GameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "KEY_NUM5"), jr.new("Special3GameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "UP"), jr.new("SpecialUpGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "DOWN"), jr.new("SpecialDownGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "RIGHT"), jr.new("SpecialRightGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "LEFT"), jr.new("SpecialLeftGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "KEY_NUM0"), jr.new("Special1GameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "KEY_NUM5"), jr.new("Special3GameInputProcessor", [l_collidable_destroyable_damageable_layer]))
     jr.JNull
 }
 
 fn c1_m4__enable(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input_processor_array, l_collidable_destroyable_damageable_layer] = jargs
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "UP"), jr.new("SpecialAnalogUpGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "DOWN"), jr.new("SpecialAnalogDownGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "RIGHT"), jr.new("SpecialAnalogRightGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "LEFT"), jr.new("SpecialAnalogLeftGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "KEY_NUM0"), jr.new("SpecialAnalogLeftTriggerGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
-        jr.aset(l_input_processor_array, jr.get_static("Canvas", "KEY_NUM5"), jr.new("SpecialAnalogRightTriggerGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "UP"), jr.new("SpecialAnalogUpGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "DOWN"), jr.new("SpecialAnalogDownGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "RIGHT"), jr.new("SpecialAnalogRightGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "LEFT"), jr.new("SpecialAnalogLeftGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "KEY_NUM0"), jr.new("SpecialAnalogLeftTriggerGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
+        jr.aset(l_input_processor_array, jr.get_static("MidpCanvas", "KEY_NUM5"), jr.new("SpecialAnalogRightTriggerGameInputProcessor", [l_collidable_destroyable_damageable_layer]))
     jr.JNull
 }
 

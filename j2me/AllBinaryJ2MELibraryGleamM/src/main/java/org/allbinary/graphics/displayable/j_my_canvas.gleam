@@ -24,16 +24,16 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 }
 
 fn c1_m12__getwidth(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_i(jr.call_super("Canvas", this, "getWidth_0", []))
+    jr.as_i(jr.call_super("MidpCanvas", this, "getWidth_0", []))
 }
 
 fn c1_m13__getheight(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_i(jr.call_super("Canvas", this, "getHeight_0", []))
+    jr.as_i(jr.call_super("MidpCanvas", this, "getHeight_0", []))
 }
 
 fn c1_m14__setfullscreenmode(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_mode] = jargs
-        jr.call_super("Canvas", this, "setFullScreenMode_1", [l_mode])
+        jr.call_super("MidpCanvas", this, "setFullScreenMode_1", [l_mode])
         jr.call(jr.get_field(this, "displayInfo"), "update_2", [this, jr.get_field(jr.get_field(this, "canvasStrings"), "SET_FULL_SCREEN_MODE")])
     jr.JNull
 }
@@ -60,7 +60,7 @@ fn c1_m18__addcommand(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.not(jr.call(jr.get_field(this, "commandStack"), "contains_1", [l_command]))) {
             True -> {
             jr.call(jr.get_field(this, "commandStack"), "push_1", [l_command])
-            jr.call_super("Canvas", this, "addCommand_1", [l_command])
+            jr.call_super("MidpCanvas", this, "addCommand_1", [l_command])
             Nil
         }
             False -> Nil
@@ -71,7 +71,7 @@ fn c1_m18__addcommand(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m19__removecommand(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_command] = jargs
         jr.call(jr.get_field(this, "commandStack"), "removeElement_1", [l_command])
-        jr.call_super("Canvas", this, "removeCommand_1", [l_command])
+        jr.call_super("MidpCanvas", this, "removeCommand_1", [l_command])
     jr.JNull
 }
 
@@ -80,7 +80,7 @@ fn c1_m20__removeallcommands(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
             jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
-            jr.call_super("Canvas", this, "removeCommand_1", [jr.call(jr.get_field(this, "commandStack"), "pop_0", [])])
+            jr.call_super("MidpCanvas", this, "removeCommand_1", [jr.call(jr.get_field(this, "commandStack"), "pop_0", [])])
             Nil
         })
             Nil
@@ -90,7 +90,7 @@ fn c1_m20__removeallcommands(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m21__setcommandlistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_l] = jargs
-        jr.call_super("Canvas", this, "setCommandListener_1", [l_l])
+        jr.call_super("MidpCanvas", this, "setCommandListener_1", [l_l])
         jr.set_field(this, "commandListener", l_l)
     jr.JNull
 }
@@ -209,7 +209,7 @@ fn c1_m40__nextsong(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit11(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_name, l_child_name_list] = jargs
-    jr.super_init("Canvas", this, [])
+    jr.super_init("MidpCanvas", this, [])
     c1_jfields(this)
         jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.get_field(jr.get_field(this, "commonStrings"), "CONSTRUCTOR"), this, jr.get_field(jr.get_field(this, "commonStrings"), "CONSTRUCTOR")])
         jr.call(jr.get_field(this, "displayInfo"), "update_2", [this, jr.get_field(jr.get_field(this, "canvasStrings"), "CONSTRUCTOR")])
@@ -223,7 +223,7 @@ fn c1_class() -> jr.Class {
     jr.Class(
         "MyCanvas",
         "org.allbinary.graphics.displayable.MyCanvas",
-        "Canvas",
+        "MidpCanvas",
         ["DisplayableInterface", "MyCommandInterface"],
         False,
         [#("logUtil", jr.JNull), #("commonStrings", jr.JNull), #("canvasStrings", jr.JNull), #("stringUtil", jr.JNull), #("displayInfo", jr.JNull), #("name", jr.JNull), #("childNameList", jr.JNull), #("commandStack", jr.JNull), #("commandListener", jr.JNull), #("paused", jr.JBool(False)), #("touchME", jr.JNull)],

@@ -30,7 +30,7 @@ fn c1_m14__updaterectangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_x = jr.as_i(jr.mul(jr.call(jr.get_field(this, "rawRectangle"), "getWidth_0", []), jr.call(jr.get_field(this, "cellPosition"), "getColumn_0", [])))
             let l_y = jr.as_i(jr.mul(jr.call(jr.get_field(this, "rawRectangle"), "getHeight_0", []), jr.call(jr.get_field(this, "cellPosition"), "getRow_0", [])))
             let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
-            jr.set_field(this, "rectangle", jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [jr.add(l_x, jr.get_field(this, "xBorder")), jr.add(l_y, jr.get_field(this, "yBorder"))]), jr.call(jr.get_field(this, "rawRectangle"), "getWidth_0", []), jr.call(jr.get_field(this, "rawRectangle"), "getHeight_0", [])]))
+            jr.set_field(this, "rectangle", jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [jr.add(l_x, jr.get_field(this, "xBorder")), jr.add(l_y, jr.get_field(this, "yBorder"))]), jr.call(jr.get_field(this, "rawRectangle"), "getWidth_0", []), jr.call(jr.get_field(this, "rawRectangle"), "getHeight_0", [])]))
             let l_point = jr.call(jr.get_field(this, "rectangle"), "getPoint_0", [])
             jr.set_field(this, "animationX", jr.as_i(jr.call(l_point, "getX_0", [])))
             jr.set_field(this, "animationY", jr.as_i(jr.call(l_point, "getY_0", [])))
@@ -101,7 +101,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getRectangleP_0", [], False, c1_m16__getrectanglep), 
             jr.Method("getTouchButtonInput_0", [], False, c1_m17__gettouchbuttoninput), 
             jr.Method("toString_0", [], False, c1_m18__tostring), 
-            jr.Method("jinit_6", ["TouchButtonInput", "AnimationInterface", "Rectangle", "CellPosition", "int", "int"], False, c1_jinit12)],
+            jr.Method("jinit_6", ["TouchButtonInput", "AnimationInterface", "GameRectangle", "CellPosition", "int", "int"], False, c1_jinit12)],
         c1_jfields,
         c1_jclinit,
     )

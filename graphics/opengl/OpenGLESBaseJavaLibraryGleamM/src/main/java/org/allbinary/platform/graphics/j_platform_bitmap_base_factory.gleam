@@ -38,7 +38,7 @@ fn c1_class() -> jr.Class {
         [],
         [#("NULL_PLATFORM_BITMAP_BASE_FACTORY", jr.JNull)],
         [
-            jr.Method("createBitmap_1", ["Image"], False, c1_m2__createbitmap), 
+            jr.Method("createBitmap_1", ["MidpImage"], False, c1_m2__createbitmap), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

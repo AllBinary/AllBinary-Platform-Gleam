@@ -28,7 +28,7 @@ fn c1_m3__updaterectangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
             let l_x = jr.as_i(jr.mul(jr.call(jr.get_inherited(this, "FullTouchButton", "rawRectangle"), "getWidth_0", []), jr.call(jr.get_inherited(this, "FullTouchButton", "cellPositionP"), "getColumn_0", [])))
             let l_y = jr.as_i(jr.mul(jr.call(jr.get_inherited(this, "FullTouchButton", "rawRectangle"), "getHeight_0", []), jr.call(jr.get_inherited(this, "FullTouchButton", "cellPositionP"), "getRow_0", [])))
-            jr.set_inherited(this, "FullTouchButton", "rectangleP", jr.new("Rectangle", [jr.call(l_point_factory, "createXY_2", [l_x, l_y]), jr.add(jr.call(jr.get_inherited(this, "FullTouchButton", "rawRectangle"), "getWidth_0", []), jr.mul(jr.JInt(2), jr.get_inherited(this, "FullTouchButton", "xBorder"))), jr.add(jr.call(jr.get_inherited(this, "FullTouchButton", "rawRectangle"), "getHeight_0", []), jr.mul(jr.JInt(2), jr.get_inherited(this, "FullTouchButton", "yBorder")))]))
+            jr.set_inherited(this, "FullTouchButton", "rectangleP", jr.new("GameRectangle", [jr.call(l_point_factory, "createXY_2", [l_x, l_y]), jr.add(jr.call(jr.get_inherited(this, "FullTouchButton", "rawRectangle"), "getWidth_0", []), jr.mul(jr.JInt(2), jr.get_inherited(this, "FullTouchButton", "xBorder"))), jr.add(jr.call(jr.get_inherited(this, "FullTouchButton", "rawRectangle"), "getHeight_0", []), jr.mul(jr.JInt(2), jr.get_inherited(this, "FullTouchButton", "yBorder")))]))
             let l_point = jr.call(jr.get_inherited(this, "FullTouchButton", "rectangleP"), "getPoint_0", [])
             jr.set_inherited(this, "FullTouchButton", "animationX", jr.add(jr.call(l_point, "getX_0", []), jr.get_inherited(this, "FullTouchButton", "xBorder")))
             jr.set_inherited(this, "FullTouchButton", "animationY", jr.add(jr.call(l_point, "getY_0", []), jr.get_inherited(this, "FullTouchButton", "yBorder")))
@@ -60,9 +60,9 @@ fn c1_class() -> jr.Class {
         [],
         [],
         [
-            jr.Method("createButton_6", ["TouchButtonInput", "TouchButtonResource", "Rectangle", "CellPosition", "int", "int"], True, c1_m1__createbutton), 
+            jr.Method("createButton_6", ["TouchButtonInput", "TouchButtonResource", "GameRectangle", "CellPosition", "int", "int"], True, c1_m1__createbutton), 
             jr.Method("updateRectangle_0", [], False, c1_m3__updaterectangle), 
-            jr.Method("jinit_7", ["TouchButtonInput", "Animation", "Animation", "Rectangle", "CellPosition", "int", "int"], False, c1_jinit2)],
+            jr.Method("jinit_7", ["TouchButtonInput", "Animation", "Animation", "GameRectangle", "CellPosition", "int", "int"], False, c1_jinit2)],
         c1_jfields,
         c1_jclinit,
     )

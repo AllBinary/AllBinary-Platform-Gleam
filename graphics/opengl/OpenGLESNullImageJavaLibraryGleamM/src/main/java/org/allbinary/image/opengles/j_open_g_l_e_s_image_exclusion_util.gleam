@@ -44,7 +44,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("isCustomScaling_1", ["Image"], False, c1_m4__iscustomscaling), 
+            jr.Method("isCustomScaling_1", ["MidpImage"], False, c1_m4__iscustomscaling), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

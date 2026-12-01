@@ -149,7 +149,7 @@ fn c1_class() -> jr.Class {
             jr.Method("paintDebug_1", ["Graphics"], False, c1_m17__paintdebug), 
             jr.Method("setWidth_1", ["int"], False, c1_m18__setwidth), 
             jr.Method("setHeight_1", ["int"], False, c1_m19__setheight), 
-            jr.Method("jinit_3", ["String", "Rectangle", "ViewPositionBase"], False, c1_jinit7)],
+            jr.Method("jinit_3", ["String", "GameRectangle", "ViewPositionBase"], False, c1_jinit7)],
         c1_jfields,
         c1_jclinit,
     )

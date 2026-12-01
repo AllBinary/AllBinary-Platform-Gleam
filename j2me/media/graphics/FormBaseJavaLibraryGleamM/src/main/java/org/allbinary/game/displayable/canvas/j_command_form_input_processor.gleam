@@ -29,14 +29,14 @@ fn c1_m10__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_key] = jargs
     let l_key = jr.as_i(l_key)
     jr.method(fn() {
-            case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "LEFT"))) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "RIGHT")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "UP")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "DOWN")) }) {
+            case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "LEFT"))) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "RIGHT")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "UP")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "DOWN")) }) {
             True -> {
             jr.call(jr.call_static("PrimaryPlayerQueueFactory", "getInstance_0", []), "add_1", [jr.call_static("SelectSound", "getInstance_0", [])])
             jr.call(jr.get_field(this, "form"), "processInputKey_1", [l_key])
             jr.ret(jr.as_i(jr.JInt(1)))
             Nil
         }
-            False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "FIRE"))) {
+            False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "FIRE"))) {
             True -> {
             jr.call(jr.call_static("PrimaryPlayerQueueFactory", "getInstance_0", []), "add_1", [jr.call_static("SelectSound", "getInstance_0", [])])
             jr.ret(jr.as_i(jr.call(this, "processCommand_0", [])))
@@ -195,7 +195,7 @@ fn c1_m15__processmotioninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 }
                     False -> Nil
                 }
-                jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.as_i(jr.get_field(this, "DOUBLE_CLICK_DELAY")))
+                jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.get_field(this, "DOUBLE_CLICK_DELAY"))
                 jr.call(jr.get_field(this, "doubleClickTimeHelper"), "setStartTimeTNT_0", [])
                 Nil
             }
@@ -206,7 +206,7 @@ fn c1_m15__processmotioninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> case jr.truth(jr.eq(l_motion_gesture_input, jr.get_field(l_touch_motion_gesture_factory, "PRESSED"))) {
             True -> {
-            jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.as_i(jr.JInt(0)))
+            jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.JInt(0))
             jr.set_field(this, "hasPressed", jr.JBool(True))
             Nil
         }

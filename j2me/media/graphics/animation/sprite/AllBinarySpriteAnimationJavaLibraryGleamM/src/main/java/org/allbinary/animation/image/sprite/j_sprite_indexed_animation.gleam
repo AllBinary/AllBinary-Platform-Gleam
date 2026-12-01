@@ -188,7 +188,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getSequence_0", [], False, c1_m19__getsequence), 
             jr.Method("close_0", [], False, c1_m20__close), 
             jr.Method("finalize_0", [], False, c1_m21__finalize), 
-            jr.Method("jinit_4", ["Sprite", "Image", "BasicColorArr", "AnimationBehavior"], False, c1_jinit4)],
+            jr.Method("jinit_4", ["Sprite", "MidpImage", "BasicColorArr", "AnimationBehavior"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

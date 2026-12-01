@@ -58,7 +58,7 @@ fn c1_m7__setdestroyed(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_view_position] = jargs
-        jr.super_init("SimpleWeaponLayer", this, [jr.get_static("MineLayer", "NAME"), jr.get_static("RemoteInfo", "REMOTE_INFO"), jr.JInt(-1), jr.call(jr.call_static("NoMovementFactory", "getInstance_0", []), "getMovmentInstance_0", []), jr.call(jr.call(jr.call_static("FeaturedAnimationInterfaceFactoryInterfaceFactory", "getInstance_0", []), "get_1", [jr.get_field(jr.call_static("MineWeaponResources", "getInstance_0", []), "RESOURCE")]), "getInstance_1", [jr.JInt(0)]), jr.call_static("SimpleWeaponLayer", "createDestroyed_0", []), jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(10), jr.JInt(10)]), l_view_position])
+        jr.super_init("SimpleWeaponLayer", this, [jr.get_static("MineLayer", "NAME"), jr.get_static("RemoteInfo", "REMOTE_INFO"), jr.JInt(-1), jr.call(jr.call_static("NoMovementFactory", "getInstance_0", []), "getMovmentInstance_0", []), jr.call(jr.call(jr.call_static("FeaturedAnimationInterfaceFactoryInterfaceFactory", "getInstance_0", []), "get_1", [jr.get_field(jr.call_static("MineWeaponResources", "getInstance_0", []), "RESOURCE")]), "getInstance_1", [jr.JInt(0)]), jr.call_static("SimpleWeaponLayer", "createDestroyed_0", []), jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(10), jr.JInt(10)]), l_view_position])
         c1_jfields(this)
     this
 }

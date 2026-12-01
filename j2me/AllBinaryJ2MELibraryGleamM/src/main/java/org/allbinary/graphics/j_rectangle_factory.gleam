@@ -13,7 +13,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
 }
 
 fn c1_jclinit(this: jr.V) -> jr.V {
-    jr.set_static("RectangleFactory", "SINGLETON", jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]))
+    jr.set_static("RectangleFactory", "SINGLETON", jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]))
     jr.set_static("RectangleFactory", "ARRAY_OF_ARRAYS", jr.new_array("L", 2, [jr.JInt(0), jr.JInt(0)]))
     jr.JNull
 }
