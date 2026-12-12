@@ -87,7 +87,7 @@ fn c1_m22__setframe(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_frame = jr.as_i(l_frame)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "sizeP")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "sizeP")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "animationInterfaceArray"), jr.get(l_index)), "setFrame_1", [l_frame])
             Nil
         })
@@ -111,7 +111,7 @@ fn c1_m24__reset(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m25__previousframe(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "sizeP")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "sizeP")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "animationInterfaceArray"), jr.get(l_index)), "previousFrame_0", [])
             Nil
         })
@@ -146,7 +146,7 @@ fn c1_m28__paintxy(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_delta_y = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "sizeP")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "sizeP")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_delta_x, jr.as_i(jr.add(jr.aget(jr.get_field(this, "dxArray"), jr.get(l_index)), jr.get(l_x))))
             jr.set(l_delta_y, jr.as_i(jr.add(jr.aget(jr.get_field(this, "dyArray"), jr.get(l_index)), jr.get_field(this, "y"))))
             case jr.truth(jr.ne(jr.aget(jr.get_field(this, "basicColorArray"), jr.get(l_index)), jr.get_field(this, "CLEAR_COLOR"))) {

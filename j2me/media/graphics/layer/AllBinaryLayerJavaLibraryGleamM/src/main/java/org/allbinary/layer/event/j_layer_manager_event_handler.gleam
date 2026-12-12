@@ -53,7 +53,7 @@ fn c1_m8__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.try_catch(fn() {
                 let l_layer_manager_event_listener = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
                 jr.call(l_layer_manager_event_listener, "onCreateLayerManagerEvent_1", [l_event_object])
@@ -74,7 +74,7 @@ fn c1_m11__firedeleteevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.try_catch(fn() {
                 let l_layer_manager_event_listener = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
                 jr.call(l_layer_manager_event_listener, "onDeleteLayerManagerEvent_1", [l_event_object])
@@ -91,7 +91,7 @@ fn c1_m11__firedeleteevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_event_listener_interface = jr.cell(jr.JNull)
         let l_layer_manager_event_listener_interface = jr.cell(jr.JNull)
         let l_listener_index = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.lt(jr.get(l_listener_index), jr.call(l_event_listener_interface_list, "size_0", [])) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_listener_index), jr.call(l_event_listener_interface_list, "size_0", [])) }, fn() {
             jr.try_catch(fn() {
                 jr.set(l_event_listener_interface, jr.aget(jr.get_field(l_event_listener_interface_list, "objectArray"), jr.get(l_listener_index)))
                 jr.set(l_layer_manager_event_listener_interface, jr.get(l_event_listener_interface))

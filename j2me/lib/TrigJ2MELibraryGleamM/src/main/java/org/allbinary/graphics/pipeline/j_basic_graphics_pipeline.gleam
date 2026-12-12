@@ -37,7 +37,7 @@ fn c1_m5__translate(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_second_point = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_second_point, jr.aget(jr.get_field(jr.get_field(this, "pointBasicArrayList"), "objectArray"), jr.get(l_index)))
             case jr.truth(jr.ne(jr.call(jr.get(l_second_point), "getX_0", []), jr.JInt(1000))) {
                 True -> {
@@ -78,7 +78,7 @@ fn c1_m8__rotate(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_cos = jr.cell(jr.as_j(jr.JLong(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_second_point, jr.aget(jr.get_field(jr.get_field(this, "pointBasicArrayList"), "objectArray"), jr.get(l_index)))
             case jr.truth(jr.ne(jr.call(jr.get(l_second_point), "getX_0", []), jr.JInt(1000))) {
                 True -> {
@@ -116,7 +116,7 @@ fn c1_m9__mirror(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(jr.get_field(this, "pointBasicArrayList"), "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_second_point, jr.aget(jr.get_field(jr.get_field(this, "pointBasicArrayList"), "objectArray"), jr.get(l_index)))
             case jr.truth(jr.ne(jr.call(jr.get(l_second_point), "getX_0", []), jr.JInt(1000))) {
                 True -> {

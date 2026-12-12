@@ -28,7 +28,7 @@ fn c1_m4__xor(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_array))
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
         let l_current_byte = jr.cell(jr.as_b(jr.JByte(0)))
-        jr.while_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() {
             jr.set(l_current_byte, jr.as_b(jr.aget(l_array, jr.get(l_index))))
             jr.aset(l_bytes, jr.get(l_index), jr.as_b(jr.to_b(jr.bxor(jr.get(l_current_byte), l_mask))))
             jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
@@ -42,7 +42,7 @@ fn c1_m5__not(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_bytes = jr.new_array("B", 1, [jr.alen(l_array)])
         let l_size = jr.as_i(jr.alen(l_array))
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() {
             jr.aset(l_bytes, jr.get(l_index), jr.as_b(jr.to_b(jr.bnot(jr.aget(l_array, jr.get(l_index))))))
             jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
             Nil
@@ -128,7 +128,7 @@ fn c1_m7__compare(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(l_new_byte_array))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.ne(jr.aget(l_new_byte_array, jr.get(l_index)), jr.aget(l_old_byte_array, jr.get(l_index)))) {
                 True -> {
                 jr.ret(jr.JBool(False))
@@ -166,7 +166,7 @@ fn c1_m8__comparewithstats(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(l_new_size)
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.ne(jr.aget(l_new_byte_array, jr.get(l_index)), jr.aget(l_old_byte_array, jr.get(l_index)))) {
                 True -> {
                 jr.ret(jr.JBool(False))

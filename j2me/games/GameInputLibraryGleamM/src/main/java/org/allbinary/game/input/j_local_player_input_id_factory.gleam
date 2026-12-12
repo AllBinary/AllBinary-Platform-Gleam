@@ -54,7 +54,7 @@ fn c1_m12__getplayerfordevice(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> {
             {
                 jr.set(l_index, jr.as_i(jr.sub(jr.get_field(this, "totalDevicesMapped"), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(jr.get_field(this, "playerIdToDeviceId"), jr.get(l_index)), l_device_id)) {
                     True -> {
                     jr.ret(jr.as_i(jr.get(l_index)))
@@ -93,7 +93,7 @@ fn c1_m13__gettotaldevicesinplay(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_total = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.get_field(this, "totalDevicesMapped"), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.aget(jr.get_field(this, "playersInPlay"), jr.get(l_index)), jr.JBool(True))) {
                 True -> {
                 jr.incr(fn() { jr.get(l_total) }, fn(jv) { jr.set(l_total, jv) }, 1, True)
@@ -139,7 +139,7 @@ fn c1_jinit9(this: jr.V, jargs: List(jr.V)) -> jr.V {
     c1_jfields(this)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "deviceIdToplayerId")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "deviceIdToplayerId"), jr.get(l_index), jr.as_i(jr.JInt(-1)))
             Nil
         })

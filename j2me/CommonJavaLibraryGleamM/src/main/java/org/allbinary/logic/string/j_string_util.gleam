@@ -43,7 +43,7 @@ fn c1_m12__count(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_string, "length_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.call(l_string, "charAt_1", [jr.get(l_index)]), l_a_char)) {
                 True -> {
                 jr.incr(fn() { jr.get(l_count) }, fn(jv) { jr.set(l_count, jv) }, 1, True)

@@ -35,28 +35,28 @@ fn c1_m12__getclosestgeneraldirection(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_angle] = jargs
     let l_angle = jr.as_s(l_angle)
         let l_closest_direction = jr.cell(jr.call(jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", []), "getAt_1", [jr.JInt(360)]))
-        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "UP_FRAME"), "intValue_0", []), l_angle), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), l_angle))) {
+        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "UP_FRAME"), "intValue_0", []), jr.to_i(l_angle)), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), jr.to_i(l_angle)))) {
             True -> {
             jr.set(l_closest_direction, jr.get_field(this, "UP_FRAME"))
             Nil
         }
             False -> Nil
         }
-        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "DOWN_FRAME"), "intValue_0", []), l_angle), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), l_angle))) {
+        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "DOWN_FRAME"), "intValue_0", []), jr.to_i(l_angle)), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), jr.to_i(l_angle)))) {
             True -> {
             jr.set(l_closest_direction, jr.get_field(this, "DOWN_FRAME"))
             Nil
         }
             False -> Nil
         }
-        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "LEFT_FRAME"), "intValue_0", []), l_angle), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), l_angle))) {
+        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "LEFT_FRAME"), "intValue_0", []), jr.to_i(l_angle)), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), jr.to_i(l_angle)))) {
             True -> {
             jr.set(l_closest_direction, jr.get_field(this, "LEFT_FRAME"))
             Nil
         }
             False -> Nil
         }
-        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "RIGHT_FRAME"), "intValue_0", []), l_angle), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), l_angle))) {
+        case jr.truth(jr.lt(jr.sub(jr.call(jr.get_field(this, "RIGHT_FRAME"), "intValue_0", []), jr.to_i(l_angle)), jr.sub(jr.call(jr.get(l_closest_direction), "intValue_0", []), jr.to_i(l_angle)))) {
             True -> {
             jr.set(l_closest_direction, jr.get_field(this, "RIGHT_FRAME"))
             Nil

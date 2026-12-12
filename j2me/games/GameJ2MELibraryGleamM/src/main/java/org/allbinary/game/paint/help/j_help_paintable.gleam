@@ -30,7 +30,7 @@ fn c1_m12__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "inputInfo")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "beginWidthArray"), jr.get(l_index), jr.as_i(jr.shr(jr.call(l_font, "stringWidth_1", [jr.aget(jr.get_field(this, "inputInfo"), jr.get(l_index))]), jr.JInt(1))))
             Nil
         })
@@ -57,7 +57,7 @@ fn c1_m14__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "inputInfo")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_graphics, "drawString_4", [jr.aget(jr.get_field(this, "inputInfo"), jr.get(l_index)), jr.sub(l_half_width, jr.aget(jr.get_field(this, "beginWidthArray"), jr.get(l_index))), jr.mul(jr.add(jr.get(l_index), jr.JInt(3)), jr.get_field(this, "charHeight")), jr.get_field(this, "anchor")])
             Nil
         })

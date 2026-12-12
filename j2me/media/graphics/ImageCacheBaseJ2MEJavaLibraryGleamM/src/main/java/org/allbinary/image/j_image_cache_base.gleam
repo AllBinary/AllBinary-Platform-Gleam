@@ -45,7 +45,7 @@ fn c1_m12__getimage(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m13__releaseall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "listOfList")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "availableListOfList"), jr.get(l_index)), "clear_0", [])
             jr.call(jr.aget(jr.get_field(this, "availableListOfList"), jr.get(l_index)), "addAllList_1", [jr.aget(jr.get_field(this, "listOfList"), jr.get(l_index))])
             Nil
@@ -65,7 +65,7 @@ fn c1_m14__getindexwh(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(jr.get_field(this, "widths")))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(case jr.truth(jr.eq(jr.aget(jr.get_field(this, "widths"), jr.get(l_index)), l_width)) { True -> jr.eq(jr.aget(jr.get_field(this, "heights"), jr.get(l_index)), l_height) False -> jr.JBool(False) }) {
                 True -> {
                 jr.set(l_found_index, jr.as_i(jr.get(l_index)))
@@ -138,7 +138,7 @@ fn c1_m20__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.get_field(this, "nextIndex"), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_width = jr.as_i(jr.aget(jr.get_field(this, "widths"), jr.get(l_index)))
             let l_height = jr.as_i(jr.aget(jr.get_field(this, "heights"), jr.get(l_index)))
             let l_total = jr.as_i(jr.call(jr.aget(jr.get_field(this, "listOfList"), jr.get(l_index)), "size_0", []))
@@ -177,7 +177,7 @@ fn c1_jinit11(this: jr.V, jargs: List(jr.V)) -> jr.V {
     c1_jfields(this)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "listOfList")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "listOfList"), jr.get(l_index), jr.new("BasicArrayListD", []))
             Nil
         })
@@ -185,7 +185,7 @@ fn c1_jinit11(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "availableListOfList")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "availableListOfList"), jr.get(l_index), jr.new("BasicArrayListD", []))
             Nil
         })

@@ -30,12 +30,12 @@ fn c1_m4__toanimationarrayfromlistofpointlistwithpointsperframe(this: jr.V, jarg
         let l_frame_points = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_next_basic_array_list, jr.aget(jr.get_field(l_vector, "objectArray"), jr.get(l_index)))
             jr.set(l_frame_points, jr.call(this, "toFrameArrayFromPointBasicArrayList_1", [jr.get(l_next_basic_array_list)]))
             {
                 let l_point_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_point_index), jr.alen(jr.get(l_frame_points))) }, fn() { jr.incr(fn() { jr.get(l_point_index) }, fn(jv) { jr.set(l_point_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_point_index), jr.alen(jr.get(l_frame_points))) }, fn() { jr.incr(fn() { jr.get(l_point_index) }, fn(jv) { jr.set(l_point_index, jv) }, 1, True) Nil }, fn() {
                 jr.aset(jr.aget(jr.aget(l_points, jr.get(l_index)), jr.get(l_point_index)), jr.JInt(0), jr.aget(jr.aget(jr.get(l_frame_points), jr.get(l_point_index)), jr.JInt(0)))
                 jr.aset(jr.aget(jr.aget(l_points, jr.get(l_index)), jr.get(l_point_index)), jr.JInt(1), jr.aget(jr.aget(jr.get(l_frame_points), jr.get(l_point_index)), jr.JInt(1)))
                 Nil
@@ -57,13 +57,13 @@ fn c1_m5__toanimationarrayfromlistofpointlist(this: jr.V, jargs: List(jr.V)) -> 
         let l_frame_points = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_next_basic_array_list, jr.aget(jr.get_field(l_vector, "objectArray"), jr.get(l_index)))
             jr.set(l_frame_points, jr.call(this, "toFrameArrayFromPointBasicArrayList_1", [jr.get(l_next_basic_array_list)]))
             jr.aset(l_points, jr.get(l_index), jr.new_array("I", 2, [jr.alen(jr.get(l_frame_points)), jr.JInt(2)]))
             {
                 let l_point_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_point_index), jr.alen(jr.get(l_frame_points))) }, fn() { jr.incr(fn() { jr.get(l_point_index) }, fn(jv) { jr.set(l_point_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_point_index), jr.alen(jr.get(l_frame_points))) }, fn() { jr.incr(fn() { jr.get(l_point_index) }, fn(jv) { jr.set(l_point_index, jv) }, 1, True) Nil }, fn() {
                 jr.aset(jr.aget(jr.aget(l_points, jr.get(l_index)), jr.get(l_point_index)), jr.JInt(0), jr.aget(jr.aget(jr.get(l_frame_points), jr.get(l_point_index)), jr.JInt(0)))
                 jr.aset(jr.aget(jr.aget(l_points, jr.get(l_index)), jr.get(l_point_index)), jr.JInt(1), jr.aget(jr.aget(jr.get(l_frame_points), jr.get(l_point_index)), jr.JInt(1)))
                 Nil
@@ -83,7 +83,7 @@ fn c1_m6__toframearrayfrompointbasicarraylist(this: jr.V, jargs: List(jr.V)) -> 
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_next_point = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.aset(jr.aget(l_points, jr.get(l_index)), jr.JInt(0), jr.call(l_next_point, "getX_0", []))
             jr.aset(jr.aget(l_points, jr.get(l_index)), jr.JInt(1), jr.call(l_next_point, "getY_0", []))

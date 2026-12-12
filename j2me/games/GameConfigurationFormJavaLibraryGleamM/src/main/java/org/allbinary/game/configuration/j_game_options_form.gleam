@@ -59,7 +59,7 @@ fn c1_m5__addtextfields(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_text_field = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_game_configuration_text_input, jr.call(l_hashtable, "get_1", [jr.aget(l_object_array, jr.get(l_index))]))
             jr.set(l_text_field, jr.new("TextField", [jr.call(jr.get(l_game_configuration_text_input), "getLabel_0", []), jr.call(jr.get(l_game_configuration_text_input), "getText_0", []), jr.JInt(30), jr.get_static("TextField", "ANY")]))
             jr.call(jr.get_field(this, "meUtil"), "appendItem_2", [this, jr.get(l_text_field)])
@@ -81,7 +81,7 @@ fn c1_m6__addconfiguration(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_gauge = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_game_configuration, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.call(l_string_maker, "delete_2", [jr.JInt(0), jr.call(l_string_maker, "length_0", [])])
             jr.call(jr.get_inherited(this, "GameOptionsForm", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(l_string_maker, "append_1", [l__n_a_m_e]), "append_1", [jr.call(jr.get(l_game_configuration), "toString_0", [])]), "toString_0", []), this, l__m_e_t_h_o_d___n_a_m_e])
@@ -112,7 +112,7 @@ fn c1_m8__save(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_item = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_item, jr.call_inherited(this, "GameOptionsForm", "get_1", [jr.get(l_index)]))
             case jr.truth(jr.instance_of(jr.get(l_item), "GameConfigurationGauge")) {
                 True -> {
@@ -144,7 +144,7 @@ fn c1_m8__save(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_integer = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_integer, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.call(l_key_value_persistance, "delete_2", [l_abe_client_information, jr.call(jr.get(l_integer), "intValue_0", [])])
             Nil

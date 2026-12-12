@@ -40,7 +40,7 @@ fn c1_m9__getandorcreate(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_basic_color = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "SIZE")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "SIZE")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.aget(jr.get_field(this, "INDEX_TO_COLOR"), jr.get(l_index)), l_color_as_int)) {
                 True -> {
                 jr.ret(jr.aget(jr.get_field(this, "BASIC_COLOR_ARRAY"), jr.get(l_index)))

@@ -206,12 +206,12 @@ fn c1_m18__createimage2(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 let l_open_g_l_e_s_image_properties = jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties")
                 let l_open_g_l_width = jr.as_i(jr.call(jr.get_field(l_open_g_l_e_s_image, "openGLBitmap"), "getWidth_0", []))
                 let l_open_g_l_height = jr.as_i(jr.call(jr.get_field(l_open_g_l_e_s_image, "openGLBitmap"), "getHeight_0", []))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jr.div(jr.to_f(l_width), jr.to_f(l_open_g_l_width)))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.get_field(l_open_g_l_e_s_image_properties, "scaleX2"))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY2", jr.div(jr.to_f(l_height), jr.to_f(l_open_g_l_height)))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.get_field(l_open_g_l_e_s_image_properties, "scaleY2"))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.75)))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.75)))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jr.as_f(jr.div(jr.to_f(l_width), jr.to_f(l_open_g_l_width))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.as_f(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX2")))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY2", jr.as_f(jr.div(jr.to_f(l_height), jr.to_f(l_open_g_l_height))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.as_f(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY2")))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.as_f(jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.75))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.as_f(jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.75))))
                 case jr.truth(jr.ne(jr.rem(jr.call(l_original_image, "getHeight_0", []), jr.JInt(2)), jr.JInt(0))) {
                     True -> {
                     jr.compound(fn() { jr.get_field(l_open_g_l_e_s_image_properties, "scaleX2") }, fn(jv) { jr.add(jv, jr.div(jr.JFloat(1.0), jr.to_f(l_open_g_l_width))) }, fn(jv) { jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jv) })
@@ -227,28 +227,28 @@ fn c1_m18__createimage2(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 jr.set(l_image, l_original_image)
                 let l_open_g_l_e_s_image = jr.call_static("SwtOpenGLESImageBridge", "getOpenGLESImage_1", [jr.call_static("SwtOpenGLESImageBridge", "addImage_2", [jr.get_field(this, "openGLUtil"), jr.get(l_image)])])
                 let l_open_g_l_e_s_image_properties = jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties")
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jr.to_f(jr.div(jr.to_f(l_width), jr.call(l_open_g_l_e_s_image, "getWidth_0", []))))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.get_field(l_open_g_l_e_s_image_properties, "scaleX2"))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY2", jr.to_f(jr.div(jr.to_f(l_height), jr.call(l_open_g_l_e_s_image, "getHeight_0", []))))
-                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.get_field(l_open_g_l_e_s_image_properties, "scaleY2"))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX2", jr.as_f(jr.div(jr.to_f(l_width), jr.to_f(jr.call(l_open_g_l_e_s_image, "getWidth_0", [])))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.as_f(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX2")))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY2", jr.as_f(jr.div(jr.to_f(l_height), jr.to_f(jr.call(l_open_g_l_e_s_image, "getHeight_0", [])))))
+                jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.as_f(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY2")))
                 case jr.truth(jr.call(jr.call(jr.get(l_image), "getName_0", []), "startsWith_1", [jr.get_field(this, "INFORMATION")])) {
                     True -> {
                     jr.set_field(l_open_g_l_e_s_image, "openGLESImageTranslate", jr.new("OpenGLESDeviceImageTranslate", []))
                     let l_open_g_l_e_s_device_image_translate = jr.get_field(l_open_g_l_e_s_image, "openGLESImageTranslate")
-                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.div(jr.div(jr.call(l_display_info_singleton, "getLastWidth_0", []), jr.JFloat(1.4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX")))
-                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateY", jr.div(jr.div(jr.call(l_display_info_singleton, "getLastHeight_0", []), jr.JInt(4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleY")))
-                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.25)))
-                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.25)))
+                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.as_f(jr.div(jr.div(jr.to_f(jr.call(l_display_info_singleton, "getLastWidth_0", [])), jr.JFloat(1.4)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"))))
+                    jr.set_field(l_open_g_l_e_s_device_image_translate, "translateY", jr.as_f(jr.div(jr.to_f(jr.div(jr.call(l_display_info_singleton, "getLastHeight_0", []), jr.JInt(4))), jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"))))
+                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.as_f(jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.25))))
+                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.as_f(jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.25))))
                     Nil
                 }
                     False -> {
-                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.75)))
-                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.75)))
+                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.as_f(jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"), jr.JFloat(0.75))))
+                    jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.as_f(jr.mul(jr.get_field(l_open_g_l_e_s_image_properties, "scaleY"), jr.JFloat(0.75))))
                     case jr.truth(jr.call(jr.call(jr.get(l_image), "getName_0", []), "startsWith_1", [jr.get_field(this, "LEADERBOARD")])) {
                         True -> {
                         jr.set_field(l_open_g_l_e_s_image, "openGLESImageTranslate", jr.new("OpenGLESDeviceImageTranslate", []))
                         let l_open_g_l_e_s_device_image_translate = jr.get_field(l_open_g_l_e_s_image, "openGLESImageTranslate")
-                        jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.div(jr.div(jr.neg(jr.call(l_display_info_singleton, "getLastWidth_0", [])), jr.JInt(40)), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX")))
+                        jr.set_field(l_open_g_l_e_s_device_image_translate, "translateX", jr.as_f(jr.div(jr.to_f(jr.div(jr.neg(jr.call(l_display_info_singleton, "getLastWidth_0", [])), jr.JInt(40))), jr.get_field(l_open_g_l_e_s_image_properties, "scaleX"))))
                         Nil
                     }
                         False -> Nil
@@ -258,8 +258,8 @@ fn c1_m18__createimage2(this: jr.V, jargs: List(jr.V)) -> jr.V {
                         Nil
                     }
                         False -> {
-                        jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.JFloat(1.0))
-                        jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.JFloat(1.0))
+                        jr.set_field(l_open_g_l_e_s_image_properties, "scaleX", jr.as_f(jr.JFloat(1.0)))
+                        jr.set_field(l_open_g_l_e_s_image_properties, "scaleY", jr.as_f(jr.JFloat(1.0)))
                         Nil
                     }
                     }
@@ -328,8 +328,8 @@ fn c1_m19__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> Nil
         }
-            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getWidth_0", []), l_canvas_scale))))
-            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getHeight_0", []), l_canvas_scale))))
+            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getWidth_0", [])), l_canvas_scale))))
+            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getHeight_0", [])), l_canvas_scale))))
             case jr.truth(l_resize) {
             True -> {
             case jr.truth(jr.lt(jr.get(l_new_width), jr.get(l_new_height))) {
@@ -363,7 +363,7 @@ fn c1_m19__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_height = jr.as_i(jr.call(l_original_image, "getHeight_0", []))
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_height) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), l_height) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_original_image_data, "getPixels_5", [jr.JInt(0), jr.get(l_i), l_width, l_original_pixel_array, jr.mul(jr.get(l_i), l_width)])
                 Nil
             })
@@ -371,10 +371,10 @@ fn c1_m19__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             {
                 let l_index = jr.cell(jr.as_i(l_half_width_delta))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_width) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_width) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 {
                     let l_index2 = jr.cell(jr.as_i(l_half_height_delta))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_height) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_height) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                     jr.aset(l_new_pixel_array, jr.add(jr.get(l_index), jr.mul(jr.get(l_index2), l_width)), jr.as_i(jr.aget(l_original_pixel_array, jr.add(jr.sub(jr.get(l_index), l_half_width_delta), jr.mul(jr.sub(jr.get(l_index2), l_half_height_delta), l_width)))))
                     Nil
                 })
@@ -399,7 +399,7 @@ fn c1_m19__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_height = jr.as_i(jr.call(l_original_image, "getHeight_0", []))
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_height) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), l_height) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_original_image_data, "getPixels_5", [jr.JInt(0), jr.get(l_i), l_width, l_original_pixel_array, jr.mul(jr.get(l_i), l_width)])
                 Nil
             })
@@ -407,10 +407,10 @@ fn c1_m19__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             {
                 let l_index = jr.cell(jr.as_i(l_half_width_delta))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_width) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_width) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 {
                     let l_index2 = jr.cell(jr.as_i(l_half_height_delta))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_height) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_height) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                     jr.aset(l_new_pixel_array, jr.add(jr.get(l_index), jr.mul(jr.get(l_index2), l_width)), jr.as_i(jr.aget(l_original_pixel_array, jr.add(jr.sub(jr.get(l_index), l_half_width_delta), jr.mul(jr.sub(jr.get(l_index2), l_half_height_delta), l_width)))))
                     Nil
                 })

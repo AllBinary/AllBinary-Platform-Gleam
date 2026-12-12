@@ -34,7 +34,7 @@ fn c1_m8__log(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "basicLayerProcessorArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_layer_processor_interface = jr.aget(jr.get_field(this, "basicLayerProcessorArray"), jr.get(l_index))
             Nil
         })
@@ -77,7 +77,7 @@ fn c1_m11__appendprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_layer_processor_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "basicLayerProcessorArray"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_layer_processor_interface, jr.aget(jr.get_field(this, "basicLayerProcessorArray"), jr.get(l_index)))
             case jr.truth(jr.call(jr.get(l_layer_processor_interface), "isProcessorLayer_1", [l_layer_interface])) {
                 True -> {
@@ -100,7 +100,7 @@ fn c1_m12__remove(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_layer_processor_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "basicLayerProcessorArray"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_layer_processor_interface, jr.aget(jr.get_field(this, "basicLayerProcessorArray"), jr.get(l_index)))
             jr.call(jr.call(jr.get(l_layer_processor_interface), "getLayerManager_0", []), "remove_1", [l_layer_interface])
             Nil
@@ -116,7 +116,7 @@ fn c1_m13__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "basicLayerProcessorArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_layer_processor_interface, jr.aget(jr.get_field(this, "basicLayerProcessorArray"), jr.get(l_index)))
             jr.call(jr.get(l_layer_processor_interface), "process_1", [this])
             Nil
@@ -131,7 +131,7 @@ fn c1_m14__cleanup(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "basicLayerProcessorArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_layer_processor_interface, jr.aget(jr.get_field(this, "basicLayerProcessorArray"), jr.get(l_index)))
             jr.call(jr.call(jr.get(l_layer_processor_interface), "getLayerManager_0", []), "cleanup_0", [])
             Nil

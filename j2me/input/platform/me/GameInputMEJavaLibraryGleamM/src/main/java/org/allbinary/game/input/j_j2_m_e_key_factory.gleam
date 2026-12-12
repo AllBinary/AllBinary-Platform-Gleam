@@ -27,7 +27,7 @@ fn c1_m5__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_input_factory = jr.call_static("InputFactory", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(l_game_key_array)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(l_input_factory, "add_2", [jr.call(jr.aget(l_game_key_array, jr.get(l_index)), "getId_0", []), jr.aget(l_game_key_array, jr.get(l_index))])
             Nil
         })

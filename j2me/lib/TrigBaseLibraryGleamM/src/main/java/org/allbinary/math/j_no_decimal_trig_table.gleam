@@ -68,7 +68,7 @@ fn c1_m12__antitan(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(180)))
-                jr.for_loop("", fn() { jr.gt(jr.get(l_index), jr.JInt(90)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.gt(jr.get(l_index), jr.JInt(90)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(jr.le(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.get(l_index)))) {
                     True -> {
                     case jr.truth(jr.gt(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.sub(jr.get(l_index), jr.JInt(1))))) {
@@ -98,7 +98,7 @@ fn c1_m12__antitan(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(270)))
-                jr.for_loop("", fn() { jr.gt(jr.get(l_index), jr.JInt(180)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.gt(jr.get(l_index), jr.JInt(180)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(case jr.truth(jr.lt(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.get(l_index)))) { True -> jr.ge(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.sub(jr.get(l_index), jr.JInt(1)))) False -> jr.JBool(False) }) {
                     True -> {
                     jr.ret(jr.as_s(jr.to_s(jr.get(l_index))))
@@ -116,7 +116,7 @@ fn c1_m12__antitan(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "noDecimalTan")), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.gt(jr.get(l_index), jr.JInt(270)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.gt(jr.get(l_index), jr.JInt(270)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(jr.lt(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.get(l_index)))) {
                     True -> {
                     case jr.truth(jr.ge(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.sub(jr.get(l_index), jr.JInt(1))))) {
@@ -146,7 +146,7 @@ fn c1_m12__antitan(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(90)))
-                jr.for_loop("", fn() { jr.gt(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.gt(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(case jr.truth(jr.lt(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.get(l_index)))) { True -> jr.ge(jr.get(l_ratio), jr.aget(jr.get_field(this, "noDecimalTan"), jr.sub(jr.get(l_index), jr.JInt(1)))) False -> jr.JBool(False) }) {
                     True -> {
                     jr.ret(jr.as_s(jr.to_s(jr.get(l_index))))
@@ -208,10 +208,10 @@ fn c1_m13__antitandebug(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_angle = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_dx)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_dx)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), jr.alen(l_dy)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), jr.alen(l_dy)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_angle_of_target, jr.as_s(jr.call(this, "antiTan_2", [jr.aget(l_dx, jr.get(l_index)), jr.aget(l_dy, jr.get(l_index2))])))
                 jr.set(l_angle, jr.call(l_angle_factory, "getAt_1", [jr.to_i(jr.get(l_angle_of_target))]))
                 jr.call(l_string_maker, "delete_2", [jr.JInt(0), jr.call(l_string_maker, "length_0", [])])

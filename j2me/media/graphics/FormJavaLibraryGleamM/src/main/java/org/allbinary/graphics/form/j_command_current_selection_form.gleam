@@ -29,7 +29,7 @@ fn c1_m5__initanimations(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_null_animation = jr.call(jr.call_static("NullAnimationFactory", "getFactoryInstance_0", []), "getInstance_1", [jr.JInt(0)])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "selectedAnimationArray"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.aset(jr.get_field(this, "selectedAnimationArray"), jr.get(l_index), l_null_animation)
             Nil
         })
@@ -37,7 +37,7 @@ fn c1_m5__initanimations(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "unSelectedAnimationArray"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.aset(jr.get_field(this, "unSelectedAnimationArray"), jr.get(l_index), l_null_animation)
             Nil
         })
@@ -50,7 +50,7 @@ fn c1_m6__addall(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_items] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.alen(l_items)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(this, "addAt_2", [jr.get(l_index), jr.aget(l_items, jr.get(l_index))])
             Nil
         })
@@ -99,7 +99,7 @@ fn c1_m8__updateall(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics, l_items] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.alen(l_items)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(jr.aget(l_items, jr.get(l_index)), "preMeasurement_1", [l_graphics])
             jr.call(this, "updateAt_2", [jr.get(l_index), jr.aget(l_items, jr.get(l_index))])
             Nil

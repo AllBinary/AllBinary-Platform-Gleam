@@ -40,7 +40,7 @@ fn c1_m6__processscore(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_next = jr.cell(jr.as_i(jr.neg(l_half_width)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "total")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "total")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_sine, jr.as_j(jr.mul(jr.to_j(jr.get(l_next)), jr.call(jr.get_field(this, "noDecimalTrigTable"), "sin_1", [jr.to_i(l_angle)]))))
             jr.set(l_beam_x, jr.as_i(jr.to_i(jr.div(jr.get(l_sine), jr.to_j(jr.get_field(jr.get_field(this, "noDecimalTrigTable"), "SCALE"))))))
             jr.set(l_cosine, jr.as_j(jr.mul(jr.to_j(jr.get(l_next)), jr.call(jr.get_field(this, "noDecimalTrigTable"), "cos_1", [jr.to_i(l_angle)]))))

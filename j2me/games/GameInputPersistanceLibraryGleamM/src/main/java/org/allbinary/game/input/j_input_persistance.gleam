@@ -37,7 +37,7 @@ fn c1_m4__loadall(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_record_as_bytes = jr.cell(jr.JNull)
             let l_byte_array_input_stream = jr.cell(jr.JNull)
             let l_input_stream = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
+            jr.while_simple(fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
                 let l_id = jr.as_i(jr.call(l_record_enum, "nextRecordId_0", []))
                 jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
                 jr.call(jr.get_inherited(this, "InputPersistance", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(l_string_buffer, "append_1", [jr.get_field(jr.get_inherited(this, "InputPersistance", "persistanceStrings"), "LOADING_ID")]), "appendint_1", [l_id]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "InputPersistance", "persistanceStrings"), "LOAD_ALL")])
@@ -48,7 +48,7 @@ fn c1_m4__loadall(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     jr.set(l_input_stream, jr.new("DataInputStream", [jr.get(l_byte_array_input_stream)]))
                     jr.set(l_hashtable, jr.call(l_std_util, "createHashtable_0", []))
                     let l_value = jr.cell(jr.as_i(jr.JInt(0)))
-                    jr.while_loop("", fn() { jr.gt(jr.call(jr.get(l_input_stream), "available_0", []), jr.JInt(0)) }, fn() {
+                    jr.while_simple(fn() { jr.gt(jr.call(jr.get(l_input_stream), "available_0", []), jr.JInt(0)) }, fn() {
                         let l_game_action_input_id_as_string = jr.call(jr.get(l_input_stream), "readUTF_0", [])
                         jr.set(l_value, jr.as_i(jr.call_static("Integer", "parseInt_1", [l_game_action_input_id_as_string])))
                         jr.set(l_game_action_input_id, jr.as_j(jr.to_j(jr.get(l_value))))
@@ -139,12 +139,12 @@ fn c1_m5__save(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(l_input_object_array))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_game_action_input, jr.aget(l_input_object_array, jr.get(l_index)))
                 jr.set(l_list, jr.call(l_hashtable, "get_1", [jr.aget(l_input_object_array, jr.get(l_index))]))
                 {
                     let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index2), jr.call(jr.get(l_list), "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index2), jr.call(jr.get(l_list), "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                     let l_game_action_input_id_as_string = jr.call(jr.call(l_small_integer_singleton_factory, "getAt_1", [jr.call(jr.get(l_game_action_input), "getId_0", [])]), "toString_0", [])
                     jr.call(l_output_stream, "writeUTF_1", [l_game_action_input_id_as_string])
                     jr.call(l_output_stream, "writeUTF_1", [jr.get_field(l_common_seps, "EQUALS")])

@@ -28,7 +28,7 @@ fn c1_m5__getupdated(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "list", jr.new("BasicArrayListD", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_part_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_part_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.get_field(this, "list"), "add_1", [jr.aget(l_part_interface_array, jr.get(l_index))])
             Nil
         })
@@ -39,7 +39,7 @@ fn c1_m5__getupdated(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_counted_basic_array_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_layer_interface_factory_interface, jr.aget(jr.get_field(l_counted_basic_array_list, "objectArray"), jr.get(l_index)))
             jr.call(jr.get_field(this, "list"), "add_1", [jr.new("CountedLayerInterfaceFactoryPart", [jr.JInt(0), jr.get(l_layer_interface_factory_interface)])])
             Nil
@@ -57,7 +57,7 @@ fn c1_m5__getupdated(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_new_size = jr.as_i(jr.alen(l_new_part_interface_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_new_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_new_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_new_part_interface_array, jr.get(l_index), jr.call(jr.get_field(this, "list"), "get_1", [jr.get(l_index)]))
             Nil
         })

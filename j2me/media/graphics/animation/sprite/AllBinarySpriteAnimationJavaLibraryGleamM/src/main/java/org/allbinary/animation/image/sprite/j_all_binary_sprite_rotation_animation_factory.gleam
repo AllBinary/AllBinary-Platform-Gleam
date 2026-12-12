@@ -63,8 +63,8 @@ fn c1_m9__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_dx, l_dy] = jargs
     let l_dx = jr.as_i(l_dx)
     let l_dy = jr.as_i(l_dy)
-        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dx", l_dx)
-        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dy", l_dy)
+        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.as_i(l_dx))
+        jr.set_field(jr.get_inherited(this, "AllBinarySpriteRotationAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.as_i(l_dy))
     jr.JNull
 }
 

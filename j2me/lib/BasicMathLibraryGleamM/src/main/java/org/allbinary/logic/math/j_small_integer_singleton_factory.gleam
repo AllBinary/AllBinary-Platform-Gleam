@@ -97,7 +97,7 @@ fn c1_m12__initwithrange(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_negative_value = jr.as_i(l_negative_value)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_value, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "INTEGER_ARRAY"), jr.add(jr.get(l_index), jr.get_field(this, "NEGATIVE_MAX")), jr.new("Integer", [jr.get(l_index)]))
             Nil
         })
@@ -105,7 +105,7 @@ fn c1_m12__initwithrange(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_negative_value, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastNegativeMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastNegativeMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "INTEGER_ARRAY"), jr.get(l_index), jr.new("Integer", [jr.neg(jr.get(l_index))]))
             Nil
         })
@@ -134,7 +134,7 @@ fn c1_m13__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.get_field(this, "POSITIVE_MAX"), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.aset(jr.get_field(this, "INTEGER_ARRAY"), jr.add(jr.get(l_index), jr.get_field(this, "NEGATIVE_MAX")), jr.new("Integer", [jr.get(l_index)]))
                 Nil
             })
@@ -142,7 +142,7 @@ fn c1_m13__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.get_field(this, "NEGATIVE_MAX"), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastNegativeMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "lastNegativeMin")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.aset(jr.get_field(this, "INTEGER_ARRAY"), jr.get(l_index), jr.new("Integer", [jr.neg(jr.get(l_index))]))
                 Nil
             })

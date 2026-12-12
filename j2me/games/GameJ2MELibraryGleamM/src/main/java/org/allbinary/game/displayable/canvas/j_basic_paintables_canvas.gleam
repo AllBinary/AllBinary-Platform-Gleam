@@ -22,7 +22,7 @@ fn c1_m4__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_graphics, "setColor_1", [jr.get_inherited(this, "BasicPaintablesCanvas", "foregroundColor")])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "paintableArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "paintableArray"), jr.get(l_index)), "paint_1", [l_graphics])
             Nil
         })

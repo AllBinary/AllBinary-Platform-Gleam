@@ -31,7 +31,7 @@ fn c1_m18__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         let l_font = jr.call(l_graphics, "getFont_0", [])
         let l_update_my_font_properties = jr.new("UpdateMyFontProperties", [])
-        jr.set_field(l_update_my_font_properties, "charHeight", jr.call(l_font, "getHeight_0", []))
+        jr.set_field(l_update_my_font_properties, "charHeight", jr.as_i(jr.call(l_font, "getHeight_0", [])))
         let l_string_maker = jr.new("StringMaker", [])
         let l_input_info = jr.get_inherited(this, "InputMappingHelpPaintable", "inputInfo")
         let l_size = jr.as_i(jr.alen(l_input_info))
@@ -48,7 +48,7 @@ fn c1_m18__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_list, jr.aget(jr.get_field(this, "keyMappingArray"), jr.get(l_index)))
             jr.set(l_key_mappings, jr.call(this, "get_1", [jr.get(l_list)]))
             jr.call(l_string_maker, "delete_2", [jr.JInt(0), jr.call(l_string_maker, "length_0", [])])
@@ -63,7 +63,7 @@ fn c1_m18__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.aset(jr.get_field(l_update_my_font_properties, "sepWidthArray"), jr.get(l_index), jr.new_array("I", 1, [jr.get(l_size2)]))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), jr.get(l_size2)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), jr.get(l_size2)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_input, jr.aget(jr.get_field(jr.get(l_list), "objectArray"), jr.get(l_index2)))
                 jr.aset(jr.aget(jr.get_field(l_update_my_font_properties, "inputDeltaXArray"), jr.get(l_index)), jr.get(l_index2), jr.call(l_font, "stringWidth_1", [jr.call(jr.get(l_input), "getName_0", [])]))
                 jr.aset(jr.aget(jr.get_field(l_update_my_font_properties, "sepArray"), jr.get(l_index)), jr.get(l_index2), jr.get_field(this, "EMPTY_STRING"))
@@ -127,7 +127,7 @@ fn c1_m19__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_list = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_game_input_mapping, jr.aget(jr.get_field(this, "gameInputMappingArray"), jr.get(l_index)))
             jr.set(l_game_key, jr.call(jr.get(l_game_input_mapping), "getGameKey_0", []))
             jr.set(l_list, jr.call(jr.call(l_game_key_mapping, "getInputMapping_0", []), "getMappedInput_1", [jr.get(l_game_key)]))
@@ -135,7 +135,7 @@ fn c1_m19__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.aset(l_input_basic_color_array, jr.get(l_index), jr.new_array("L", 1, [l_size2]))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.aset(jr.aget(l_input_basic_color_array, jr.get(l_index)), jr.get(l_index2), jr.get_inherited(this, "InputMappingHelpPaintable", "basicColor"))
                 Nil
             })
@@ -184,7 +184,7 @@ fn c1_m20__get(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_key_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_key, jr.aget(jr.get_field(l_key_list, "objectArray"), jr.get(l_index)))
             jr.call(l_string_buffer, "append_1", [jr.call(jr.get(l_key), "getName_0", [])])
             case jr.truth(jr.lt(jr.add(jr.get(l_index), jr.JInt(1)), jr.call(l_key_list, "size_0", []))) {
@@ -237,7 +237,7 @@ fn c1_m21__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_begin_width = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_y, jr.as_i(jr.mul(jr.add(jr.get(l_index), jr.JInt(3)), jr.get_field(jr.get_field(this, "updateMyFontProperties"), "charHeight"))))
             jr.set(l_delta_x, jr.as_i(jr.JInt(0)))
             jr.set(l_list, jr.aget(jr.get_field(this, "keyMappingArray"), jr.get(l_index)))
@@ -249,7 +249,7 @@ fn c1_m21__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.compound(fn() { jr.get(l_delta_x) }, fn(jv) { jr.add(jv, jr.aget(jr.get_field(jr.get_field(this, "updateMyFontProperties"), "actionStringDeltaXArray"), jr.get(l_index))) }, fn(jv) { jr.set(l_delta_x, jv) })
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), jr.get(l_size2)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), jr.get(l_size2)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_input, jr.aget(jr.get_field(jr.get(l_list), "objectArray"), jr.get(l_index2)))
                 jr.call(l_graphics, "setColor_1", [jr.call(jr.aget(jr.aget(jr.get_field(this, "inputBasicColorArray"), jr.get(l_index)), jr.get(l_index2)), "intValue_0", [])])
                 jr.call(l_graphics, "drawString_4", [jr.call(jr.get(l_input), "getName_0", []), jr.add(jr.sub(l_half_width, jr.get(l_begin_width)), jr.get(l_delta_x)), jr.get(l_y), jr.get_inherited(this, "InputMappingHelpPaintable", "anchor")])

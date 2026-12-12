@@ -75,7 +75,7 @@ fn c1_m11__shuffletotal(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_value = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_shuffle_total) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_shuffle_total) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_random_index, jr.as_i(jr.call(this, "getAbsoluteNextIntAllowZero_1", [l_size])))
             jr.set(l_random_index2, jr.as_i(jr.call(this, "getAbsoluteNextIntAllowZero_1", [l_size])))
             jr.set(l_value, jr.as_i(jr.aget(l_int_array, jr.get(l_random_index))))
@@ -104,7 +104,7 @@ fn c1_m13__shuffle2total(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_value2 = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_shuffle_total) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_shuffle_total) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_random_index, jr.as_i(jr.call(this, "getAbsoluteNextIntAllowZero_1", [l_size])))
             jr.set(l_random_index2, jr.as_i(jr.call(this, "getAbsoluteNextIntAllowZero_1", [l_size])))
             jr.set(l_value, jr.as_i(jr.aget(l_int_array, jr.get(l_random_index))))
@@ -128,7 +128,7 @@ fn c1_m14__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.as_i(jr.JInt(100))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.call(l_string_builder, "appendint_1", [jr.call(l_random_factory, "getAbsoluteNextInt_1", [jr.JInt(3)])]), "append_1", [jr.get_field(l_common_seps, "COMMA")])
             Nil
         })
@@ -141,7 +141,7 @@ fn c1_m14__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_int_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_int_array, jr.get(l_index), jr.as_i(jr.get(l_index)))
             jr.aset(l_int_array2, jr.get(l_index), jr.as_i(jr.get(l_index)))
             Nil
@@ -151,7 +151,7 @@ fn c1_m14__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_random_factory, "shuffle2_2", [l_int_array, l_int_array2])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.call(l_string_builder, "appendint_1", [jr.aget(l_int_array, jr.get(l_index))]), "append_1", [jr.get_field(l_common_seps, "COMMA")])
             Nil
         })
@@ -161,7 +161,7 @@ fn c1_m14__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_string_builder, "delete_2", [jr.JInt(0), jr.call(l_string_builder, "length_0", [])])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.call(l_string_builder, "appendint_1", [jr.aget(l_int_array2, jr.get(l_index))]), "append_1", [jr.get_field(l_common_seps, "COMMA")])
             Nil
         })
@@ -171,11 +171,11 @@ fn c1_m14__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_found = jr.cell(jr.JBool(False))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_found, jr.JBool(False))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(l_int_array, jr.get(l_index2)), jr.get(l_index))) {
                     True -> {
                     jr.set(l_found, jr.JBool(True))

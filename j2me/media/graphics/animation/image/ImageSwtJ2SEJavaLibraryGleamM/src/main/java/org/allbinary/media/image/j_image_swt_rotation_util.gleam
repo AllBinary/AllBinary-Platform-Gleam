@@ -82,7 +82,7 @@ fn c1_m14__getrotatedimages(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_buffered_image_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_angle, jr.as_i(jr.mul(jr.div(l_total_angle, l_size), jr.get(l_index))))
             jr.aset(l_buffered_image_array, jr.get(l_index), jr.call(this, "getRotatedImage_2", [l_buffered_image, jr.get(l_angle)]))
             Nil
@@ -123,7 +123,7 @@ fn c1_m15__createspriteimage(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_next_buffered_image = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(case jr.truth(jr.ne(jr.div(jr.get(l_index), jr.JInt(9)), jr.JInt(0))) { True -> jr.eq(jr.rem(jr.get(l_index), jr.JInt(9)), jr.JInt(0)) False -> jr.JBool(False) }) {
                 True -> {
                 jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True)

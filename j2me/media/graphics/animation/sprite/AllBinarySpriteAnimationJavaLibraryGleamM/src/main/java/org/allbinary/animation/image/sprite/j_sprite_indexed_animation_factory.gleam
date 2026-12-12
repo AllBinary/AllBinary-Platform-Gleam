@@ -44,8 +44,8 @@ fn c1_m3__createwh(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m7__inithwh(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "width"), jr.JInt(2))))
-        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "height"), jr.JInt(2))))
+        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jr.as_i(jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "width"), jr.JInt(2)))))
+        jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dy", jr.as_i(jr.neg(jr.shr(jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "height"), jr.JInt(2)))))
         case jr.truth(jr.call_static("AndroidUtil", "isAndroid_0", [])) {
             True -> {
             jr.compound(fn() { jr.get_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx") }, fn(jv) { jr.add(jv, jr.JInt(3)) }, fn(jv) { jr.set_field(jr.get_inherited(this, "SpriteIndexedAnimationFactory", "animationFactoryInitializationVisitor"), "dx", jv) })

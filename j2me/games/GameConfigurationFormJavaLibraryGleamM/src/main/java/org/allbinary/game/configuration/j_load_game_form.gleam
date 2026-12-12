@@ -71,7 +71,7 @@ fn c1_m7__getchoicegroup(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_any_type = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.call(jr.get_inherited(this, "LoadGameForm", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [l__a_d_d_i_n_g___c_h_o_i_c_e]), "append_1", [jr.call(l_any_type, "toString_0", [])]), "toString_0", []), this, l__m_e_t_h_o_d___n_a_m_e])
             jr.call(l_choice_group, "append_2", [jr.call(l_any_type, "toString_0", []), jr.get_static("NullImage", "NULL_IMAGE")])

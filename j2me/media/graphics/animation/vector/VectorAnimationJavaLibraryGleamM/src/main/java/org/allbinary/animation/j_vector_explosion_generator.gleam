@@ -33,7 +33,7 @@ fn c1_m7__createlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_points = jr.new_array("I", 2, [l_size, jr.JInt(2)])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_point, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.aset(jr.aget(l_points, jr.get(l_index)), jr.JInt(0), jr.call(jr.get(l_point), "getX_0", []))
             jr.aset(jr.aget(l_points, jr.get(l_index)), jr.JInt(1), jr.call(jr.get(l_point), "getY_0", []))
@@ -63,7 +63,7 @@ fn c1_m9__getinstancestartframe(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_frame_index = jr.cell(jr.as_i(jr.JInt(0)))
             let l_temp_basic_array_list = jr.cell(jr.JNull)
             let l_point_basic_array_list = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.lt(jr.get(l_frame_index), l_how_much) }, fn() {
+            jr.while_simple(fn() { jr.lt(jr.get(l_frame_index), l_how_much) }, fn() {
                 jr.set(l_temp_basic_array_list, jr.aget(jr.get_field(l_points_basic_array_list, "objectArray"), jr.get(l_frame_index)))
                 jr.set(l_point_basic_array_list, jr.call(this, "createListFromPoints_4", [jr.get(l_temp_basic_array_list), l_points, l_how_much, l_type]))
                 jr.call(l_points_basic_array_list, "add_1", [jr.get(l_point_basic_array_list)])
@@ -118,7 +118,7 @@ fn c1_m11__createlistfrompoints(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(jr.get(l_section_basic_array_list), "size_0", []))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_point_basic_array_list, "add_1", [jr.aget(jr.get_field(jr.get(l_section_basic_array_list), "objectArray"), jr.get(l_index2))])
                 Nil
             })
@@ -156,7 +156,7 @@ fn c1_m12__createpointsbasicarraylist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_points)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_points)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_first_point_basic_array_list, "add_1", [jr.call(l_point_factory, "createXY_2", [jr.aget(jr.aget(l_points, jr.get(l_index)), jr.JInt(0)), jr.aget(jr.aget(l_points, jr.get(l_index)), jr.JInt(1))])])
             Nil
         })

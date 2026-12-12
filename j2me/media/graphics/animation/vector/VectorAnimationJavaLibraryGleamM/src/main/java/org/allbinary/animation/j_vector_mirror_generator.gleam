@@ -36,13 +36,13 @@ fn c1_m6__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_points_basic_array_list = jr.new("BasicArrayListS", [l_size])
             {
                 let l_frame = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_frame), l_size) }, fn() { jr.incr(fn() { jr.get(l_frame) }, fn(jv) { jr.set(l_frame, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_frame), l_size) }, fn() { jr.incr(fn() { jr.get(l_frame) }, fn(jv) { jr.set(l_frame, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_next_points, jr.aget(l_points, jr.get(l_frame)))
                 jr.set(l_size2, jr.as_i(jr.alen(jr.get(l_next_points))))
                 jr.set(l_point_basic_array_list, jr.new("BasicArrayListS", [jr.get(l_size2)]))
                 {
                     let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get(l_size2)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get(l_size2)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                     jr.call(jr.get(l_point_basic_array_list), "add_1", [jr.call(l_point_factory, "createXY_2", [jr.aget(jr.aget(jr.get(l_next_points), jr.get(l_index)), jr.JInt(0)), jr.aget(jr.aget(jr.get(l_next_points), jr.get(l_index)), jr.JInt(1))])])
                     Nil
                 })
@@ -55,7 +55,7 @@ fn c1_m6__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_points)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_points)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_points_basic_array_list, "add_1", [jr.call(this, "getInstance_2", [jr.aget(jr.get_field(l_points_basic_array_list, "objectArray"), jr.get(l_index)), l_width])])
                 Nil
             })

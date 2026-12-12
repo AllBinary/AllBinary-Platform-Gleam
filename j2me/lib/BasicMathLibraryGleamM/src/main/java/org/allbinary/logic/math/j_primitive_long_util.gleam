@@ -57,7 +57,7 @@ fn c1_m10__getchararray(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
             let l_div = jr.cell(jr.as_i(jr.get_field(this, "powerOfTen")))
             let l_last_value = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.while_loop("", fn() { jr.ge(jr.get(l_div), jr.JInt(1)) }, fn() {
+            jr.while_simple(fn() { jr.ge(jr.get(l_div), jr.JInt(1)) }, fn() {
             let l_digit = jr.as_i(jr.div(jr.sub(l_value, jr.get(l_last_value)), jr.get(l_div)))
             case jr.truth(case jr.truth(jr.ge(l_digit, jr.JInt(0))) { True -> jr.lt(l_digit, jr.JInt(10)) False -> jr.JBool(False) }) {
                 True -> {

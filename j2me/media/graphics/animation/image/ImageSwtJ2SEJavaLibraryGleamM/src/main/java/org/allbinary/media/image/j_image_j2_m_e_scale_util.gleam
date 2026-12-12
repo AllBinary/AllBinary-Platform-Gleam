@@ -28,7 +28,7 @@ fn c1_m4__scalearray(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_scaled_images = jr.new_array("L", 1, [jr.alen(l_images)])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(l_images)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.aset(l_scaled_images, jr.get(l_index), jr.call(this, "scale_3", [jr.aget(l_images, jr.get(l_index)), l_width, l_height]))
             Nil
         })

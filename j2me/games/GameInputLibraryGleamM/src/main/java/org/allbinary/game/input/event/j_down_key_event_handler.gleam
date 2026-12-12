@@ -40,7 +40,7 @@ fn c1_m8__removealllisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("DownKeyEventHandlerBase", this, "removeAllListeners_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_static("DownKeyEventHandler", "instanceArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_static("DownKeyEventHandler", "instanceArray"), jr.get(l_index)), "removeAllListeners_0", [])
             Nil
         })
@@ -54,7 +54,7 @@ fn c1_m9__removelistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("DownKeyEventHandlerBase", this, "removeListenerSingleThreaded_1", [l_event_listener_interface])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_static("DownKeyEventHandler", "instanceArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_static("DownKeyEventHandler", "instanceArray"), jr.get(l_index)), "removeListenerSingleThreaded_1", [l_event_listener_interface])
             Nil
         })
@@ -68,7 +68,7 @@ fn c1_m10__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("DownKeyEventHandlerBase", this, "removeListener_1", [l_event_listener_interface])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_static("DownKeyEventHandler", "instanceArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_static("DownKeyEventHandler", "instanceArray"), jr.get(l_index)), "removeListener_1", [l_event_listener_interface])
             Nil
         })

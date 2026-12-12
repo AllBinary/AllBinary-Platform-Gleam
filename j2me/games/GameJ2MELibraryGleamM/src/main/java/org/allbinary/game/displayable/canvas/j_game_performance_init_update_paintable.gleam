@@ -49,7 +49,7 @@ fn c1_m10__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.sub(jr.alen(jr.get_field(this, "baseRefreshHelperCharArray")), jr.JInt(2)))
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.compound(fn() { jr.get(l_index) }, fn(jv) { jr.sub(jv, jr.JInt(2)) }, fn(jv) { jr.set(l_index, jv) }) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.compound(fn() { jr.get(l_index) }, fn(jv) { jr.sub(jv, jr.JInt(2)) }, fn(jv) { jr.set(l_index, jv) }) Nil }, fn() {
             jr.set(l_char_array, jr.aget(jr.get_field(this, "baseRefreshHelperCharArray"), jr.get(l_index)))
             jr.set(l_char_array2, jr.aget(jr.get_field(this, "baseRefreshHelperCharArray"), jr.add(jr.get(l_index), jr.JInt(1))))
             jr.set(l_size2, jr.as_i(jr.alen(jr.get(l_char_array))))

@@ -22,7 +22,7 @@ fn c1_m2__isblank(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_len = jr.as_i(jr.call(l_string, "length_0", []))
             {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_len) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), l_len) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             let l_c = jr.as_c(jr.call(l_string, "charAt_1", [jr.get(l_i)]))
             case jr.truth(jr.eq(jr.call_static("Character", "isWhitespace_1", [l_c]), jr.JBool(False))) {
                 True -> {

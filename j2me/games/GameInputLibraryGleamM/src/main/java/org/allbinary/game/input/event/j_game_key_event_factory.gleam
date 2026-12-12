@@ -38,10 +38,10 @@ fn c1_m9__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.get_field(jr.call_static("InputFactory", "getInstance_0", []), "MAX"))
         {
             let l_index = jr.cell(jr.as_i(jr.get_field(this, "MAX_SOURCES")))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             {
                 let l_index2 = jr.cell(jr.as_i(l_size))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 jr.aset(jr.aget(jr.get_field(this, "ARRAY"), jr.get(l_index)), jr.get(l_index2), jr.call_static("GameKeyEvent", "createEvent_3", [jr.get_field(l_null_util, "NULL_OBJECT"), jr.get(l_index), jr.get(l_index2)]))
                 Nil
             })

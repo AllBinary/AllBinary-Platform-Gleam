@@ -706,16 +706,8 @@ fn c1_jinit(this: jr.V, jargs: List(jr.V)) -> jr.V {
     this
 }
 
-fn c1_class() -> jr.Class {
-    jr.Class(
-        "NullGL10",
-        "org.allbinary.device.NullGL10",
-        "Object",
-        ["GL10"],
-        False,
-        [],
-        [#("NULL_GL10", jr.JNull)],
-        [
+fn c1_methods_1(tail: List(jr.Method)) -> List(jr.Method) {
+    [
             jr.Method("glActiveTexture_1", ["int"], False, c1_m2__glactivetexture), 
             jr.Method("glAlphaFunc_2", ["int", "float"], False, c1_m3__glalphafunc), 
             jr.Method("glBindTexture_2", ["int", "int"], False, c1_m4__glbindtexture), 
@@ -779,7 +771,11 @@ fn c1_class() -> jr.Class {
             jr.Method("glNormal3f_3", ["float", "float", "float"], False, c1_m62__glnormal3f), 
             jr.Method("glNormalPointer_3", ["int", "int", "Buffer"], False, c1_m63__glnormalpointer), 
             jr.Method("glOrthof_6", ["float", "float", "float", "float", "float", "float"], False, c1_m64__glorthof), 
-            jr.Method("glPixelStorei_2", ["int", "int"], False, c1_m65__glpixelstorei), 
+            jr.Method("glPixelStorei_2", ["int", "int"], False, c1_m65__glpixelstorei), ..c1_methods_2(tail)]
+}
+
+fn c1_methods_2(tail: List(jr.Method)) -> List(jr.Method) {
+    [
             jr.Method("glPointSize_1", ["float"], False, c1_m66__glpointsize), 
             jr.Method("glPolygonOffset_2", ["float", "float"], False, c1_m67__glpolygonoffset), 
             jr.Method("glPopMatrix_0", [], False, c1_m68__glpopmatrix), 
@@ -809,8 +805,20 @@ fn c1_class() -> jr.Class {
             jr.Method("glBegin_1", ["int"], False, c1_m92__glbegin), 
             jr.Method("glEnd_0", [], False, c1_m93__glend), 
             jr.Method("glVertex3f_3", ["float", "float", "float"], False, c1_m94__glvertex3f), 
-            jr.Method("glPolygonMode_2", ["int", "int"], False, c1_m95__glpolygonmode), 
-            jr.Method("jinit_0", [], False, c1_jinit)],
+            jr.Method("glPolygonMode_2", ["int", "int"], False, c1_m95__glpolygonmode), ..tail]
+}
+
+fn c1_class() -> jr.Class {
+    jr.Class(
+        "NullGL10",
+        "org.allbinary.device.NullGL10",
+        "Object",
+        ["GL10"],
+        False,
+        [],
+        [#("NULL_GL10", jr.JNull)],
+        c1_methods_1([
+            jr.Method("jinit_0", [], False, c1_jinit)]),
         c1_jfields,
         c1_jclinit,
     )

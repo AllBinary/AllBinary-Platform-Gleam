@@ -31,7 +31,7 @@ fn c1_m5__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_key = jr.as_i(jr.call(jr.aget(l_keys, jr.get(l_index)), "intValue_0", []))
                 case jr.truth(jr.ne(l_key, jr.JInt(-1))) {
                     True -> {
@@ -49,7 +49,7 @@ fn c1_m5__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_key = jr.as_i(jr.call(jr.aget(l_keys, jr.get(l_index)), "intValue_0", []))
                 case jr.truth(jr.ne(l_key, jr.JInt(-1))) {
                     True -> {

@@ -109,7 +109,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m7__paintxy), 
             jr.Method("setScale_2", ["float", "float"], False, c1_m8__setscale), 
-            jr.Method("setTextWithOnMeasure_2", ["String", "TextChangeListener"], False, c1_m9__settextwithonmeasure), 
+            jr.Method("setTextWithOnMeasure_2", ["String", "GameTextChangeListener"], False, c1_m9__settextwithonmeasure), 
             jr.Method("setText_1", ["String"], False, c1_m10__settext), 
             jr.Method("getText_0", [], False, c1_m11__gettext), 
             jr.Method("getWidth_0", [], False, c1_m13__getwidth), 

@@ -48,7 +48,7 @@ fn c1_m8__processinputlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_game_key_event, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.set(l_key, jr.as_i(jr.call(jr.get(l_game_key_event), "getKey_0", [])))
             jr.call(jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get(l_key)), "processEvent_2", [l_allbinary_layer_manager, jr.get_static("GameKeyEvent", "NONE")])

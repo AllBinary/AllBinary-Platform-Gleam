@@ -52,7 +52,7 @@ fn c1_m14__savehighscore(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_high_scores_as_string = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_high_scores, jr.aget(jr.get_field(this, "highScoresArray"), jr.get(l_index)))
             jr.call(jr.get(l_high_scores), "addHighScore_1", [jr.get_field(this, "highScore")])
             jr.set(l_high_scores_as_string, jr.call(jr.get(l_high_scores), "toString_0", []))

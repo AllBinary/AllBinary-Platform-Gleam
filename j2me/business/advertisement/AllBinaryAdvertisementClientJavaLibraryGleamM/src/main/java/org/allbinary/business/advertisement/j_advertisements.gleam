@@ -68,7 +68,7 @@ fn c1_m6__processrandompage(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m7__stopallpage(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "pageList"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_advertisement_processor_interface = jr.aget(jr.get_field(jr.get_field(this, "pageList"), "objectArray"), jr.get(l_index))
             jr.call(l_advertisement_processor_interface, "stop_0", [])
             Nil
@@ -93,7 +93,7 @@ fn c1_m8__addbanner(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m9__startall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "bannerList"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_advertisement_processor_interface = jr.aget(jr.get_field(jr.get_field(this, "bannerList"), "objectArray"), jr.get(l_index))
             jr.call(l_advertisement_processor_interface, "start_0", [])
             Nil
@@ -106,7 +106,7 @@ fn c1_m9__startall(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m10__stopallbanner(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "bannerList"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_advertisement_processor_interface = jr.aget(jr.get_field(jr.get_field(this, "bannerList"), "objectArray"), jr.get(l_index))
             jr.call(l_advertisement_processor_interface, "stop_0", [])
             Nil

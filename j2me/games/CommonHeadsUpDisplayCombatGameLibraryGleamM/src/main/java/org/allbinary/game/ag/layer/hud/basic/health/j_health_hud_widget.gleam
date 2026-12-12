@@ -26,7 +26,7 @@ fn c1_m8__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "xArray"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "xArray"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.aset(jr.get_field(this, "xArray"), jr.get(l_index), jr.as_i(jr.add(jr.call_inherited(this, "HealthHudWidget", "getX_0", []), jr.mul(jr.get(l_index), jr.JInt(16)))))
                 Nil
             })
@@ -81,7 +81,7 @@ fn c1_m15__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_inherited(this, "HealthHudWidget", "myFontProcessor"), "process_1", [l_graphics])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "max")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "max")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.call(jr.get_field(this, "timeDelayHelper"), "isTime_1", [jr.get_field(jr.get_field(this, "gameTickTimeDelayHelper"), "startTime")])) {
                 True -> {
                 jr.call(jr.get_field(this, "animationInterface"), "paintXY_3", [l_graphics, jr.aget(jr.get_field(this, "xArray"), jr.get(l_index)), jr.call_inherited(this, "HealthHudWidget", "getY_0", [])])

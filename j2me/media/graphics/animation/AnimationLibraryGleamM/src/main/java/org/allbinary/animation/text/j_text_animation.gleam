@@ -15,7 +15,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "anchor", jr.as_i(jr.get_static("Anchor", "TOP_LEFT")))
     jr.set_field(this, "fontHeight", jr.as_i(jr.JInt(0)))
     jr.set_field(this, "offsetY", jr.as_i(jr.JInt(0)))
-    jr.set_field(this, "textChangeListener", jr.call_static("TextChangeListener", "getInstance_0", []))
+    jr.set_field(this, "textChangeListener", jr.call_static("GameTextChangeListener", "getInstance_0", []))
     jr.JNull
 }
 
@@ -30,7 +30,7 @@ fn c1_m9__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_adjusted_font_height = jr.as_i(jr.to_i(jr.neg(jr.mul(jr.to_d(jr.get_field(this, "fontHeight")), jr.JDouble(2.00)))))
         jr.set_field(this, "offsetY", jr.as_i(case jr.truth(jr.call(jr.call_static("SWTJOGLProcessor", "getInstance_0", []), "isJOGL_0", [])) { True -> l_adjusted_font_height False -> jr.JInt(0) }))
         jr.call(jr.get_field(this, "textChangeListener"), "onMeasure_0", [])
-        jr.set_field(this, "textChangeListener", jr.call_static("TextChangeListener", "getInstance_0", []))
+        jr.set_field(this, "textChangeListener", jr.call_static("GameTextChangeListener", "getInstance_0", []))
         jr.set_field(this, "myFontProcessor", jr.call_static("MyFontProcessor", "getInstance_0", []))
     jr.JNull
 }
@@ -56,7 +56,7 @@ fn c1_m12__paintxynoupdate(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "textArrayP")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_graphics, "drawString_4", [jr.aget(jr.get_field(this, "textArrayP"), jr.get(l_index)), l_x, jr.add(jr.add(l_y, jr.get_field(this, "offsetY")), jr.mul(jr.get(l_index), jr.get_field(this, "fontHeight"))), jr.get_field(this, "anchor")])
             Nil
         })
@@ -112,7 +112,7 @@ fn c1_m14__settext(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(l_list, "size_0", []))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.aset(l_text_array, jr.get(l_index), jr.call(l_list, "get_1", [jr.get(l_index)]))
                 Nil
             })
@@ -160,7 +160,7 @@ fn c1_class() -> jr.Class {
             jr.Method("nextFrame_0", [], False, c1_m10__nextframe), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m11__paintxy), 
             jr.Method("paintXYNoUpdate_3", ["Graphics", "int", "int"], False, c1_m12__paintxynoupdate), 
-            jr.Method("setTextWithOnMeasure_2", ["String", "TextChangeListener"], False, c1_m13__settextwithonmeasure), 
+            jr.Method("setTextWithOnMeasure_2", ["String", "GameTextChangeListener"], False, c1_m13__settextwithonmeasure), 
             jr.Method("setText_1", ["String"], False, c1_m14__settext), 
             jr.Method("getTextArray_0", [], False, c1_m15__gettextarray), 
             jr.Method("getFontHeight_0", [], False, c1_m16__getfontheight), 

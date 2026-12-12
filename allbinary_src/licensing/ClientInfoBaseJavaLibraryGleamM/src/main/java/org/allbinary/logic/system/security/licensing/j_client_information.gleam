@@ -108,11 +108,11 @@ fn c1_m22__islargerordifferentserverlist(this: jr.V, jargs: List(jr.V)) -> jr.V 
         }
             {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_new_server_name = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             {
                 let l_index2 = jr.cell(jr.as_i(l_current_size))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
                 let l_next_old_server_name = jr.aget(jr.get_field(jr.get_field(this, "licenseServers"), "objectArray"), jr.get(l_index))
                 case jr.truth(jr.ne(jr.call(jr.get_field(this, "tsUtil"), "compareTo_2", [l_new_server_name, l_next_old_server_name]), jr.JInt(0))) {
                     True -> {

@@ -77,7 +77,7 @@ fn c1_m13__processhorizontalform(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_item = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_item, jr.call_inherited(this, "ScrollCurrentSelectionForm", "get_1", [jr.get(l_index)]))
             jr.compound(fn() { jr.get(l_total_width) }, fn(jv) { jr.add(jv, jr.add(jr.call(jr.get(l_item), "getMinimumWidth_0", []), jr.get_inherited(this, "ScrollCurrentSelectionForm", "border"))) }, fn(jv) { jr.set(l_total_width, jv) })
             Nil
@@ -109,7 +109,7 @@ fn c1_m14__processverticalform(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_item2 = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_item2, jr.call_inherited(this, "ScrollCurrentSelectionForm", "get_1", [jr.get(l_index)]))
             case jr.truth(jr.lt(jr.get_field(this, "maxWidth"), jr.call(jr.get(l_item2), "getMinimumWidth_0", []))) {
                 True -> {
@@ -200,7 +200,7 @@ fn c1_m21__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_item = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_item, jr.call_inherited(this, "ScrollCurrentSelectionForm", "get_1", [jr.get(l_index)]))
                 let l_diff_x = jr.as_i(jr.call(jr.get_field(this, "preItemIndexDx"), "getDx_4", [jr.get(l_index), jr.get(l_item), jr.get_field(this, "dx"), jr.get_field(this, "dy")]))
                 case jr.truth(jr.eq(jr.get(l_index), jr.call_inherited(this, "ScrollCurrentSelectionForm", "getSelectedIndex_0", []))) {

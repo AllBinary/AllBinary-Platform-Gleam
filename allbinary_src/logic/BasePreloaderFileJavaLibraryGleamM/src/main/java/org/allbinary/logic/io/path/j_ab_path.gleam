@@ -82,7 +82,7 @@ fn c1_m15__getpathfrompath(this: jr.V, jargs: List(jr.V)) -> jr.V {
             case jr.truth(jr.ge(jr.get(l_begin_index), jr.JInt(0))) {
                 True -> {
                 jr.incr(fn() { jr.get(l_begin_index) }, fn(jv) { jr.set(l_begin_index, jv) }, 1, True)
-                jr.while_loop("", fn() { case jr.truth(jr.eq(jr.call(jr.get(l_temp_path), "charAt_1", [jr.get(l_begin_index)]), jr.get_field(jr.get_field(this, "abPathData"), "SEPARATORCHAR"))) { True -> jr.JBool(True) False -> jr.eq(jr.call(jr.get(l_temp_path), "charAt_1", [jr.get(l_begin_index)]), jr.get_field(l_file_path_data, "SEPARATORCHAR")) } }, fn() {
+                jr.while_simple(fn() { case jr.truth(jr.eq(jr.call(jr.get(l_temp_path), "charAt_1", [jr.get(l_begin_index)]), jr.get_field(jr.get_field(this, "abPathData"), "SEPARATORCHAR"))) { True -> jr.JBool(True) False -> jr.eq(jr.call(jr.get(l_temp_path), "charAt_1", [jr.get(l_begin_index)]), jr.get_field(l_file_path_data, "SEPARATORCHAR")) } }, fn() {
                     jr.incr(fn() { jr.get(l_begin_index) }, fn(jv) { jr.set(l_begin_index, jv) }, 1, True)
                     jr.incr(fn() { jr.get_field(this, "numberOfSeps") }, fn(jv) { jr.set_field(this, "numberOfSeps", jv) }, 1, True)
                     case jr.truth(jr.gt(jr.get_field(this, "numberOfSeps"), jr.JInt(2))) {

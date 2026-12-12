@@ -33,7 +33,7 @@ fn c1_m6__setinitialscale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "scaleProperties", l_scale_properties)
         case jr.truth(jr.lt(jr.get_field(jr.get_field(this, "scaleProperties"), "scaleHeight"), jr.JInt(6))) {
             True -> {
-            jr.set_field(jr.get_field(this, "scaleProperties"), "scaleHeight", l_font_size)
+            jr.set_field(jr.get_field(this, "scaleProperties"), "scaleHeight", jr.as_i(l_font_size))
             Nil
         }
             False -> Nil
@@ -48,7 +48,7 @@ fn c1_jinit4(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.super_init("Object", this, [])
     c1_jfields(this)
         jr.set_field(this, "scaleProperties", jr.new("ScaleProperties", []))
-        jr.set_field(jr.get_field(this, "scaleProperties"), "scaleHeight", l_font_size)
+        jr.set_field(jr.get_field(this, "scaleProperties"), "scaleHeight", jr.as_i(l_font_size))
         jr.set_field(this, "maxLength", jr.as_i(l_max_length))
     this
 }

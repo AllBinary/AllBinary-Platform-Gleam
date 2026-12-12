@@ -36,7 +36,7 @@ fn c1_m4__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_command = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_command, jr.call(l_vector_util, "elementAt_2", [l_vector, jr.get(l_index)]))
             case jr.truth(jr.lt(jr.call(jr.get(l_command), "getPriority_0", []), jr.get(l_priority_limit))) {
                 True -> {
@@ -61,7 +61,7 @@ fn c1_m4__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.as_i(jr.alen(l_text_item_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_text_item_array, jr.get(l_index), jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index)))
             Nil
         })

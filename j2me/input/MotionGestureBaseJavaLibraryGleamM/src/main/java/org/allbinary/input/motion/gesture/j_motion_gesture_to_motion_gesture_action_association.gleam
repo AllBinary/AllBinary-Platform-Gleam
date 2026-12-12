@@ -49,7 +49,7 @@ fn c1_m8__ismotiongesturearrayequals(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             {
             let l_i = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_i), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_i), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.ne(jr.aget(jr.get_field(l_a_list, "objectArray"), jr.get(l_i)), jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_i)))) {
                 True -> {
                 jr.ret(jr.JBool(False))

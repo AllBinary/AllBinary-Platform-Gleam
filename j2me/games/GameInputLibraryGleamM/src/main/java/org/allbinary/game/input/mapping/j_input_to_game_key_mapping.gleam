@@ -35,7 +35,7 @@ fn c1_m2__getnullinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m8__clear(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "platformToGameKeyMapping")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "platformToGameKeyMapping"), jr.get(l_index), jr.get_field(jr.get_field(this, "gameKeyFactory"), "NONE"))
             Nil
         })
@@ -54,7 +54,7 @@ fn c1_m10__addmapping(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input_to_game_key_mapping] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_input_to_game_key_mapping, "getMaxMappable_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_input = jr.call(l_input_to_game_key_mapping, "getInstance_1", [jr.get(l_index)])
             case jr.truth(jr.ne(l_input, jr.get_field(jr.get_field(this, "gameKeyFactory"), "NONE"))) {
                 True -> {
@@ -74,7 +74,7 @@ fn c1_m11__addall(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input, l_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_mapped_to_input = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.call(this, "add_2", [l_input, l_mapped_to_input])
             Nil
@@ -123,7 +123,7 @@ fn c1_m16__getreverseinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_input_factory = jr.call_static("InputFactory", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "platformToGameKeyMapping"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "platformToGameKeyMapping"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.call(jr.aget(jr.get_field(this, "platformToGameKeyMapping"), jr.get(l_index)), "getId_0", []), l_id)) {
                 True -> {
                 let l_input = jr.call(l_input_factory, "getInstanceById_1", [jr.get(l_index)])
@@ -179,7 +179,7 @@ fn c1_m18__getsmallestcanvasgamekeycode(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_smallest_key = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "mappedGameKeys"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_next_key, jr.as_i(jr.call(l_canvas, "getKeyCode_1", [jr.call(jr.aget(jr.get_field(this, "mappedGameKeys"), jr.get(l_index)), "getId_0", [])])))
             case jr.truth(jr.lt(jr.get(l_next_key), jr.get(l_smallest_key))) {
                 True -> {
@@ -213,7 +213,7 @@ fn c1_m19__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 jr.set(l_negative_platform_to_game_key_mapping, jr.new_array("L", 1, [jr.neg(jr.get(l_smallest_key))]))
                 {
                     let l_index = jr.cell(jr.as_i(jr.alen(jr.get(l_negative_platform_to_game_key_mapping))))
-                    jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                    jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                     jr.aset(jr.get(l_negative_platform_to_game_key_mapping), jr.get(l_index), jr.get_field(jr.get_field(this, "gameKeyFactory"), "NONE"))
                     Nil
                 })
@@ -226,7 +226,7 @@ fn c1_m19__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             {
                 let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "mappedGameKeys"))))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 jr.call(this, "initGameKey_2", [l_canvas, jr.aget(jr.get_field(this, "mappedGameKeys"), jr.get(l_index))])
                 Nil
             })

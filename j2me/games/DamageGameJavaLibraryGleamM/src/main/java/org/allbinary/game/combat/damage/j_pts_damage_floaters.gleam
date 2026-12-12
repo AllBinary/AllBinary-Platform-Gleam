@@ -41,7 +41,7 @@ fn c1_m12__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_y = jr.as_i(jr.call(l_view_position, "getY_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "lastDamage")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.ne(jr.aget(jr.get_field(this, "lastDamage"), jr.get(l_index)), jr.JInt(0))) {
                 True -> {
                 let l_delta = jr.as_i(jr.mul(jr.JInt(10), jr.add(jr.get(l_index), jr.JInt(2))))
@@ -69,7 +69,7 @@ fn c1_jinit9(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l__c_h_a_r___a_r_r_a_y = jr.call(jr.call_static("CharArrayFactory", "getInstance_0", []), "getZeroCharArray_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "lastDamageString")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "lastDamageString"), jr.get(l_index), l__c_h_a_r___a_r_r_a_y)
             Nil
         })

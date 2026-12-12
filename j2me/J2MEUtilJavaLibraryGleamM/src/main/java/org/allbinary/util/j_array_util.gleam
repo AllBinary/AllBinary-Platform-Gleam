@@ -107,7 +107,7 @@ fn c1_m14__reverse(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.div(l_length, jr.JInt(2)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.le(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.le(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_temp, jr.as_i(jr.aget(l_int_array, jr.get(l_index))))
             jr.aset(l_int_array, jr.get(l_index), jr.as_i(jr.aget(l_int_array, jr.sub(l_length, jr.get(l_index)))))
             jr.aset(l_int_array, jr.sub(l_length, jr.get(l_index)), jr.as_i(jr.get(l_temp)))
@@ -128,10 +128,10 @@ fn c1_m15__flip(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_row_index = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_y = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.le(jr.get(l_y), jr.div(l_length, jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_y) }, fn(jv) { jr.set(l_y, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.le(jr.get(l_y), jr.div(l_length, jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_y) }, fn(jv) { jr.set(l_y, jv) }, 1, True) Nil }, fn() {
             {
                 let l_x = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_x), l_width) }, fn() { jr.incr(fn() { jr.get(l_x) }, fn(jv) { jr.set(l_x, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_x), l_width) }, fn() { jr.incr(fn() { jr.get(l_x) }, fn(jv) { jr.set(l_x, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_row_index, jr.as_i(jr.mul(jr.sub(l_length, jr.get(l_y)), l_width)))
                 jr.set(l_index, jr.as_i(jr.add(jr.get(l_x), jr.mul(jr.get(l_y), l_width))))
                 jr.set(l_temp, jr.as_i(jr.aget(l_int_array, jr.get(l_index))))
@@ -156,11 +156,11 @@ fn c1_m16__tostringfromtwodimensionaarray(this: jr.V, jargs: List(jr.V)) -> jr.V
         let l_end_index2 = jr.as_i(jr.alen(jr.aget(l_two_dimensional_int_array, jr.JInt(0))))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_end_index) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_end_index) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_string_buffer, "append_1", [jr.get_field(l_common_seps, "BRACE_OPEN")])
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_end_index2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_end_index2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.aget(jr.aget(l_two_dimensional_int_array, jr.get(l_index)), jr.get(l_index2)))])
                 jr.call(l_string_buffer, "append_1", [jr.get_field(l_common_seps, "COMMA_SEP")])
                 Nil
@@ -182,7 +182,7 @@ fn c1_m17__tostringfromobjectarray(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_common_seps = jr.call_static("CommonSeps", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_object_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_object_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_string_buffer, "append_1", [jr.call(jr.call_static("StringUtil", "getInstance_0", []), "toString_1", [jr.aget(l_object_array, jr.get(l_index))])])
             jr.call(l_string_buffer, "append_1", [jr.get_field(l_common_seps, "COMMA_SEP")])
             Nil
@@ -198,7 +198,7 @@ fn c1_m18__tostringfrombytearray(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_common_seps = jr.call_static("CommonSeps", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_byte_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_byte_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_string_buffer, "appendbyte_1", [jr.aget(l_byte_array, jr.get(l_index))])
             jr.call(l_string_buffer, "append_1", [jr.get_field(l_common_seps, "COMMA_SEP")])
             Nil

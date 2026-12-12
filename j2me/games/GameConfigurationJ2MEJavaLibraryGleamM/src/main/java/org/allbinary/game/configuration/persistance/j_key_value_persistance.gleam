@@ -38,7 +38,7 @@ fn c1_m4__loadallsize(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_record_as_bytes = jr.cell(jr.JNull)
             let l_byte_array_input_stream = jr.cell(jr.JNull)
             let l_input_stream = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
+            jr.while_simple(fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
                 let l_id = jr.as_i(jr.call(l_record_enum, "nextRecordId_0", []))
                 jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
                 jr.call(jr.get_inherited(this, "KeyValuePersistance", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(l_string_buffer, "append_1", [jr.get_field(jr.get_inherited(this, "KeyValuePersistance", "persistanceStrings"), "LOADING_ID")]), "appendint_1", [l_id]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "KeyValuePersistance", "persistanceStrings"), "LOAD_ALL")])
@@ -50,7 +50,7 @@ fn c1_m4__loadallsize(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     jr.set(l_hashtable, jr.new("ABHashtable", []))
                     {
                         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                        jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                        jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                         jr.set(l_name, jr.call(jr.get(l_input_stream), "readUTF_0", []))
                         jr.call(jr.get(l_input_stream), "readUTF_0", [])
                         jr.set(l_value, jr.call(jr.get(l_input_stream), "readUTF_0", []))
@@ -100,7 +100,7 @@ fn c1_m5__save(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(l_object_array))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_output_stream, "writeUTF_1", [jr.aget(l_object_array, jr.get(l_index))])
                 jr.call(l_output_stream, "writeUTF_1", [jr.get_field(l_common_seps, "EQUALS")])
                 jr.set(l_any_type, jr.aget(l_object_array, jr.get(l_index)))

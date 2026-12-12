@@ -213,7 +213,7 @@ fn c1_m39__processloopsleep(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 jr.call(l_string_maker, "delete_2", [jr.JInt(0), jr.call(l_string_maker, "length_0", [])])
                 let l_current_time_millis = jr.as_j(jr.call(jr.get_field(this, "systemWrapper"), "currentTimeMillis_0", []))
                 jr.call(jr.get_inherited(this, "RunnableCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(l_string_maker, "append_1", [jr.get_field(this, "START_PAUSE")]), "appendlong_1", [l_current_time_millis]), "append_1", [jr.get_field(this, "PAUSE_SLEEP")]), "appendlong_1", [jr.get_field(this, "pauseWait")]), "toString_0", []), this, jr.get_field(this, "PROCESS_LOOP_SLEEP")])
-                jr.while_loop("", fn() { case jr.truth(case jr.truth(jr.call_inherited(this, "RunnableCanvas", "isPaused_0", [])) { True -> jr.call(this, "isRunning_0", []) False -> jr.JBool(False) }) { True -> jr.not(jr.call(this, "isSingleThread_0", [])) False -> jr.JBool(False) } }, fn() {
+                jr.while_simple(fn() { case jr.truth(case jr.truth(jr.call_inherited(this, "RunnableCanvas", "isPaused_0", [])) { True -> jr.call(this, "isRunning_0", []) False -> jr.JBool(False) }) { True -> jr.not(jr.call(this, "isSingleThread_0", [])) False -> jr.JBool(False) } }, fn() {
                     jr.call(this, "processSleep_0", [])
                     case jr.truth(jr.not(jr.call(this, "isPausable_0", []))) {
                         True -> {

@@ -33,7 +33,7 @@ fn c1_m6__rotateimage(this: jr.V, jargs: List(jr.V)) -> jr.V {
             case jr.truth(jr.ge(jr.call(l_image, "getType_0", []), jr.get_static("OpenGLESImage", "TYPE"))) {
                 True -> {
                 let l_open_g_l_e_s_image = jr.call_static("SwtOpenGLESImageBridge", "getOpenGLESImage_1", [l_image])
-                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "angle", l_total_angle)
+                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "angle", jr.as_i(l_total_angle))
                 jr.ret(jr.JNull)
                 Nil
             }

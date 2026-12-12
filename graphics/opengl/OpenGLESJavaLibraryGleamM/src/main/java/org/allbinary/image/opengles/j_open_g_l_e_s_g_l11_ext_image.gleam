@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class OpenGLESGL11ExtImage
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "logUtil", jr.call_static("LogUtil", "getInstance_0", []))
+    jr.set_field(this, "logUtil_OpenGLESGL11ExtImage", jr.call_static("LogUtil", "getInstance_0", []))
     jr.JNull
 }
 
@@ -20,11 +20,11 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 fn c1_m5__ondisplaychangeevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_display_change_event] = jargs
         jr.try_catch(fn() {
-            jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "OpenGLESGL11ExtImage", "commonStrings"), "START"), this, jr.JStr("onResize")])
+            jr.call(jr.get_field(this, "logUtil_OpenGLESGL11ExtImage"), "putF_3", [jr.get_field(jr.get_inherited(this, "OpenGLESGL11ExtImage", "commonStrings"), "START"), this, jr.JStr("onResize")])
             jr.set_field(this, "a", jr.as_i(jr.sub(jr.call(jr.call_static("DisplayInfoSingleton", "getInstance_0", []), "getLastHeight_0", []), jr.call_inherited(this, "OpenGLESGL11ExtImage", "getHeight_0", []))))
             Nil
         }, [#(["Exception"], fn(l_e) { {
-            jr.call(jr.get_field(this, "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "OpenGLESGL11ExtImage", "commonStrings"), "EXCEPTION"), this, jr.JStr("onResize"), l_e])
+            jr.call(jr.get_field(this, "logUtil_OpenGLESGL11ExtImage"), "put_4", [jr.get_field(jr.get_inherited(this, "OpenGLESGL11ExtImage", "commonStrings"), "EXCEPTION"), this, jr.JStr("onResize"), l_e])
             Nil
         } })], fn() { Nil })
     jr.JNull
@@ -76,7 +76,7 @@ fn c1_class() -> jr.Class {
         "OpenGLESImage",
         [],
         False,
-        [#("logUtil", jr.JNull), #("a", jr.JInt(0)), #("rectangle", jr.JNull)],
+        [#("logUtil_OpenGLESGL11ExtImage", jr.JNull), #("a", jr.JInt(0)), #("rectangle", jr.JNull)],
         [],
         [
             jr.Method("onDisplayChangeEvent_1", ["DisplayChangeEvent"], False, c1_m5__ondisplaychangeevent), 

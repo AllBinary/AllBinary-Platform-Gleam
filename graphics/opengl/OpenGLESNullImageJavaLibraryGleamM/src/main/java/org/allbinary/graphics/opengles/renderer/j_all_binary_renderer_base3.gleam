@@ -19,7 +19,7 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 
 fn c1_m2__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_gl] = jargs
-        jr.while_loop("", fn() { jr.gt(jr.call(jr.get_field(this, "list"), "size_0", []), jr.JInt(0)) }, fn() {
+        jr.while_simple(fn() { jr.gt(jr.call(jr.get_field(this, "list"), "size_0", []), jr.JInt(0)) }, fn() {
             let l_open_g_l_e_s_image = jr.call(jr.get_field(this, "list"), "removeAt_1", [jr.JInt(0)])
             case jr.truth(jr.ne(l_open_g_l_e_s_image, jr.JNull)) {
                 True -> {

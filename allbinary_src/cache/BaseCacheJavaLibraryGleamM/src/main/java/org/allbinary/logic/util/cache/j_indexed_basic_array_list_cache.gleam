@@ -35,7 +35,7 @@ fn c1_m6__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(jr.get_inherited(this, "IndexedBasicArrayListCache", "list"), "ensureCapacity_1", [l_size])
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "size")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "size")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.call(this, "addDefault_0", [])
                 Nil
             })

@@ -32,7 +32,7 @@ fn c1_m16__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_pooled_thread = jr.cell(jr.JNull)
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.get_field(this, "numThreads")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.get_field(this, "numThreads")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_pooled_thread, jr.new("PooledThread", [this]))
                 jr.call(jr.get(l_pooled_thread), "setPriority_1", [jr.get_field(this, "priority")])
                 jr.call(jr.get(l_pooled_thread), "start_0", [])
@@ -130,7 +130,7 @@ fn c1_m19__runtask(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m20__gettask(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             {
-            jr.while_loop("", fn() { jr.eq(jr.call(jr.get_field(this, "taskQueue"), "size_0", []), jr.JInt(0)) }, fn() {
+            jr.while_simple(fn() { jr.eq(jr.call(jr.get_field(this, "taskQueue"), "size_0", []), jr.JInt(0)) }, fn() {
                 case jr.truth(jr.not(jr.get_field(this, "isAlive"))) {
                     True -> {
                     jr.ret(jr.get_field(this, "NULL_RUNNABLE"))

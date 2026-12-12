@@ -62,7 +62,7 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_number_on_same_team = jr.new_array("L", 1, [jr.call(l_list, "size_0", [])])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_number_on_same_team)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_number_on_same_team)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_number_on_same_team, jr.get(l_index), jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             Nil
         })

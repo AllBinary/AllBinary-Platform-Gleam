@@ -31,7 +31,7 @@ fn c1_m6__ongameinitialized(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_common_strings = jr.call_static("CommonStrings", "getInstance_0", [])
         jr.try_catch(fn() {
             jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.get_field(l_common_strings, "START"), this, l__o_n___g_a_m_e___i_n_i_t_i_a_l_i_z_e_d])
-            jr.while_loop("", fn() { jr.not(jr.call(jr.get_field(this, "swtJOGLProcessor"), "isHolderCreated_0", [])) }, fn() {
+            jr.while_simple(fn() { jr.not(jr.call(jr.get_field(this, "swtJOGLProcessor"), "isHolderCreated_0", [])) }, fn() {
                 jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.get_field(l_common_strings, "UPDATE"), this, l__o_n___g_a_m_e___i_n_i_t_i_a_l_i_z_e_d])
                 jr.call_static("Thread", "sleep_1", [jr.JInt(20)])
                 Nil

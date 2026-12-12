@@ -29,7 +29,7 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m8__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "MAX")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "MAX")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "WEAPONLAYER_ARRAY"), jr.get(l_index), jr.new_array("L", 1, [jr.JInt(1)]))
             jr.aset(jr.get_field(this, "TWO_WEAPONLAYER_ARRAY"), jr.get(l_index), jr.new_array("L", 1, [jr.JInt(2)]))
             jr.aset(jr.get_field(this, "THREE_WEAPONLAYER_ARRAY"), jr.get(l_index), jr.new_array("L", 1, [jr.JInt(3)]))

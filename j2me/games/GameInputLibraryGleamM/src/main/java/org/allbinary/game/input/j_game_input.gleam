@@ -63,7 +63,7 @@ fn c1_m11__removenonaiinputgamekeyevents(this: jr.V, jargs: List(jr.V)) -> jr.V 
         let l_game_key_event = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.call(l_list, "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_game_key_event, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             case jr.truth(jr.ne(jr.call(jr.get(l_game_key_event), "getSourceId_0", []), jr.JInt(1))) {
                 True -> {
@@ -85,11 +85,11 @@ fn c1_m12__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_remove_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_any_type = jr.aget(jr.get_field(l_remove_list, "objectArray"), jr.get(l_index))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.call(l_list, "size_0", [])))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index2)), l_any_type)) {
                     True -> {
                     jr.call(l_list, "removeAt_1", [jr.get(l_index2)])

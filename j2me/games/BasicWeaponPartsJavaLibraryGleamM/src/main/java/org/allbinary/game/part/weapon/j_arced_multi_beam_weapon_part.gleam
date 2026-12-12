@@ -27,7 +27,7 @@ fn c1_m5__processscore(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_weapon_layer = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "total")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "total")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_weapon_layer, jr.call(jr.get_field(this, "weaponLayerCircularStaticPool"), "getInstanceWeaponLayer_8", [jr.call_inherited(this, "ArcedMultiBeamWeaponPart", "getOwnerLayerInterface_0", []), jr.call(jr.get_inherited(this, "ArcedMultiBeamWeaponPart", "relativeRelationship"), "getX_0", []), jr.call(jr.get_inherited(this, "ArcedMultiBeamWeaponPart", "relativeRelationship"), "getY_0", []), jr.JInt(0), jr.add(l_min_angle, l_increment), jr.to_i(l_other_angle), l_weapon_properties, l_scoreable_interface]))
             jr.call(l_allbinary_layer_manager, "append_1", [jr.get(l_weapon_layer)])
             jr.compound(fn() { jr.get(l_next) }, fn(jv) { jr.add(jv, jr.to_i(l_increment)) }, fn(jv) { jr.set(l_next, jv) })

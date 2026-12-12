@@ -43,7 +43,7 @@ fn c1_m6__adjustangletoframeangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.gt(jr.get(l_current_angle), jr.JInt(359))) {
             True -> {
             jr.set(l_current_angle, jr.as_i(jr.sub(jr.get(l_current_angle), jr.to_i(jr.get_field(l_angle_factory, "TOTAL_ANGLE")))))
-            jr.while_loop("", fn() { jr.gt(jr.get(l_current_angle), jr.JInt(359)) }, fn() {
+            jr.while_simple(fn() { jr.gt(jr.get(l_current_angle), jr.JInt(359)) }, fn() {
                 jr.set(l_current_angle, jr.as_i(jr.sub(jr.get(l_current_angle), jr.to_i(jr.get_field(l_angle_factory, "TOTAL_ANGLE")))))
                 Nil
             })
@@ -54,7 +54,7 @@ fn c1_m6__adjustangletoframeangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.lt(jr.get(l_current_angle), jr.JInt(0))) {
             True -> {
             jr.set(l_current_angle, jr.as_i(jr.add(jr.get(l_current_angle), jr.to_i(jr.get_field(l_angle_factory, "TOTAL_ANGLE")))))
-            jr.while_loop("", fn() { jr.lt(jr.get(l_current_angle), jr.JInt(0)) }, fn() {
+            jr.while_simple(fn() { jr.lt(jr.get(l_current_angle), jr.JInt(0)) }, fn() {
                 jr.set(l_current_angle, jr.as_i(jr.add(jr.get(l_current_angle), jr.to_i(jr.get_field(l_angle_factory, "TOTAL_ANGLE")))))
                 Nil
             })

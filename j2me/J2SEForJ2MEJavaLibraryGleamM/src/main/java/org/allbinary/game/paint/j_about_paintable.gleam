@@ -34,7 +34,7 @@ fn c1_m14__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_info_size = jr.as_i(jr.alen(jr.get_field(this, "info")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_info_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_info_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "infoBeginWidth"), jr.get(l_index), jr.as_i(jr.shr(jr.call(l_font, "stringWidth_1", [jr.aget(jr.get_field(this, "info"), jr.get(l_index))]), jr.JInt(1))))
             Nil
         })
@@ -43,7 +43,7 @@ fn c1_m14__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "developers")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "developersBeginWidth"), jr.get(l_index), jr.as_i(jr.shr(jr.call(l_font, "stringWidth_1", [jr.aget(jr.get_field(this, "developers"), jr.get(l_index))]), jr.JInt(1))))
             Nil
         })
@@ -65,7 +65,7 @@ fn c1_m16__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_info_size = jr.as_i(jr.alen(jr.get_field(this, "info")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_info_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_info_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_graphics, "drawString_4", [jr.aget(jr.get_field(this, "info"), jr.get(l_index)), jr.sub(l_half_width, jr.aget(jr.get_field(this, "infoBeginWidth"), jr.get(l_index))), jr.mul(jr.add(jr.JInt(4), jr.get(l_index)), jr.get_field(this, "charHeight")), jr.get_field(this, "anchor")])
             Nil
         })
@@ -74,7 +74,7 @@ fn c1_m16__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "developers")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_graphics, "drawString_4", [jr.aget(jr.get_field(this, "developers"), jr.get(l_index)), jr.sub(l_half_width, jr.aget(jr.get_field(this, "developersBeginWidth"), jr.get(l_index))), jr.mul(jr.add(jr.add(jr.JInt(5), l_info_size), jr.get(l_index)), jr.get_field(this, "charHeight")), jr.get_field(this, "anchor")])
             Nil
         })

@@ -24,7 +24,7 @@ fn c1_m2__encode(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_string_buffer = jr.new("StringMaker", [])
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_string_buffer, "append_1", [jr.call(jr.new("Byte", [jr.aget(l_array, jr.get(l_index))]), "toString_0", [])])
                 case jr.truth(jr.lt(jr.get(l_index), jr.sub(jr.alen(l_array), jr.JInt(1)))) {
                     True -> {
@@ -60,7 +60,7 @@ fn c1_m3__decode(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_byte_of_data = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_byte_of_data, jr.aget(jr.get_field(l_vector, "objectArray"), jr.get(l_index)))
                 jr.aset(l_decode, jr.get(l_index), jr.as_b(jr.call_static("Byte", "parseByte_1", [jr.get(l_byte_of_data)])))
                 Nil

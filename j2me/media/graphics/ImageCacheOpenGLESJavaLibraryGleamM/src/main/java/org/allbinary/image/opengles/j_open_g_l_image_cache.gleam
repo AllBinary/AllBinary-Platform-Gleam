@@ -12,7 +12,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "imageCache", jr.call_static("ImageCacheFactory", "getInstance_0", []))
     jr.set_field(this, "preResourceImageUtil", jr.call_static("PreResourceImageUtil", "getInstance_0", []))
     jr.set_field(this, "gl", jr.get_static("NullGL10", "NULL_GL10"))
-    jr.set_field(this, "lock", jr.new("SynchObject", []))
+    jr.set_field(this, "lock_OpenGLImageCache", jr.new("SynchObject", []))
     jr.set_field(this, "list", jr.new("BasicArrayListD", []))
     jr.set_field(this, "renderer", jr.new("AllBinaryRendererBase3", []))
     jr.JNull
@@ -34,7 +34,7 @@ fn c1_m9__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "list"), "size_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 let l_open_g_l_e_s_image = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
                 case jr.truth(jr.ne(l_open_g_l_e_s_image, jr.get_static("OpenGLESImage", "NULL_OPENGL_IMAGE"))) {
                     True -> {
@@ -64,7 +64,7 @@ fn c1_m10__createimage(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> Nil
         }
-        jr.while_loop("", fn() { jr.ne(jr.rem(jr.get(l_texture_size), jr.JInt(4)), jr.JInt(0)) }, fn() {
+        jr.while_simple(fn() { jr.ne(jr.rem(jr.get(l_texture_size), jr.JInt(4)), jr.JInt(0)) }, fn() {
             jr.incr(fn() { jr.get(l_texture_size) }, fn(jv) { jr.set(l_texture_size, jv) }, 1, True)
             Nil
         })
@@ -142,7 +142,7 @@ fn c1_class() -> jr.Class {
         "ImageCache",
         [],
         False,
-        [#("imageCache", jr.JNull), #("preResourceImageUtil", jr.JNull), #("gl", jr.JNull), #("lock", jr.JNull), #("list", jr.JNull), #("renderer", jr.JNull)],
+        [#("imageCache", jr.JNull), #("preResourceImageUtil", jr.JNull), #("gl", jr.JNull), #("lock_OpenGLImageCache", jr.JNull), #("list", jr.JNull), #("renderer", jr.JNull)],
         [],
         [
             jr.Method("addListener_1", ["Object"], False, c1_m8__addlistener), 

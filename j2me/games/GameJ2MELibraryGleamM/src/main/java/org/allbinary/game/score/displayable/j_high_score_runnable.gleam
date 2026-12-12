@@ -24,7 +24,7 @@ fn c1_m3__run(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_is_h_t_m_l = jr.call_static("J2MEUtil", "isHTML_0", [])
             case jr.truth(jr.not(l_is_h_t_m_l)) {
                 True -> {
-                jr.while_loop("", fn() { jr.not(jr.get_field(l_high_scores_canvas, "hasPainted")) }, fn() {
+                jr.while_simple(fn() { jr.not(jr.get_field(l_high_scores_canvas, "hasPainted")) }, fn() {
                     Nil
                 })
                 jr.set_field(l_high_scores_canvas, "hasPainted", jr.JBool(False))
@@ -39,7 +39,7 @@ fn c1_m3__run(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(jr.get_field(l_high_scores_canvas, "repaintBehavior"), "onChangeRepaint_1", [l_high_scores_canvas])
             case jr.truth(jr.not(l_is_h_t_m_l)) {
                 True -> {
-                jr.while_loop("", fn() { jr.not(jr.get_field(l_high_scores_canvas, "hasPainted")) }, fn() {
+                jr.while_simple(fn() { jr.not(jr.get_field(l_high_scores_canvas, "hasPainted")) }, fn() {
                     Nil
                 })
                 Nil

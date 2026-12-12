@@ -68,8 +68,8 @@ fn c1_m5__processadjust(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 Nil
             }
                 False -> {
-                jr.set_field(l_animation_factory_initialization_visitor, "dx", jr.to_i(jr.mul(jr.get_field(l_animation_factory_initialization_visitor, "originalDx"), l_scale_x)))
-                jr.set_field(l_animation_factory_initialization_visitor, "dy", jr.to_i(jr.mul(jr.get_field(l_animation_factory_initialization_visitor, "originalDy"), l_scale_y)))
+                jr.set_field(l_animation_factory_initialization_visitor, "dx", jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.get_field(l_animation_factory_initialization_visitor, "originalDx")), l_scale_x))))
+                jr.set_field(l_animation_factory_initialization_visitor, "dy", jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.get_field(l_animation_factory_initialization_visitor, "originalDy")), l_scale_y))))
                 Nil
             }
             }

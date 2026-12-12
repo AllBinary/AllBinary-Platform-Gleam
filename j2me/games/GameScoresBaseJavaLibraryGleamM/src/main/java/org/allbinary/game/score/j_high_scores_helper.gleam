@@ -28,7 +28,7 @@ fn c1_m2__sethighscoresarray(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m4__getnexthighscores(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_high_scores = jr.cell(jr.aget(jr.get_inherited(this, "HighScoresHelper", "highScoresArrayP"), jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", [])))
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { case jr.truth(case jr.truth(jr.lt(jr.call(jr.get(l_high_scores), "getTotal_0", []), jr.JInt(1))) { True -> jr.JBool(True) False -> jr.eq(jr.get_field(this, "lastIndex"), jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", [])) }) { True -> jr.lt(jr.get(l_index), jr.alen(jr.get_inherited(this, "HighScoresHelper", "highScoresArrayP"))) False -> jr.JBool(False) } }, fn() {
+        jr.while_simple(fn() { case jr.truth(case jr.truth(jr.lt(jr.call(jr.get(l_high_scores), "getTotal_0", []), jr.JInt(1))) { True -> jr.JBool(True) False -> jr.eq(jr.get_field(this, "lastIndex"), jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", [])) }) { True -> jr.lt(jr.get(l_index), jr.alen(jr.get_inherited(this, "HighScoresHelper", "highScoresArrayP"))) False -> jr.JBool(False) } }, fn() {
             jr.call(jr.get_field(this, "circularIndexUtil"), "next_0", [])
             jr.set(l_high_scores, jr.aget(jr.get_inherited(this, "HighScoresHelper", "highScoresArrayP"), jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", [])))
             jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
@@ -51,7 +51,7 @@ fn c1_m5__isanyhighscores(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_high_scores = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_inherited(this, "HighScoresHelper", "highScoresArrayP")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_high_scores, jr.aget(jr.get_inherited(this, "HighScoresHelper", "highScoresArrayP"), jr.get(l_index)))
             case jr.truth(jr.gt(jr.call(jr.get(l_high_scores), "getTotal_0", []), jr.JInt(0))) {
                 True -> {

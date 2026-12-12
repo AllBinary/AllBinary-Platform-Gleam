@@ -153,7 +153,7 @@ fn c1_m26__set(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_gl] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "animationInterfaceArray"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "animationInterfaceArray"), jr.get(l_index)), "set_1", [l_gl])
             Nil
         })

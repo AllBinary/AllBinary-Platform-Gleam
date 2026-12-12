@@ -40,7 +40,7 @@ fn c1_m8__setdefault(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_features = jr.call_static("Features", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_selected_array__return)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_selected_array__return)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_is_selected = jr.aget(l_selected_array__return, jr.get(l_index))
             jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
             jr.call(l_string_buffer, "append_1", [l__s_e_l_e_c_t_e_d___a_r_r_a_y___r_e_t_u_r_n])
@@ -83,7 +83,7 @@ fn c1_m9__updatemultiple(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_features = jr.call_static("Features", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_selected_array__return)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_selected_array__return)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_is_selected = jr.aget(l_selected_array__return, jr.get(l_index))
             jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
             jr.call(l_string_buffer, "append_1", [l__s_e_l_e_c_t_e_d___a_r_r_a_y___r_e_t_u_r_n])
@@ -126,7 +126,7 @@ fn c1_m10__updateexclusiveforchoicegroup(this: jr.V, jargs: List(jr.V)) -> jr.V 
         jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, l__m_e_t_h_o_d___n_a_m_e])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_selected_array__return)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_selected_array__return)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_is_selected = jr.aget(l_selected_array__return, jr.get(l_index))
             jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
             jr.call(l_string_buffer, "append_1", [l__s_e_l_e_c_t_e_d___a_r_r_a_y___r_e_t_u_r_n])
@@ -154,7 +154,7 @@ fn c1_m11__isexclusive(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             let l_enumeration = jr.call(jr.call(jr.call_static("GameFeatureChoiceGroups", "getExclusiveInstance_0", []), "get_0", []), "keys_0", [])
             let l_name = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
+            jr.while_simple(fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
             jr.set(l_name, jr.call(jr.get_field(this, "enumerationUtil"), "nextElement_1", [l_enumeration]))
             case jr.truth(jr.eq(jr.call(jr.get_field(this, "tsUtil"), "compareTo_2", [l_item_label, jr.get(l_name)]), jr.JInt(0))) {
                 True -> {
@@ -181,7 +181,7 @@ fn c1_m12__updateexclusive(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_object_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_any_type, jr.aget(l_object_array, jr.get(l_index)))
             jr.set(l_basic_array_list, jr.call(l_hashtable, "get_1", [jr.get(l_any_type)]))
             jr.call(this, "updateExclusiveList_2", [l_game_feature, jr.get(l_basic_array_list)])
@@ -201,7 +201,7 @@ fn c1_m13__updateexclusivelist(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(l_list, "size_0", []))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.ne(l_add_index, jr.get(l_index))) {
                     True -> {
                     jr.call(l_features, "remove_1", [jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))])

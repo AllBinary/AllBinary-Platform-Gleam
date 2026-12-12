@@ -11,7 +11,7 @@ pub fn jclasses() -> List(jr.Class) {
 fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "lastText", jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "INIT_STRING"))
     jr.set_field(this, "hasChanged", jr.JBool(True))
-    jr.set_field(this, "textChangeListener", jr.call_static("TextChangeListener", "getInstance_0", []))
+    jr.set_field(this, "textChangeListener", jr.call_static("GameTextChangeListener", "getInstance_0", []))
     jr.JNull
 }
 
@@ -42,7 +42,7 @@ fn c1_m9__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         let l_font = jr.call(l_graphics, "getFont_0", [])
         jr.call(jr.get_field(this, "textChangeListener"), "onMeasure_0", [])
-        jr.set_field(this, "textChangeListener", jr.call_static("TextChangeListener", "getInstance_0", []))
+        jr.set_field(this, "textChangeListener", jr.call_static("GameTextChangeListener", "getInstance_0", []))
     jr.JNull
 }
 
@@ -116,7 +116,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("setBasicColorP_1", ["BasicColor"], False, c1_m6__setbasiccolorp), 
             jr.Method("setBackgroundBasicColorP_1", ["BasicColor"], False, c1_m7__setbackgroundbasiccolorp), 
-            jr.Method("setTextWithOnMeasure_2", ["String", "TextChangeListener"], False, c1_m8__settextwithonmeasure), 
+            jr.Method("setTextWithOnMeasure_2", ["String", "GameTextChangeListener"], False, c1_m8__settextwithonmeasure), 
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m9__updatemeasurement), 
             jr.Method("setText_1", ["String"], False, c1_m10__settext), 
             jr.Method("getText_0", [], False, c1_m11__gettext), 

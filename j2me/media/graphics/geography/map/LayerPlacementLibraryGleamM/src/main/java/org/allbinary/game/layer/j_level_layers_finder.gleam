@@ -30,7 +30,7 @@ fn c1_m4__get(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_layer_hashtable_can_be_null = jr.cell(jr.JNull)
         let l_integer_can_be_null = jr.cell(jr.JNull)
         let l_cached_integer_can_be_null = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
+        jr.while_simple(fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
             jr.set(l_layer_hashtable_can_be_null, jr.call(l_hashtable, "get_1", [jr.call(jr.get_field(this, "enumerationUtil"), "nextElement_1", [l_enumeration])]))
             jr.set(l_integer_can_be_null, jr.call(jr.get(l_layer_hashtable_can_be_null), "get_1", [jr.get_static("Layer", "ID")]))
             jr.set(l_cached_integer_can_be_null, jr.call(l_small_integer_singleton_factory, "getAt_1", [jr.call(jr.get(l_integer_can_be_null), "intValue_0", [])]))

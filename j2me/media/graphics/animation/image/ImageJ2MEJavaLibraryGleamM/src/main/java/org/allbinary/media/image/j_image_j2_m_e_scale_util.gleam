@@ -28,7 +28,7 @@ fn c1_m4__scalearray(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_scaled_images = jr.new_array("L", 1, [jr.alen(l_images)])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(l_images)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.aset(l_scaled_images, jr.get(l_index), jr.call(this, "scale_3", [jr.aget(l_images, jr.get(l_index)), l_width, l_height]))
             Nil
         })
@@ -53,11 +53,11 @@ fn c1_m5__scale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_dy = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(l_height))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_dy, jr.as_i(jr.shr(jr.mul(jr.get(l_index), l_height_ratio_factor), jr.JInt(3))))
             {
                 let l_index2 = jr.cell(jr.as_i(l_width))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 jr.set(l_dx, jr.as_i(jr.shr(jr.mul(jr.get(l_index2), l_width_ratio_factor), jr.JInt(3))))
                 jr.aset(l_scaled_data, jr.incr(fn() { jr.get(l_scaled_index) }, fn(jv) { jr.set(l_scaled_index, jv) }, -1, True), jr.as_i(jr.aget(l_original_data, jr.add(jr.mul(l_source_width, jr.get(l_dy)), jr.get(l_dx)))))
                 Nil

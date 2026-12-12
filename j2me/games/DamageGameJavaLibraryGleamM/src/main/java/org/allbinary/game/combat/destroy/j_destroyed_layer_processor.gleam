@@ -36,7 +36,7 @@ fn c1_m5__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_layer_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_layer_interface_can_be_null = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             case jr.truth(jr.ne(l_layer_interface_can_be_null, jr.JNull)) {
                 True -> {

@@ -27,7 +27,7 @@ fn c1_m4__onsurfacecreated(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             jr.try_catch(fn() {
                 let l__w_a_i_t___f_o_r___e_m_u_l_a_t_o_r = jr.JStr("Waiting on Emulator Initialization")
-                jr.while_loop("", fn() { jr.not(jr.call(l_init_emulator_factory, "isInitEmulator_0", [])) }, fn() {
+                jr.while_simple(fn() { jr.not(jr.call(l_init_emulator_factory, "isInitEmulator_0", [])) }, fn() {
                     jr.call_static("PreLogUtil", "put_3", [l__w_a_i_t___f_o_r___e_m_u_l_a_t_o_r, this, jr.get_field(jr.get_field(this, "renderStrings"), "ON_SURFACE_CREATED")])
                     jr.call_static("Thread", "sleep_1", [jr.JInt(180)])
                     Nil

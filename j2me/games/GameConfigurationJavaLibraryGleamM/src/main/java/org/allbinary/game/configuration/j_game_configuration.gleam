@@ -29,7 +29,7 @@ fn c1_m9__setvalue(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             let l_old_value = jr.get_field(this, "value")
             jr.set_field(this, "value", l_value)
-            jr.call(jr.call_static("GameFeatureEventHandler", "getInstance_0", []), "fireEvent_1", [jr.new("GameFeatureEvent", [this, jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "name")]), "append_1", [jr.JStr(" value: from: ")]), "appendint_1", [jr.to_i(jr.call(l_old_value, "intValue_0", []))]), "append_1", [jr.JStr(" to ")]), "appendint_1", [jr.to_i(jr.call(jr.get_field(this, "value"), "intValue_0", []))]), "toString_0", [])])])
+            jr.call(jr.call_static("GameFeatureEventHandler", "getInstance_0", []), "fireEvent_1", [jr.new("GameFeatureEvent", [this, jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "name")]), "append_1", [jr.JStr(" value: from: ")]), "appendint_1", [jr.call(l_old_value, "intValue_0", [])]), "append_1", [jr.JStr(" to ")]), "appendint_1", [jr.call(jr.get_field(this, "value"), "intValue_0", [])]), "toString_0", [])])])
             Nil
         }
             False -> Nil
@@ -91,13 +91,13 @@ fn c1_m20__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_string_buffer, "append_1", [jr.JStr("Name: ")])
         jr.call(l_string_buffer, "append_1", [jr.get_field(this, "name")])
         jr.call(l_string_buffer, "append_1", [jr.JStr(" Min: ")])
-        jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(jr.call(this, "getMinValue_0", []), "intValue_0", []))])
+        jr.call(l_string_buffer, "appendint_1", [jr.call(jr.call(this, "getMinValue_0", []), "intValue_0", [])])
         jr.call(l_string_buffer, "append_1", [jr.JStr(" Max: ")])
-        jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(jr.call(this, "getMaxValue_0", []), "intValue_0", []))])
+        jr.call(l_string_buffer, "appendint_1", [jr.call(jr.call(this, "getMaxValue_0", []), "intValue_0", [])])
         jr.call(l_string_buffer, "append_1", [jr.JStr(" Value: ")])
-        jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(jr.call(this, "getValue_0", []), "intValue_0", []))])
+        jr.call(l_string_buffer, "appendint_1", [jr.call(jr.call(this, "getValue_0", []), "intValue_0", [])])
         jr.call(l_string_buffer, "append_1", [jr.JStr(" Default: ")])
-        jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(jr.call(this, "getDefaultValue_0", []), "intValue_0", []))])
+        jr.call(l_string_buffer, "appendint_1", [jr.call(jr.call(this, "getDefaultValue_0", []), "intValue_0", [])])
         jr.call(l_string_buffer, "append_1", [jr.JStr(" Modifiable: ")])
         jr.call(l_string_buffer, "appendboolean_1", [jr.call(jr.call(this, "isModifiable_0", []), "booleanValue_0", [])])
     jr.call(l_string_buffer, "toString_0", [])

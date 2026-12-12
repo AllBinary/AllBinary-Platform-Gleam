@@ -59,10 +59,10 @@ fn c1_m7__setcolor(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_index3 = jr.cell(jr.as_i(jr.JInt(0)))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_width) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_width) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 {
                     let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_height) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_height) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                     jr.set(l_index3, jr.as_i(jr.add(jr.mul(jr.get(l_index2), jr.get_field(l_image_data, "bytesPerLine")), jr.mul(jr.get(l_index), jr.JInt(4)))))
                     jr.set(l_rx, jr.as_i(jr.shl(jr.band(jr.aget(jr.get_field(l_image_data, "data"), jr.get(l_index3)), jr.JInt(jr.wrap_i(0xFF))), jr.JInt(16))))
                     jr.set(l_gx, jr.as_i(jr.shl(jr.band(jr.aget(jr.get_field(l_image_data, "data"), jr.add(jr.get(l_index3), jr.JInt(1))), jr.JInt(jr.wrap_i(0xFF))), jr.JInt(8))))
@@ -101,9 +101,9 @@ fn c1_m8__changecolor(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 True -> {
                 let l_open_g_l_e_s_image = jr.call_static("SwtOpenGLESImageBridge", "getOpenGLESImage_1", [l_image])
                 jr.set_field(l_open_g_l_e_s_image, "imageProcessor", jr.call_static("ModifierOpenGLESImageProcessor", "getInstance_0", []))
-                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "redf", jr.call(l_basic_color, "getRedComponent_0", []))
-                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "greenf", jr.call(l_basic_color, "getGreenComponent_0", []))
-                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "bluef", jr.call(l_basic_color, "getBlueComponent_0", []))
+                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "redf", jr.as_f(jr.call(l_basic_color, "getRedComponent_0", [])))
+                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "greenf", jr.as_f(jr.call(l_basic_color, "getGreenComponent_0", [])))
+                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "bluef", jr.as_f(jr.call(l_basic_color, "getBlueComponent_0", [])))
                 jr.ret(jr.JNull)
                 Nil
             }
@@ -139,7 +139,7 @@ fn c1_m8__changecolor(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(jr.get_field(l_image_data, "data")))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.compound(fn() { jr.get(l_index) }, fn(jv) { jr.add(jv, jr.JInt(4)) }, fn(jv) { jr.set(l_index, jv) }) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.compound(fn() { jr.get(l_index) }, fn(jv) { jr.add(jv, jr.JInt(4)) }, fn(jv) { jr.set(l_index, jv) }) Nil }, fn() {
                 jr.set(l_rx, jr.as_i(jr.shl(jr.band(jr.aget(jr.get_field(l_image_data, "data"), jr.get(l_index)), jr.JInt(jr.wrap_i(0xFF))), jr.JInt(16))))
                 jr.set(l_gx, jr.as_i(jr.shl(jr.band(jr.aget(jr.get_field(l_image_data, "data"), jr.add(jr.get(l_index), jr.JInt(1))), jr.JInt(jr.wrap_i(0xFF))), jr.JInt(8))))
                 jr.set(l_bx, jr.as_i(jr.band(jr.aget(jr.get_field(l_image_data, "data"), jr.add(jr.get(l_index), jr.JInt(2))), jr.JInt(jr.wrap_i(0xFF)))))
@@ -172,7 +172,7 @@ fn c1_m9__setalpha(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 True -> {
                 let l_open_g_l_e_s_image = jr.call_static("SwtOpenGLESImageBridge", "getOpenGLESImage_1", [l_image])
                 jr.set_field(l_open_g_l_e_s_image, "imageProcessor", jr.call_static("ModifierOpenGLESImageProcessor", "getInstance_0", []))
-                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "alphaf", jr.div(jr.to_f(l_alpha_int), jr.JFloat(255.0)))
+                jr.set_field(jr.get_field(l_open_g_l_e_s_image, "openGLESImageProperties"), "alphaf", jr.as_f(jr.div(jr.to_f(l_alpha_int), jr.JFloat(255.0))))
                 jr.ret(jr.JNull)
                 Nil
             }
@@ -217,7 +217,7 @@ fn c1_m11__getimagearray(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_original_image = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_original_image, jr.aget(l_original_image_array, jr.get(l_index)))
                 let l_image = jr.call(jr.get_field(this, "imageCopyUtil"), "createImage_1", [jr.get(l_original_image)])
                 jr.aset(l_new_image_array, jr.get(l_index), l_image)

@@ -95,7 +95,7 @@ fn c1_m17__close(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.as_i(jr.alen(jr.get_field(this, "imageArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_disposal_util, "disposeImage_1", [jr.aget(jr.get_field(this, "imageArray"), jr.get(l_index))])
             Nil
         })
@@ -104,7 +104,7 @@ fn c1_m17__close(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "originalImageArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_disposal_util, "disposeImage_1", [jr.aget(jr.get_field(this, "originalImageArray"), jr.get(l_index))])
             Nil
         })
@@ -119,7 +119,7 @@ fn c1_m18__finalize(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.as_i(jr.alen(jr.get_field(this, "imageArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_disposal_util, "disposeImage_1", [jr.aget(jr.get_field(this, "imageArray"), jr.get(l_index))])
             Nil
         })
@@ -128,7 +128,7 @@ fn c1_m18__finalize(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "originalImageArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_disposal_util, "disposeImage_1", [jr.aget(jr.get_field(this, "originalImageArray"), jr.get(l_index))])
             Nil
         })
@@ -140,7 +140,7 @@ fn c1_m18__finalize(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_original_image_array, l_angle_info, l_animation_behavior] = jargs
-        jr.super_init("RotationAnimation", this, [l_angle_info, jr.call_static("CircularIndexUtil", "createInstance_1", [jr.div(jr.JInt(360), jr.call(jr.call(l_angle_info, "getAngleIncrementInfo_0", []), "getAngleIncrement_0", []))]), l_animation_behavior])
+        jr.super_init("RotationAnimation", this, [l_angle_info, jr.call_static("CircularIndexUtil", "createInstance_1", [jr.div(jr.JInt(360), jr.to_i(jr.call(jr.call(l_angle_info, "getAngleIncrementInfo_0", []), "getAngleIncrement_0", [])))]), l_animation_behavior])
         c1_jfields(this)
         jr.set_field(this, "originalImageArray", l_original_image_array)
         jr.call(this, "setImageArray_1", [jr.call(jr.get_field(this, "imageModifierUtil"), "getImageArray_1", [l_original_image_array])])

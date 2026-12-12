@@ -24,7 +24,7 @@ fn c1_m1__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_image_array = jr.new_array("L", 1, [l_size])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_sequential_animation_interface, "setFrame_1", [jr.get(l_index)])
             jr.aset(l_image_array, jr.get(l_index), jr.call(jr.call_static("AnimationFrameToImageUtil", "getInstance_0", []), "getInstanceWH_3", [l_width, l_height, l_sequential_animation_interface]))
             Nil

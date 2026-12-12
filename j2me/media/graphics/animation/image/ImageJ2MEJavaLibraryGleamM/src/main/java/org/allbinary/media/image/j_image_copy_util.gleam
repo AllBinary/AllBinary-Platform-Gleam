@@ -72,8 +72,8 @@ fn c1_m13__createimagescale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> Nil
         }
-            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getWidth_0", []), l_canvas_scale))))
-            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.call(l_original_image, "getHeight_0", []), l_canvas_scale))))
+            let l_new_width = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getWidth_0", [])), l_canvas_scale))))
+            let l_new_height = jr.cell(jr.as_i(jr.to_i(jr.mul(jr.to_f(jr.call(l_original_image, "getHeight_0", [])), l_canvas_scale))))
             case jr.truth(l_resize) {
             True -> {
             case jr.truth(jr.lt(jr.get(l_new_width), jr.get(l_new_height))) {

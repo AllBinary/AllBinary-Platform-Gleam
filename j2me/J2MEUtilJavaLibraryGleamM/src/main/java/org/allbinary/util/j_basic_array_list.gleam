@@ -82,7 +82,7 @@ fn c1_m9__remove(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(jr.get_field(this, "objectArray"), jr.get(l_index)), jr.JNull)) {
                     True -> {
                     let l_num_moved = jr.as_i(jr.sub(jr.sub(jr.get_field(this, "currentIndex"), jr.get(l_index)), jr.JInt(1)))
@@ -108,7 +108,7 @@ fn c1_m9__remove(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(case jr.truth(jr.eq(l_any_type, jr.aget(jr.get_field(this, "objectArray"), jr.get(l_index)))) { True -> jr.JBool(True) False -> jr.call(l_any_type, "equals_1", [jr.aget(jr.get_field(this, "objectArray"), jr.get(l_index))]) }) {
                     True -> {
                     let l_num_moved = jr.as_i(jr.sub(jr.sub(jr.get_field(this, "currentIndex"), jr.get(l_index)), jr.JInt(1)))
@@ -143,7 +143,7 @@ fn c1_m10__removeall2(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.call(this, "remove_1", [jr.call(l_list, "get_1", [jr.get(l_index)])])) {
                 True -> {
                 Nil
@@ -166,7 +166,7 @@ fn c1_m11__addall2(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_list_size = jr.as_i(jr.get_field(l_list, "currentIndex"))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_list_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_list_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "objectArray"), jr.incr(fn() { jr.get_field(this, "currentIndex") }, fn(jv) { jr.set_field(this, "currentIndex", jv) }, 1, True), jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             Nil
         })
@@ -231,7 +231,7 @@ fn c1_m16__indexof(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(jr.get_field(this, "objectArray"), jr.get(l_i)), jr.JNull)) {
                     True -> {
                     jr.ret(jr.as_i(jr.get(l_i)))
@@ -248,7 +248,7 @@ fn c1_m16__indexof(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> {
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.call(l_any_type, "equals_1", [jr.aget(jr.get_field(this, "objectArray"), jr.get(l_i))])) {
                     True -> {
                     jr.ret(jr.as_i(jr.get(l_i)))
@@ -275,7 +275,7 @@ fn c1_m17__lastindexof(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_i = jr.cell(jr.as_i(jr.sub(jr.get_field(this, "currentIndex"), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_i), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_i), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(jr.get_field(this, "objectArray"), jr.get(l_i)), jr.JNull)) {
                     True -> {
                     jr.ret(jr.as_i(jr.get(l_i)))
@@ -292,7 +292,7 @@ fn c1_m17__lastindexof(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> {
             {
                 let l_i = jr.cell(jr.as_i(jr.sub(jr.get_field(this, "currentIndex"), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_i), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_i), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, -1, True) Nil }, fn() {
                 case jr.truth(jr.call(l_any_type, "equals_1", [jr.aget(jr.get_field(this, "objectArray"), jr.get(l_i))])) {
                     True -> {
                     jr.ret(jr.as_i(jr.get(l_i)))
@@ -353,7 +353,7 @@ fn c1_m19__set(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m20__clear(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "objectArray"), jr.get(l_i), jr.JNull)
             Nil
         })
@@ -409,7 +409,7 @@ fn c1_m26__clone(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_any_type = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_any_type, jr.aget(jr.get_field(this, "objectArray"), jr.get(l_index)))
             jr.call(l_list, "add_1", [jr.get(l_any_type)])
             Nil
@@ -424,7 +424,7 @@ fn c1_m27__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "currentIndex")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(l_string_buffer, "append_1", [jr.call(jr.aget(jr.get_field(this, "objectArray"), jr.get(l_index)), "toString_0", [])])
             jr.call(l_string_buffer, "append_1", [l__c_o_m_m_a___s_e_p])
             Nil

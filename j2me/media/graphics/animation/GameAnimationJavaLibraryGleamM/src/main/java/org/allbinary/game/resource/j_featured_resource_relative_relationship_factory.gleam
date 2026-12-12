@@ -29,7 +29,7 @@ fn c1_m5__getrelativerelationshiplist(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(jr.call_inherited(this, "FeaturedResourceRelativeRelationshipFactory", "getList_0", []), "size_0", []))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_feature_interface = jr.aget(jr.get_field(l_feature_release_list, "objectArray"), jr.get(l_index))
             case jr.truth(jr.call(l_feature_interface, "isFeature_0", [])) {
                 True -> {
@@ -61,7 +61,7 @@ fn c1_m6__duplicate(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_relative_relationship = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.call(l_new_list, "add_1", [jr.new("RelativeLayerRelationship", [l_layer, jr.call(l_point_factory, "createXY_2", [jr.call(l_relative_relationship, "getX_0", []), jr.call(l_relative_relationship, "getY_0", [])]), jr.call(jr.call_static("BasicArrayListUtil", "getInstance_0", []), "getImmutableInstance_0", [])])])
             Nil

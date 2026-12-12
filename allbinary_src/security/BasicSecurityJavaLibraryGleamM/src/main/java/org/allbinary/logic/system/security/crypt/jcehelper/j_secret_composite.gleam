@@ -36,7 +36,7 @@ fn c1_m8__mutilate(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_array = jr.cell(l_array)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "key"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "key"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_value = jr.as_b(jr.aget(jr.get_field(this, "key"), jr.get(l_index)))
             case jr.truth(case jr.truth(jr.lt(jr.to_i(l_value), jr.JInt(8))) { True -> jr.gt(jr.to_i(l_value), jr.JInt(0)) False -> jr.JBool(False) }) {
                 True -> {

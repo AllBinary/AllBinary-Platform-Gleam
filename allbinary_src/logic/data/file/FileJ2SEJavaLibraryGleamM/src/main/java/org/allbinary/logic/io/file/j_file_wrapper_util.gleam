@@ -23,7 +23,7 @@ fn c1_m1__wrapfiles(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_ab_file_array = jr.new_array("L", 1, [jr.alen(l_files)])
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(l_files), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.aset(l_ab_file_array, jr.get(l_index), jr.new("AbFile", [jr.aget(l_files, jr.get(l_index))]))
                 Nil
             })

@@ -48,7 +48,7 @@ fn c1_m9__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "index", jr.as_i(jr.JInt(0)))
         let l_size = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
         let l_name = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.lt(jr.get(l_size), jr.to_i(l_groups)) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_size), jr.to_i(l_groups)) }, fn() {
             jr.set(l_name, jr.get_field(l_string_util, "EMPTY_STRING"))
             case jr.truth(jr.lt(jr.get(l_size), jr.alen(l_name_array))) {
                 True -> {

@@ -53,7 +53,7 @@ fn c1_m6__initall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_on_demand_resources = jr.cell(jr.JNull)
         {
             let l_on_demand_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "onDemandResourcesFactory"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_on_demand_index) }, fn(jv) { jr.set(l_on_demand_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_on_demand_index) }, fn(jv) { jr.set(l_on_demand_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_on_demand_resources, jr.call(jr.get_field(this, "onDemandResourcesFactory"), "remove_1", [jr.get(l_on_demand_index)]))
             case jr.truth(jr.ne(jr.get(l_on_demand_resources), jr.get_static("OnDemandResources", "NULL_ON_DEMAND_RESOURCES"))) {
                 True -> {
@@ -80,7 +80,7 @@ fn c1_m7__initlevel(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_on_demand_resources = jr.cell(jr.JNull)
         {
             let l_on_demand_index = jr.cell(jr.as_i(jr.alen(l_on_demand_array)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_on_demand_index) }, fn(jv) { jr.set(l_on_demand_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_on_demand_index) }, fn(jv) { jr.set(l_on_demand_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_on_demand_resources, jr.call(jr.get_field(this, "onDemandResourcesFactory"), "remove_1", [jr.aget(l_on_demand_array, jr.get(l_on_demand_index))]))
             case jr.truth(jr.ne(jr.get(l_on_demand_resources), jr.get_static("OnDemandResources", "NULL_ON_DEMAND_RESOURCES"))) {
                 True -> {

@@ -25,7 +25,7 @@ fn c1_jinit1(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_inherited(this, "GPointCircularPool", "OBJECT_ARRAY", jr.new_array("L", 1, [l_size]))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_inherited(this, "GPointCircularPool", "OBJECT_ARRAY"), jr.get(l_index), jr.call_static("CustomGPoint", "getInstance3_2", [jr.JInt(0), jr.JInt(0)]))
             Nil
         })

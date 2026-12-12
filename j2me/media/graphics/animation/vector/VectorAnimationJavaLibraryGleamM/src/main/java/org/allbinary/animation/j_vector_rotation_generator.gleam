@@ -44,14 +44,14 @@ fn c1_m8__getinstanceframes(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(l_points))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_point_basic_array_list, "add_1", [jr.call(l_point_factory, "createXY_2", [jr.aget(jr.aget(l_points, jr.get(l_index)), jr.JInt(0)), jr.aget(jr.aget(l_points, jr.get(l_index)), jr.JInt(1))])])
                 Nil
             })
                 Nil
             }
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.while_loop("", fn() { jr.lt(jr.get(l_index), jr.to_i(l_total_angle)) }, fn() {
+            jr.while_simple(fn() { jr.lt(jr.get(l_index), jr.to_i(l_total_angle)) }, fn() {
                 jr.call(l_points_basic_array_list, "add_1", [jr.call(this, "getListAtAngle_4", [l_width, l_height, l_point_basic_array_list, jr.call(jr.get_field(this, "angleFactory"), "getAt_1", [jr.get(l_index)])])])
                 jr.compound(fn() { jr.get(l_index) }, fn(jv) { jr.add(jv, l_angle_increment) }, fn(jv) { jr.set(l_index, jv) })
                 Nil

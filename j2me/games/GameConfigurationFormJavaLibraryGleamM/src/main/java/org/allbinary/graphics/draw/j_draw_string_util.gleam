@@ -49,7 +49,7 @@ fn c1_m6__drawcenterstrings(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_extra_lines = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_string_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_string_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_string = jr.aget(l_string_array, jr.get(l_index))
             case jr.truth(jr.ne(l_string, jr.get_field(this, "EMPTY_STRING"))) {
                 True -> {
@@ -66,7 +66,7 @@ fn c1_m6__drawcenterstrings(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 let l_offset = jr.cell(jr.as_i(jr.JInt(0)))
                 let l_current_length = jr.cell(jr.as_i(l_line_portion))
                 let l_size = jr.as_i(jr.call(l_string, "length_0", []))
-                jr.while_loop("", fn() { jr.lt(jr.get(l_offset), l_size) }, fn() {
+                jr.while_simple(fn() { jr.lt(jr.get(l_offset), l_size) }, fn() {
                     case jr.truth(jr.gt(jr.add(jr.get(l_offset), jr.get(l_current_length)), l_size)) {
                         True -> {
                         jr.set(l_current_length, jr.as_i(jr.sub(l_size, jr.get(l_offset))))
@@ -76,7 +76,7 @@ fn c1_m6__drawcenterstrings(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     }
                     case jr.truth(jr.ne(jr.add(jr.get(l_offset), jr.get(l_current_length)), l_size)) {
                         True -> {
-                        jr.while_loop("", fn() { case jr.truth(jr.gt(jr.get(l_current_length), jr.JInt(0))) { True -> jr.ne(jr.call(jr.aget(l_string_array, jr.get(l_index)), "charAt_1", [jr.add(jr.get(l_offset), jr.get(l_current_length))]), jr.JChar(32)) False -> jr.JBool(False) } }, fn() {
+                        jr.while_simple(fn() { case jr.truth(jr.gt(jr.get(l_current_length), jr.JInt(0))) { True -> jr.ne(jr.call(jr.aget(l_string_array, jr.get(l_index)), "charAt_1", [jr.add(jr.get(l_offset), jr.get(l_current_length))]), jr.JChar(32)) False -> jr.JBool(False) } }, fn() {
                             jr.incr(fn() { jr.get(l_current_length) }, fn(jv) { jr.set(l_current_length, jv) }, -1, True)
                             Nil
                         })

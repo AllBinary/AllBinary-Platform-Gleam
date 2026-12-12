@@ -51,7 +51,7 @@ fn c1_m7__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 }
                     False -> Nil
                 }
-                jr.while_loop("", fn() { jr.gt(jr.call(jr.get_field(this, "list"), "size_0", []), jr.get_field(this, "max")) }, fn() {
+                jr.while_simple(fn() { jr.gt(jr.call(jr.get_field(this, "list"), "size_0", []), jr.get_field(this, "max")) }, fn() {
                     jr.call(jr.get_field(this, "list"), "removeAt_1", [jr.JInt(0)])
                     Nil
                 })

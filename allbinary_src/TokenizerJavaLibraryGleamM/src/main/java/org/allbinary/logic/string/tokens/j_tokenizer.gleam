@@ -92,7 +92,7 @@ fn c1_m8__gettokens(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_string_vector, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_string, jr.aget(jr.get_field(l_string_vector, "objectArray"), jr.get(l_index)))
             jr.set(l_end, jr.as_i(jr.call(jr.get(l_string), "indexOf_1", [jr.get_field(this, "sep")])))
             case jr.truth(jr.ge(jr.get(l_end), jr.JInt(0))) {

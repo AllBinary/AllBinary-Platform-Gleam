@@ -140,7 +140,7 @@ fn c1_m34__initcommands(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_command_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call_inherited(this, "StartCanvas", "addCommand_1", [jr.aget(l_command_array, jr.get(l_index))])
             Nil
         })
@@ -531,7 +531,7 @@ fn c1_m77__run(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 Nil
             }
                 False -> {
-                jr.while_loop("", fn() { jr.call_inherited(this, "StartCanvas", "isRunning_0", []) }, fn() {
+                jr.while_simple(fn() { jr.call_inherited(this, "StartCanvas", "isRunning_0", []) }, fn() {
                     jr.call(jr.get_inherited(this, "StartCanvas", "loopTimeHelper"), "setStartTimeTNT_0", [])
                     jr.call(this, "processGame_0", [])
                     jr.call_inherited(this, "StartCanvas", "processLoopSleep_0", [])
@@ -855,7 +855,7 @@ fn c1_class() -> jr.Class {
         "StartCanvas",
         "org.allbinary.game.displayable.canvas.StartCanvas",
         "RunnableCanvas",
-        ["GameCanvasRunnableInterface", "MenuListener", "DisplayChangeEventListener"],
+        ["GameCanvasRunnableInterface", "GameMenuListener", "DisplayChangeEventListener"],
         False,
         [#("basicColorFactory", jr.JNull), #("features", jr.JNull), #("openGLFeatureFactory", jr.JNull), #("myCommandsFactory", jr.JNull), #("gameAdStateFactory", jr.JNull), #("gameStateFactory", jr.JNull), #("gameInputStrings", jr.JNull), #("formUtil", jr.JNull), #("basicGameDemoPaintable", jr.JNull), #("specialAnimationInterface", jr.JNull), #("paintedSpecialAnimationInterface", jr.JNull), #("fullScreenUtil", jr.JNull), #("highScoresHelper", jr.JNull), #("realHighScoresPaintable", jr.JNull), #("highScoresPaintable", jr.JNull), #("state", jr.JInt(0)), #("timeDelayHelper", jr.JNull), #("highScoresFactoryInterface", jr.JNull), #("menuInputProcessor", jr.JNull), #("menuForm", jr.JNull), #("gameInitializationInterfaceFactoryInterface", jr.JNull), #("initialized", jr.JBool(False)), #("defaultPaintableInterface", jr.JNull), #("paintableInterface", jr.JNull), #("overlayPaintable", jr.JNull), #("tempWait", jr.JInt(0)), #("inputToGameKeyMapping", jr.JNull), #("gameRunnable", jr.JNull), #("progressPaintable", jr.JNull), #("isSingleKeyRepeatableProcessing", jr.JBool(False)), #("NONE", jr.JNull), #("gameKeyEventFactory", jr.JNull), #("SET_STATE", jr.JNull), #("baseGameStatistics", jr.JNull)],
         [#("id", jr.as_i(jr.JInt(0))), #("BOT_GAME_STATS", jr.JStr("Bot Game Statistics: "))],

@@ -92,7 +92,7 @@ fn c1_m21__gety2(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m22__getz2(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_i(jr.to_i(jr.add(jr.call(this, "getZP_0", []), jr.call_inherited(this, "AllBinaryLayer", "getDepth_0", []))))
+    jr.as_i(jr.to_i(jr.add(jr.to_j(jr.call(this, "getZP_0", [])), jr.call_inherited(this, "AllBinaryLayer", "getDepth_0", []))))
 }
 
 fn c1_m23__getname(this: jr.V, jargs: List(jr.V)) -> jr.V {

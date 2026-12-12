@@ -24,7 +24,7 @@ fn c1_m2__release(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_game_key_event = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(jr.get_inherited(this, "MultitouchReleaseHelper", "touchButtonRecognizer"), "currentlyPressedTouchButtonSingleton"), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_next_touch_button_input, jr.call(jr.get_field(jr.get_inherited(this, "MultitouchReleaseHelper", "touchButtonRecognizer"), "currentlyPressedTouchButtonSingleton"), "get_1", [jr.get(l_index)]))
             case jr.truth(jr.eq(l_cancel_touch_button_input, jr.get(l_next_touch_button_input))) {
                 True -> {

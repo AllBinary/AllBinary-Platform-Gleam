@@ -35,7 +35,7 @@ fn c1_m5__getchoicegroup(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_game_feature = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.call(l_string_maker, "delete_2", [jr.JInt(0), jr.call(l_string_maker, "length_0", [])])
             jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(l_string_maker, "append_1", [l_name]), "append_1", [l__a_d_d___c_h_o_i_c_e]), "append_1", [jr.call(l_game_feature, "toString_0", [])]), "toString_0", []), this, l__g_e_t___c_h_o_i_c_e___g_r_o_u_p])
@@ -65,7 +65,7 @@ fn c1_m6__addchoicegroup(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_name = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_name, jr.aget(l_object_array, jr.get(l_index)))
             jr.call(l_string_maker, "delete_2", [jr.JInt(0), jr.call(l_string_maker, "length_0", [])])
             jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.call(jr.call(jr.call(l_string_maker, "append_1", [l__a_d_d_i_n_g___c_h_o_i_c_e___g_r_o_u_p]), "append_1", [jr.get(l_name)]), "toString_0", []), this, l__a_d_d___c_h_o_i_c_e___g_r_o_u_p])
@@ -82,7 +82,7 @@ fn c1_m7__setdefault(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_form, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_item = jr.call(l_form, "get_1", [jr.get(l_index)])
             case jr.truth(jr.instance_of(l_item, "GameConfigurationGauge")) {
                 True -> {

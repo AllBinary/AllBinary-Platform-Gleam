@@ -26,7 +26,7 @@ fn c1_m3__gettotaldigits(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_digits] = jargs
     let l_digits = jr.cell(jr.as_i(l_digits))
         let l_total = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.gt(jr.get(l_digits), jr.JInt(0)) }, fn() {
+        jr.while_simple(fn() { jr.gt(jr.get(l_digits), jr.JInt(0)) }, fn() {
             jr.set(l_digits, jr.as_i(jr.div(jr.get(l_digits), jr.JInt(10))))
             jr.incr(fn() { jr.get(l_total) }, fn(jv) { jr.set(l_total, jv) }, 1, True)
             Nil
@@ -47,7 +47,7 @@ fn c1_m4__sqrt(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             let l_accumulated = jr.cell(jr.as_i(jr.shr(l_value, jr.JInt(1))))
             let l_result = jr.cell(jr.as_i(jr.shr(jr.add(jr.get(l_accumulated), jr.div(l_value, jr.get(l_accumulated))), jr.JInt(1))))
-            jr.do_loop("", fn() {
+            jr.do_simple(fn() {
             jr.set(l_accumulated, jr.as_i(jr.get(l_result)))
             jr.set(l_result, jr.as_i(jr.shr(jr.add(jr.get(l_accumulated), jr.div(l_value, jr.get(l_accumulated))), jr.JInt(1))))
             Nil
@@ -78,7 +78,7 @@ fn c1_m6__sqrtd(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_result = jr.cell(jr.as_d(jr.to_d(l_x)))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_field(this, "ACCURACY")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_field(this, "ACCURACY")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_result, jr.as_d(jr.div(jr.add(jr.get(l_result), jr.div(jr.to_d(l_x), jr.get(l_result))), jr.JDouble(2.0))))
             Nil
         })

@@ -34,7 +34,7 @@ fn c1_m22__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         jr.try_catch(fn() {
             let l_font = jr.call(l_graphics, "getFont_0", [])
-            jr.call(jr.get_inherited(this, "GameCommandCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "commonStrings"), "START")]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_WIDTH")]), "appendint_1", [jr.to_i(jr.call_static("MyFontProcessor", "defaultCharWidth_1", [l_font]))]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_HEIGHT")]), "appendint_1", [jr.to_i(jr.call(l_font, "getHeight_0", []))]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "UPDATE_MEASUREMENT")])
+            jr.call(jr.get_inherited(this, "GameCommandCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "commonStrings"), "START")]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_WIDTH")]), "appendint_1", [jr.call_static("MyFontProcessor", "defaultCharWidth_1", [l_font])]), "append_1", [jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "FD_HEIGHT")]), "appendint_1", [jr.call(l_font, "getHeight_0", [])]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "GameCommandCanvas", "canvasStrings"), "UPDATE_MEASUREMENT")])
             jr.set_field(this, "fontHeight", jr.as_i(jr.call(l_font, "getHeight_0", [])))
             let l_rectangle = jr.call(this, "createRectangle_1", [jr.call(jr.get_field(this, "menuForm"), "size_0", [])])
             jr.call(jr.get_field(this, "menuForm"), "init_2", [l_rectangle, jr.get_field(jr.call_static("FormTypeFactory", "getInstance_0", []), "VERTICAL_CENTER_FORM")])
@@ -279,7 +279,7 @@ fn c1_class() -> jr.Class {
         "GameCommandCanvas",
         "org.allbinary.game.displayable.canvas.GameCommandCanvas",
         "MyCanvas",
-        ["MenuListener", "DisplayChangeEventListener", "UpdateMyFontInterface"],
+        ["GameMenuListener", "DisplayChangeEventListener", "UpdateMyFontInterface"],
         False,
         [#("repaintProcessor", jr.JNull), #("gameInputStrings", jr.JNull), #("foregroundBasicColor", jr.JNull), #("backgroundBasicColor", jr.JNull), #("inputToGameKeyMapping", jr.JNull), #("gameKeyFactory", jr.JNull), #("gameKeyEventFactory", jr.JNull), #("downGameKeyEventHandler", jr.JNull), #("upGameKeyEventHandler", jr.JNull), #("repaintBehavior", jr.JNull), #("updateMyFontProcessor", jr.JNull), #("myFontProcessor", jr.JNull), #("foregroundColor", jr.JInt(0)), #("backgroundColor", jr.JInt(0)), #("menuInputProcessor", jr.JNull), #("menuPaintable", jr.JNull), #("menuForm", jr.JNull), #("isSingleKeyRepeatableProcessing", jr.JBool(False)), #("fontHeight", jr.JInt(0))],
         [#("id", jr.as_i(jr.JInt(0)))],

@@ -33,7 +33,7 @@ fn c1_m4__getascamelcase(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_word = jr.cell(jr.JNull)
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_size) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), l_size) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             jr.set(l_word, jr.call(l_list, "get_1", [jr.get(l_i)]))
             jr.set(l_word, case jr.truth(jr.call(l_string_validation_util, "isEmpty_1", [jr.get(l_word)])) { True -> jr.get(l_word) False -> jr.call(jr.call(jr.call(jr.new("StringMaker", []), "appendchar_1", [jr.call_static("Character", "toUpperCase_1", [jr.call(jr.get(l_word), "charAt_1", [jr.JInt(0)])])]), "append_1", [jr.call(jr.call(jr.get(l_word), "substring_1", [jr.JInt(1)]), "toLowerCase_0", [])]), "toString_0", []) })
             jr.call(l_string_builder, "append_1", [jr.get(l_word)])

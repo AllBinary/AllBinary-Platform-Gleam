@@ -33,7 +33,7 @@ fn c1_m8__getnumberfromchar(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(jr.get_field(this, "NUMBER_CHAR_ARRAY")))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.aget(jr.get_field(this, "NUMBER_CHAR_ARRAY"), jr.get(l_index)), l_number_as_char)) {
                 True -> {
                 jr.ret(jr.as_b(jr.aget(jr.get_field(this, "NUMBER_ARRAY"), jr.get(l_index))))

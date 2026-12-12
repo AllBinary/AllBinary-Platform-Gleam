@@ -103,7 +103,7 @@ fn c1_m15__removelowesthighscore(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_record_as_bytes = jr.cell(jr.JNull)
             let l_byte_array_input_stream = jr.cell(jr.JNull)
             let l_input_stream = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
+            jr.while_simple(fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
                 let l_id = jr.as_i(jr.call(l_record_enum, "nextRecordId_0", []))
                 jr.set(l_record_as_bytes, jr.call(jr.get_field(this, "tsUtil"), "getRecord_2", [jr.get(l_record_store), l_id]))
                 case jr.truth(jr.ne(jr.get(l_record_as_bytes), jr.JNull)) {
@@ -170,7 +170,7 @@ fn c1_m16__load(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_record_as_bytes = jr.cell(jr.JNull)
             let l_byte_array_input_stream = jr.cell(jr.JNull)
             let l_input_stream = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
+            jr.while_simple(fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
                 let l_id = jr.as_i(jr.call(l_record_enum, "nextRecordId_0", []))
                 jr.set(l_record_as_bytes, jr.call(jr.get_field(this, "tsUtil"), "getRecord_2", [jr.get(l_record_store), l_id]))
                 case jr.truth(jr.ne(jr.get(l_record_as_bytes), jr.JNull)) {
@@ -278,7 +278,7 @@ fn c1_m18__isbestscore(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 let l_size = jr.as_i(jr.call(l_list, "size_0", []))
                 {
                     let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                     let l_high_score = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
                     case jr.truth(jr.eq(jr.call(jr.get_field(this, "recordComparatorInterface"), "compare_2", [jr.call(l_new_high_score, "getAsBytes_0", []), jr.call(l_high_score, "getAsBytes_0", [])]), jr.get_static("RecordComparator", "FOLLOWS"))) {
                         True -> {
@@ -314,7 +314,7 @@ fn c1_m19__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_high_score = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.call(l_string_buffer, "append_1", [jr.call(l_high_score, "getScoreString_0", [])])
             jr.call(l_string_buffer, "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "COMMA_SEP")])

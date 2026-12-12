@@ -29,7 +29,7 @@ fn c1_m2__processat(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_collidable_base2 = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.add(l_start_index, jr.JInt(1))))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_collidable_interface_composite_interface2, jr.call(l_layer_manager, "getLayerAt_1", [jr.get(l_index)]))
                 jr.set(l_collidable_base2, jr.call(jr.get(l_collidable_interface_composite_interface2), "getCollidableInferface_0", []))
                 case jr.truth(case jr.truth(jr.call(jr.get(l_collidable_base2), "isCollidable_1", [l_collidable_interface_composite_interface])) { True -> jr.call(l_collidable_base, "isCollision_2", [l_collidable_interface_composite_interface, jr.get(l_collidable_interface_composite_interface2)]) False -> jr.JBool(False) }) {

@@ -53,7 +53,7 @@ fn c1_m7__fireeventi(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.try_catch(fn() {
                 let l_player_game_input = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
                 jr.call(l_player_game_input, "onDownKey_1", [l_event_object])
@@ -68,7 +68,7 @@ fn c1_m7__fireeventi(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
         let l_event_listener_interface = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.lt(jr.get(l_index), jr.call(jr.get_inherited(this, "DownKeyEventHandlerBase", "eventListenerInterfaceList"), "size_0", [])) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_index), jr.call(jr.get_inherited(this, "DownKeyEventHandlerBase", "eventListenerInterfaceList"), "size_0", [])) }, fn() {
             jr.try_catch(fn() {
                 jr.set(l_event_listener_interface, jr.call(jr.get_inherited(this, "DownKeyEventHandlerBase", "eventListenerInterfaceList"), "get_1", [jr.get(l_index)]))
                 jr.call(this, "processI_2", [l_event_object, jr.get(l_event_listener_interface)])
@@ -88,7 +88,7 @@ fn c1_m8__fireeventforgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.try_catch(fn() {
                 let l_player_game_input = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
                 jr.call(l_player_game_input, "onDownKeyEvent_1", [l_event_object])
@@ -103,7 +103,7 @@ fn c1_m8__fireeventforgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
         let l_event_listener_interface = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.lt(jr.get(l_index), jr.call(jr.get_inherited(this, "DownKeyEventHandlerBase", "eventListenerInterfaceList"), "size_0", [])) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_index), jr.call(jr.get_inherited(this, "DownKeyEventHandlerBase", "eventListenerInterfaceList"), "size_0", [])) }, fn() {
             jr.try_catch(fn() {
                 jr.set(l_event_listener_interface, jr.call(jr.get_inherited(this, "DownKeyEventHandlerBase", "eventListenerInterfaceList"), "get_1", [jr.get(l_index)]))
                 jr.call(this, "processEvent_2", [l_event_object, jr.get(l_event_listener_interface)])
@@ -140,7 +140,7 @@ fn c1_m13__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_event_listener_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.call(jr.get_field(this, "list"), "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.call(jr.get_field(this, "list"), "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.try_catch(fn() {
                 jr.set(l_event_listener_interface, jr.call(jr.get_field(this, "list"), "get_1", [jr.get(l_index)]))
                 jr.call(l_string_buffer, "append_1", [jr.get_static("DownKeyEventHandlerBase", "LISTENER_LABEL")])

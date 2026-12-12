@@ -62,7 +62,7 @@ fn c1_m7__makefloatbuffer(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_buffer = jr.call(l_b, "asFloatBuffer_0", [])
         let l_unsigned = jr.cell(jr.as_i(jr.JInt(0)))
         let l_v = jr.cell(jr.as_f(jr.JFloat(0.0)))
-        jr.while_loop("", fn() { jr.call(l_byte_buffer, "hasRemaining_0", []) }, fn() {
+        jr.while_simple(fn() { jr.call(l_byte_buffer, "hasRemaining_0", []) }, fn() {
             jr.set(l_unsigned, jr.as_i(jr.band(jr.to_i(jr.call(l_byte_buffer, "get_0", [])), jr.JInt(jr.wrap_i(0xFF)))))
             jr.set(l_v, jr.as_f(jr.div(jr.to_f(jr.get(l_unsigned)), jr.JFloat(255.0))))
             jr.call(l_buffer, "put_1", [jr.get(l_v)])
@@ -88,7 +88,7 @@ fn c1_m9__rotateuvs(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_sin_a = jr.as_d(jr.call_static("Math", "sin_1", [l_angle_rad]))
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.alen(l_uvs)) }, fn() { jr.compound(fn() { jr.get(l_i) }, fn(jv) { jr.add(jv, jr.JInt(2)) }, fn(jv) { jr.set(l_i, jv) }) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.alen(l_uvs)) }, fn() { jr.compound(fn() { jr.get(l_i) }, fn(jv) { jr.add(jv, jr.JInt(2)) }, fn(jv) { jr.set(l_i, jv) }) Nil }, fn() {
             let l_u = jr.as_f(jr.aget(l_uvs, jr.get(l_i)))
             let l_v = jr.as_f(jr.aget(l_uvs, jr.add(jr.get(l_i), jr.JInt(1))))
             let l_du = jr.as_f(jr.sub(l_u, l_pivot_u))

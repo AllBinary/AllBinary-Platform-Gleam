@@ -24,7 +24,7 @@ fn c1_m1__createvectoranimation(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_current_points2))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.aget(jr.aget(l_current_points, jr.JInt(0)), jr.get(l_index)), jr.JInt(0), jr.aget(jr.aget(l_current_points2, jr.get(l_index)), jr.JInt(0)))
             jr.aset(jr.aget(jr.aget(l_current_points, jr.JInt(0)), jr.get(l_index)), jr.JInt(1), jr.aget(jr.aget(l_current_points2, jr.get(l_index)), jr.JInt(1)))
             Nil
@@ -155,7 +155,7 @@ fn c1_m17__paintvectors(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_current_points_frame = jr.aget(jr.get_field(this, "currentPoints"), jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", []))
             let l_size = jr.as_i(jr.alen(l_current_points_frame))
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(2))))
-            jr.while_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() {
+            jr.while_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() {
                 jr.set(l_next_point, jr.aget(l_current_points_frame, jr.get(l_index)))
                 jr.set(l_point, jr.aget(l_current_points_frame, jr.add(jr.get(l_index), jr.JInt(1))))
                 jr.set(l_next_point_x, jr.as_i(jr.aget(jr.get(l_next_point), jr.JInt(0))))

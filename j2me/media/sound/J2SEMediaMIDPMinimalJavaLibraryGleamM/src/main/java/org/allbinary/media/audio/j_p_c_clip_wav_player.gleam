@@ -103,7 +103,7 @@ fn c1_m17__setvolumef(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m18__getduration(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_j(jr.div(jr.call(jr.get_field(this, "clip"), "getMicrosecondLength_0", []), jr.JInt(1000)))
+    jr.as_j(jr.div(jr.call(jr.get_field(this, "clip"), "getMicrosecondLength_0", []), jr.JLong(1000)))
 }
 
 fn c1_m19__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
@@ -113,7 +113,7 @@ fn c1_m19__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(jr.get_inherited(this, "PCClipWavPlayer", "listenersList"), "size_0", []))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_listener = jr.call(jr.get_inherited(this, "PCClipWavPlayer", "listenersList"), "get_1", [l_size])
                 jr.call(l_listener, "playerUpdate_3", [this, jr.get_static("PlayerListener", "END_OF_MEDIA"), jr.JNull])
                 Nil

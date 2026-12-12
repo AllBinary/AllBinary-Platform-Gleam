@@ -79,8 +79,8 @@ fn c1_m18__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_angle_factory = jr.call_static("AngleFactory", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.JInt(360)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
-            jr.call(jr.call(jr.call(jr.call(l_string_maker, "appendint_1", [jr.get(l_index)]), "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "FORWARD_SLASH")]), "appendshort_1", [jr.call(jr.call(l_angle_factory, "getClosestDirection_1", [jr.get(l_index)]), "getValue_0", [])]), "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "NEW_LINE")])
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.JInt(360)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.call(jr.call(jr.call(jr.call(l_string_maker, "appendint_1", [jr.get(l_index)]), "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "FORWARD_SLASH")]), "appendshort_1", [jr.to_s(jr.call(jr.call(l_angle_factory, "getClosestDirection_1", [jr.get(l_index)]), "getValue_0", []))]), "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "NEW_LINE")])
             Nil
         })
             Nil
@@ -98,7 +98,7 @@ fn c1_jinit13(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.aset(jr.get_field(this, "angleArray"), jr.JInt(0), jr.get_field(this, "UP"))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(1)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.JInt(90)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.JInt(90)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "angleArray"), jr.get(l_index), jr.new("Angle", [jr.to_s(jr.get(l_index))]))
             Nil
         })
@@ -108,7 +108,7 @@ fn c1_jinit13(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.aset(jr.get_field(this, "angleArray"), jr.JInt(90), jr.get_field(this, "RIGHT"))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(91)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.JInt(180)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.JInt(180)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "angleArray"), jr.get(l_index), jr.new("Angle", [jr.to_s(jr.get(l_index))]))
             Nil
         })
@@ -118,7 +118,7 @@ fn c1_jinit13(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.aset(jr.get_field(this, "angleArray"), jr.JInt(180), jr.get_field(this, "DOWN"))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(181)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.JInt(270)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.JInt(270)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "angleArray"), jr.get(l_index), jr.new("Angle", [jr.to_s(jr.get(l_index))]))
             Nil
         })
@@ -128,7 +128,7 @@ fn c1_jinit13(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.aset(jr.get_field(this, "angleArray"), jr.JInt(270), jr.get_field(this, "LEFT"))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(271)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.to_i(l_total)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.to_i(l_total)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "angleArray"), jr.get(l_index), jr.new("Angle", [jr.to_s(jr.get(l_index))]))
             Nil
         })

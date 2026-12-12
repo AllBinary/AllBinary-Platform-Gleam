@@ -55,7 +55,7 @@ fn c1_m12__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_char_array = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.get_field(this, "startIndex")))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_counted_layer_interface_factory, jr.aget(jr.get_field(this, "partInterfaceArray"), jr.get(l_index)))
             case jr.truth(jr.gt(jr.call(jr.get(l_counted_layer_interface_factory), "getTotal_0", []), jr.JInt(0))) {
                 True -> {

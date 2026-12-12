@@ -111,7 +111,7 @@ fn c1_m15__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_item = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(l_start))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_item, jr.call_inherited(this, "MultipleScrollSelectionHorizontalForm", "get_1", [jr.get(l_index)]))
                 case jr.truth(jr.ge(jr.get(l_dx), jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", []))) {
                     True -> {
@@ -121,7 +121,7 @@ fn c1_m15__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     }
                         False -> {
                         jr.set_field(this, "logged", jr.JBool(True))
-                        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("painting beyond maxx: ")]), "appendint_1", [jr.to_i(jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", []))]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "canvasStrings"), "PAINT")])
+                        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("painting beyond maxx: ")]), "appendint_1", [jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", [])]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "canvasStrings"), "PAINT")])
                         Nil
                     }
                     }

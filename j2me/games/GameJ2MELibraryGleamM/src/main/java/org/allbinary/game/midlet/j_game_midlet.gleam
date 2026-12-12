@@ -710,7 +710,7 @@ fn c1_m48__createhighscorescanvas(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m49__startgamecanvasrunnableinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_thread_factory_util = jr.call_static("ThreadFactoryUtil", "getInstance_0", [])
         jr.set_field(this, "thread", jr.call(l_thread_factory_util, "getInstanceGameCanvasRunnable_1", [jr.get_field(this, "allbinaryGameCanvasRunnableInterface")]))
-        jr.call(jr.get_inherited(this, "GameMidlet", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Thread Priority: ")]), "appendint_1", [jr.to_i(jr.call(jr.get_field(this, "thread"), "getPriority_0", []))]), "toString_0", []), this, jr.JStr("startGameCanvasRunnableInterface")])
+        jr.call(jr.get_inherited(this, "GameMidlet", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Thread Priority: ")]), "appendint_1", [jr.call(jr.get_field(this, "thread"), "getPriority_0", [])]), "toString_0", []), this, jr.JStr("startGameCanvasRunnableInterface")])
         jr.call(jr.get_field(this, "allbinaryGameCanvasRunnableInterface"), "setThread_1", [jr.get_field(this, "thread")])
         jr.call(l_thread_factory_util, "start_1", [jr.get_field(this, "thread")])
     jr.JNull
@@ -784,7 +784,7 @@ fn c1_m56__getcurrentstatehashtable(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_current_hashtable = jr.call(jr.get_field(this, "allbinaryGameCanvasRunnableInterface"), "getCurrentStateHashtable_0", [])
             let l_enumeration = jr.call(l_current_hashtable, "keys_0", [])
             let l_key = jr.cell(jr.JNull)
-            jr.while_loop("", fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
+            jr.while_simple(fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
                 jr.set(l_key, jr.call(jr.get_field(this, "enumerationUtil"), "nextElement_1", [l_enumeration]))
                 jr.call(l_hashtable, "put_2", [jr.get(l_key), jr.call(l_current_hashtable, "get_1", [jr.get(l_key)])])
                 Nil
@@ -808,12 +808,12 @@ fn c1_m58__getloadgameform(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m59__setresized(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_resized] = jargs
-        jr.set_field(this, "resized", l_resized)
+        jr.set_field(this, "resized_GameMidlet", l_resized)
     jr.JNull
 }
 
 fn c1_m60__isresized(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.get_field(this, "resized")
+    jr.get_field(this, "resized_GameMidlet")
 }
 
 fn c1_m62__isdemoloading(this: jr.V, jargs: List(jr.V)) -> jr.V {
@@ -867,7 +867,7 @@ fn c1_class() -> jr.Class {
         "ProgressMidlet",
         ["CommandListener"],
         False,
-        [#("enumerationUtil", jr.JNull), #("basicColorFactory", jr.JNull), #("features", jr.JNull), #("midletStrings", jr.JNull), #("myCommandsFactory", jr.JNull), #("gameStrings", jr.JNull), #("gameAdStateFactory", jr.JNull), #("gameStateFactory", jr.JNull), #("tsUtil", jr.JNull), #("DISPLAYABLE", jr.JNull), #("COMMAND_NAME", jr.JNull), #("NO_COMMAND", jr.JNull), #("NO_DISPLAYABLE", jr.JNull), #("COMMAND_ACTION", jr.JNull), #("PAUSE_APP_BACKGROUND", jr.JNull), #("UN_PAUSE_APP_BACKGROUND", jr.JNull), #("aboutCommandProcessor", jr.JNull), #("webCommandProcessor", jr.JNull), #("gameMidletStateFactory", jr.JNull), #("gameStartTimeHelper", jr.JNull), #("fullScreenUtil", jr.JNull), #("debugInterface", jr.JNull), #("allbinaryGameCanvasRunnableInterface", jr.JNull), #("thread", jr.JNull), #("loadGameForm", jr.JNull), #("isFullScreen", jr.JBool(False)), #("resized", jr.JBool(False)), #("startedBefore", jr.JBool(False))],
+        [#("enumerationUtil", jr.JNull), #("basicColorFactory", jr.JNull), #("features", jr.JNull), #("midletStrings", jr.JNull), #("myCommandsFactory", jr.JNull), #("gameStrings", jr.JNull), #("gameAdStateFactory", jr.JNull), #("gameStateFactory", jr.JNull), #("tsUtil", jr.JNull), #("DISPLAYABLE", jr.JNull), #("COMMAND_NAME", jr.JNull), #("NO_COMMAND", jr.JNull), #("NO_DISPLAYABLE", jr.JNull), #("COMMAND_ACTION", jr.JNull), #("PAUSE_APP_BACKGROUND", jr.JNull), #("UN_PAUSE_APP_BACKGROUND", jr.JNull), #("aboutCommandProcessor", jr.JNull), #("webCommandProcessor", jr.JNull), #("gameMidletStateFactory", jr.JNull), #("gameStartTimeHelper", jr.JNull), #("fullScreenUtil", jr.JNull), #("debugInterface", jr.JNull), #("allbinaryGameCanvasRunnableInterface", jr.JNull), #("thread", jr.JNull), #("loadGameForm", jr.JNull), #("isFullScreen", jr.JBool(False)), #("resized_GameMidlet", jr.JBool(False)), #("startedBefore", jr.JBool(False))],
         [],
         [
             jr.Method("init_0", [], False, c1_m29__init), 

@@ -54,7 +54,7 @@ fn c1_m10__releasetouchbuttoninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_touch_button = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.set(l_touch_button, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
                 jr.set(l_rectangle, jr.call(jr.get(l_touch_button), "getRectangle_0", []))
                 jr.set(l_point, jr.call(jr.get(l_rectangle), "getPoint_0", []))
@@ -93,7 +93,7 @@ fn c1_m11__presstouchbuttoninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_game_key_event = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_touch_button, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.set(l_rectangle, jr.call(jr.get(l_touch_button), "getRectangle_0", []))
             jr.set(l_point, jr.call(jr.get(l_rectangle), "getPoint_0", []))

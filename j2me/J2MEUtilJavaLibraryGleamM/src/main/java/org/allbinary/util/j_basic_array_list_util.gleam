@@ -43,7 +43,7 @@ fn c1_m8__reverse(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_second_swap_index = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.le(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.le(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_second_swap_index, jr.as_i(jr.sub(l_last_minus_one_index, jr.get(l_index))))
             jr.set(l_temp, jr.call(l_list, "removeAt_1", [jr.get(l_index)]))
             jr.call(l_list, "addAt_2", [jr.get(l_index), jr.call(l_list, "removeAt_1", [jr.get(l_second_swap_index)])])
@@ -64,7 +64,7 @@ fn c1_m9__log(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_string_buffer, "appendint_1", [l_size])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_used_list = jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index))
             jr.call(l_string_buffer, "append_1", [l__s___l_a_b_e_l])
             jr.call(l_string_buffer, "appendint_1", [jr.call(l_used_list, "size_0", [])])

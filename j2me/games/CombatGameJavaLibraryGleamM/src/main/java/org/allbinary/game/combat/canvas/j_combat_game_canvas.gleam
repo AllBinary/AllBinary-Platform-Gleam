@@ -57,7 +57,7 @@ fn c1_m6__processplayinggame(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("AllBinaryGameCanvas", this, "processPlayingGame_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_static("CombatGameCanvas", "basicLayerProcessor"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(jr.aget(jr.get_static("CombatGameCanvas", "basicLayerProcessor"), jr.get(l_index)), "process_1", [jr.get_inherited(this, "CombatGameCanvas", "gameLayerManager")])
             Nil
         })
@@ -70,7 +70,7 @@ fn c1_m7__cleanupgame(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("AllBinaryGameCanvas", this, "cleanupGame_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_static("CombatGameCanvas", "basicLayerProcessor"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(jr.call(jr.aget(jr.get_static("CombatGameCanvas", "basicLayerProcessor"), jr.get(l_index)), "getList_0", []), "clear_0", [])
             Nil
         })

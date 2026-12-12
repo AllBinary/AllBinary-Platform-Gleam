@@ -29,7 +29,7 @@ fn c1_m4__getrole(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(l_role_vector, "size_0", []))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_user_role = jr.call(l_role_vector, "get_1", [jr.get(l_index)])
             case jr.truth(jr.eq(jr.call(l_role, "compareTo_1", [jr.call(l_user_role, "toString_0", [])]), jr.JInt(0))) {
                 True -> {

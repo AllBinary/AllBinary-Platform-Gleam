@@ -31,7 +31,7 @@ fn c1_m6__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.alen(l_sound_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.alen(l_sound_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             let l_sound_interface = jr.aget(l_sound_interface_array, jr.get(l_i))
             case jr.truth(jr.ne(l_sound_interface, jr.JNull)) {
                 True -> {
@@ -65,7 +65,7 @@ fn c1_m7__stopall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_player = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_sound_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_sound_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.ne(jr.aget(l_sound_interface_array, jr.get(l_index)), jr.JNull)) {
                 True -> {
                 jr.set(l_player, jr.call(jr.aget(l_sound_interface_array, jr.get(l_index)), "getPlayerP_0", []))
@@ -95,7 +95,7 @@ fn c1_m8__closeall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_player = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_sound_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_sound_interface_array)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.ne(jr.aget(l_sound_interface_array, jr.get(l_index)), jr.JNull)) {
                 True -> {
                 jr.set(l_player, jr.call(jr.aget(l_sound_interface_array, jr.get(l_index)), "getPlayerP_0", []))

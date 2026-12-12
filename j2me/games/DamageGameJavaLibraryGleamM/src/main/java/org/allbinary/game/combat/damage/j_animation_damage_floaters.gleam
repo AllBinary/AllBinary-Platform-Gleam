@@ -34,7 +34,7 @@ fn c1_m9__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_y = jr.as_i(jr.call(l_view_position, "getY_0", []))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "animationInterfaceArray"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(jr.get_field(this, "animationInterfaceArray"))) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_animation_interface = jr.aget(jr.get_field(this, "animationInterfaceArray"), jr.get(l_index))
                 case jr.truth(jr.lt(jr.call(l_animation_interface, "getFrame_0", []), jr.sub(jr.call(l_animation_interface, "getAnimationSize_0", []), jr.JInt(1)))) {
                     True -> {
@@ -68,7 +68,7 @@ fn c1_jinit7(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "animationInterfaceArray", l_animation_interface_array)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "animationInterfaceArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "animationInterfaceArray"), jr.get(l_index)), "setFrame_1", [jr.sub(jr.call(jr.aget(jr.get_field(this, "animationInterfaceArray"), jr.get(l_index)), "getSize_0", []), jr.JInt(1))])
             Nil
         })

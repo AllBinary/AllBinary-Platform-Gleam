@@ -44,7 +44,7 @@ fn c1_m18__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_begin_width = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "lineYOffsetArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.get_field(this, "hasChanged")) {
                 True -> {
                 jr.aset(jr.get_field(this, "lastWidth"), jr.get(l_index), jr.as_i(jr.shr(jr.call(jr.call(l_graphics, "getFont_0", []), "stringWidth_1", [jr.aget(jr.get_field(this, "stringArray"), jr.get(l_index))]), jr.JInt(1))))
@@ -68,7 +68,7 @@ fn c1_m21__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.aset(jr.get_field(this, "stringArray"), jr.JInt(0), jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "BEGIN_LEVEL")]), "appendint_1", [l_level]), "toString_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "stringArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(1)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(1)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "stringArray"), jr.get(l_index), jr.get_field(this, "EMPTY_STRING"))
             Nil
         })

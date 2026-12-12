@@ -145,7 +145,7 @@ fn c1_m39__initcommands(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_command_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call_inherited(this, "DemoCanvas", "addCommand_1", [jr.aget(l_command_array, jr.get(l_index))])
             Nil
         })
@@ -684,7 +684,7 @@ fn c1_m86__run(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(this, "updateDemoState_0", [])
             case jr.truth(jr.call(l_features, "isDefault_1", [jr.get_field(l_open_g_l_feature_factory, "OPENGL_AS_GAME_THREAD")])) {
                 True -> {
-                jr.while_loop("", fn() { case jr.truth(jr.eq(jr.get_field(this, "gameCanvas"), jr.call_static("NullGameCanvas", "getInstance_0", []))) { True -> jr.JBool(True) False -> jr.not(jr.call(jr.get_field(this, "gameCanvas"), "isInitialized_0", [])) } }, fn() {
+                jr.while_simple(fn() { case jr.truth(jr.eq(jr.get_field(this, "gameCanvas"), jr.call_static("NullGameCanvas", "getInstance_0", []))) { True -> jr.JBool(True) False -> jr.not(jr.call(jr.get_field(this, "gameCanvas"), "isInitialized_0", [])) } }, fn() {
                     jr.call(jr.get_inherited(this, "DemoCanvas", "loopTimeHelper"), "setStartTimeTNT_0", [])
                     jr.call(this, "processGame_0", [])
                     jr.call_inherited(this, "DemoCanvas", "processLoopSleep_0", [])
@@ -708,7 +708,7 @@ fn c1_m86__run(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 Nil
             }
                 False -> {
-                jr.while_loop("", fn() { jr.call_inherited(this, "DemoCanvas", "isRunning_0", []) }, fn() {
+                jr.while_simple(fn() { jr.call_inherited(this, "DemoCanvas", "isRunning_0", []) }, fn() {
                     jr.call(this, "run3_0", [])
                     Nil
                 })
@@ -1082,7 +1082,7 @@ fn c1_class() -> jr.Class {
         "DemoCanvas",
         "org.allbinary.game.displayable.canvas.DemoCanvas",
         "RunnableCanvas",
-        ["GameCanvasRunnableInterface", "MenuListener", "DisplayChangeEventListener", "DemoPaintableInterface"],
+        ["GameCanvasRunnableInterface", "GameMenuListener", "DisplayChangeEventListener", "DemoPaintableInterface"],
         False,
         [#("basicColorFactory", jr.JNull), #("myCommandsFactory", jr.JNull), #("gameAdStateFactory", jr.JNull), #("gameInputStrings", jr.JNull), #("gameStateFactory", jr.JNull), #("threadFactoryUtil", jr.JNull), #("formUtil", jr.JNull), #("fullscreenPaintable", jr.JNull), #("basicGameDemoPaintable", jr.JNull), #("specialAnimationInterface", jr.JNull), #("paintedSpecialAnimationInterface", jr.JNull), #("fullScreenUtil", jr.JNull), #("gameCanvas", jr.JNull), #("highScoresHelper", jr.JNull), #("realHighScoresPaintable", jr.JNull), #("highScoresPaintable", jr.JNull), #("state", jr.JInt(0)), #("canvasThread", jr.JNull), #("timeDelayHelper", jr.JNull), #("basicColor", jr.JNull), #("abeClientInformation", jr.JNull), #("highScoresFactoryInterface", jr.JNull), #("menuInputProcessor", jr.JNull), #("menuForm", jr.JNull), #("gameInitializationInterfaceFactoryInterface", jr.JNull), #("initialized", jr.JBool(False)), #("demoGameRunnable", jr.JNull), #("defaultPaintableInterface", jr.JNull), #("paintableInterface", jr.JNull), #("overlayPaintable", jr.JNull), #("progressPaintable", jr.JNull), #("tempWait", jr.JInt(0)), #("inputToGameKeyMapping", jr.JNull), #("gameRunnable", jr.JNull), #("isSingleKeyRepeatableProcessing", jr.JBool(False)), #("NONE", jr.JNull), #("gameKeyEventFactory", jr.JNull), #("lastKeyNotMapped", jr.JInt(0)), #("SET_STATE", jr.JNull), #("baseGameStatistics", jr.JNull)],
         [#("id", jr.as_i(jr.JInt(0))), #("BOT_GAME_STATS", jr.JStr("Bot Game Statistics: ")), #("TYPE", jr.as_i(jr.JInt(3)))],

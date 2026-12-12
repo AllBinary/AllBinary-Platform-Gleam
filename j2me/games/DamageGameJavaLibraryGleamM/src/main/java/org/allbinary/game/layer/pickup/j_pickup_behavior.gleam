@@ -114,12 +114,12 @@ fn c1_m11__getfirstavailablecountedlayerinterfacefactory(this: jr.V, jargs: List
             let l_counted_picked_up_layer_interface_factory = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.get_field(this, "countedIndex")))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_next_counted_layer_interface_factory, jr.aget(jr.call(l_collidable_destroyable_damageable_layer, "getPartInterfaceArray_0", []), jr.get(l_index)))
             jr.set(l_counted_picked_up_layer_interface_factory, jr.call(jr.get(l_next_counted_layer_interface_factory), "getCountedPickedUpLayerInterfaceFactory_0", []))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.alen(l_picked_up_layer_type_array)))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 case jr.truth(jr.eq(jr.call(jr.get(l_counted_picked_up_layer_interface_factory), "getPickedUpLayerType_0", []), jr.aget(l_picked_up_layer_type_array, jr.get(l_index2)))) {
                     True -> {
                     case jr.truth(jr.gt(jr.call(jr.get(l_next_counted_layer_interface_factory), "getTotal_0", []), jr.JInt(0))) {
@@ -157,7 +157,7 @@ fn c1_m12__getcountedlayerinterfacefactoryforslot(this: jr.V, jargs: List(jr.V))
             let l_next_counted_layer_interface_factory = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.get_field(this, "countedIndex")))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_next_counted_layer_interface_factory, jr.aget(jr.call(l_collidable_destroyable_damageable_layer, "getPartInterfaceArray_0", []), jr.get(l_index)))
             case jr.truth(jr.gt(jr.call(jr.get(l_next_counted_layer_interface_factory), "getTotal_0", []), jr.JInt(0))) {
                 True -> {

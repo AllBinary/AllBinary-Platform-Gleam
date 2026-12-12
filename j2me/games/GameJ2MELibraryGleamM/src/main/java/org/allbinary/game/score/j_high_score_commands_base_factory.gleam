@@ -22,7 +22,7 @@ fn c1_m4__ishighscorecommand(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "HIGH_SCORE_COMMANDS")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.eq(l_command, jr.aget(jr.get_field(this, "HIGH_SCORE_COMMANDS"), jr.get(l_index)))) {
                 True -> {
                 jr.ret(jr.JBool(True))
@@ -44,7 +44,7 @@ fn c1_m5__getindex(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "HIGH_SCORE_COMMANDS")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.eq(l_command, jr.aget(jr.get_field(this, "HIGH_SCORE_COMMANDS"), jr.get(l_index)))) {
                 True -> {
                 jr.ret(jr.as_i(jr.get(l_index)))

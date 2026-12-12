@@ -22,7 +22,7 @@ fn c1_m1__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_total = jr.as_i(jr.get_field(jr.call_static("InputFactory", "getInstance_0", []), "MAX"))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_total) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_total) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_input_processor_can_be_null = jr.aget(l_input_processor_array, jr.get(l_index))
             case jr.truth(jr.eq(l_input_processor_can_be_null, jr.JNull)) {
                 True -> {

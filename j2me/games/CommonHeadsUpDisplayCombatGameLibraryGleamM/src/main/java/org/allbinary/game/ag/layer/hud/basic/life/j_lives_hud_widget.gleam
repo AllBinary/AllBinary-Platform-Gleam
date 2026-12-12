@@ -22,7 +22,7 @@ fn c1_m5__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_max_lives = jr.as_i(jr.to_i(jr.call(jr.call(this, "getLifeInterface_0", []), "getMaxlives_0", [])))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_max_lives) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_max_lives) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "xArray"), jr.get(l_index), jr.as_i(jr.add(jr.call_inherited(this, "LivesHudWidget", "getX_0", []), jr.mul(jr.get(l_index), jr.JInt(16)))))
             Nil
         })
@@ -51,7 +51,7 @@ fn c1_m8__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_inherited(this, "LivesHudWidget", "myFontProcessor"), "process_1", [l_graphics])
         {
             let l_index = jr.cell(jr.as_i(jr.to_i(jr.call(jr.call(this, "getLifeInterface_0", []), "get_0", []))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(jr.get_field(this, "animationInterface"), "paintXY_3", [l_graphics, jr.aget(jr.get_field(this, "xArray"), jr.get(l_index)), jr.call_inherited(this, "LivesHudWidget", "getY_0", [])])
             Nil
         })
@@ -79,7 +79,7 @@ fn c1_jinit4(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.to_i(jr.call(jr.call(this, "getLifeInterface_0", []), "getMaxlives_0", [])))
         jr.set_field(this, "xArray", jr.new_array("I", 1, [l_size]))
         jr.set_field(this, "animationInterface", l_animation_interface)
-        jr.set_inherited(this, "LivesHudWidget", "updateMaxWidth", jr.mul(jr.call(jr.get_field(this, "lifeInterface"), "getMaxlives_0", []), jr.JInt(16)))
+        jr.set_inherited(this, "LivesHudWidget", "updateMaxWidth", jr.mul(jr.to_i(jr.call(jr.get_field(this, "lifeInterface"), "getMaxlives_0", [])), jr.JInt(16)))
         jr.set_inherited(this, "LivesHudWidget", "updateMaxHeight", jr.JInt(16))
     this
 }

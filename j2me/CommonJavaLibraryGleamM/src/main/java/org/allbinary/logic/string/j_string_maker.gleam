@@ -40,7 +40,7 @@ fn c1_m6__appendchararray(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(this, "ensureCapacity_1", [jr.add(jr.get_field(this, "currentLength"), jr.sub(l_end, l_start))])
         {
             let l_index = jr.cell(jr.as_i(l_start))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_end) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_end) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "charArray"), jr.incr(fn() { jr.get_field(this, "currentLength") }, fn(jv) { jr.set_field(this, "currentLength", jv) }, 1, True), jr.as_c(jr.aget(l_char_array, jr.get(l_index))))
             Nil
         })

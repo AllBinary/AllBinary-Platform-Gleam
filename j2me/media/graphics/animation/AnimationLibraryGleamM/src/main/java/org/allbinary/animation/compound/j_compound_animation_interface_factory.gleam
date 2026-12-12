@@ -23,7 +23,7 @@ fn c1_m4__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_animation_interface_array = jr.call(this, "createArray_1", [l_size])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_animation_interface_array, jr.get(l_index), jr.call(jr.aget(jr.get_field(this, "basicAnimationInterfaceFactoryInterfaceArrayP"), jr.get(l_index)), "getInstance_1", [l_instance_id]))
             Nil
         })
@@ -52,7 +52,7 @@ fn c1_m8__setinitialscale(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "basicAnimationInterfaceFactoryInterfaceArrayP")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "basicAnimationInterfaceFactoryInterfaceArrayP"), jr.get(l_index)), "setInitialScale_1", [l_scale_properties])
             Nil
         })

@@ -42,7 +42,7 @@ fn c1_m8__gety2(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m9__getz2(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.as_i(jr.to_i(jr.add(jr.to_j(jr.call(this, "getZ_0", [])), jr.call(jr.get_field(this, "allbinaryLayer"), "getDepth_0", []))))
+    jr.as_i(jr.to_i(jr.add(jr.call(this, "getZ_0", []), jr.call(jr.get_field(this, "allbinaryLayer"), "getDepth_0", []))))
 }
 
 fn c1_m10__setallbinarylayer(this: jr.V, jargs: List(jr.V)) -> jr.V {

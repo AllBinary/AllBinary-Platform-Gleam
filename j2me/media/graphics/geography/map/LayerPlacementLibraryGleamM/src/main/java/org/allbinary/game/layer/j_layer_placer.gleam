@@ -23,7 +23,7 @@ fn c1_m5__processlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_layer_placement_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_layer_placement_interface, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.call(this, "process_1", [jr.get(l_layer_placement_interface)])
             Nil
@@ -45,7 +45,7 @@ fn c1_m6__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_y = jr.cell(jr.as_i(jr.JInt(0)))
         let l_z = jr.cell(jr.as_i(jr.JInt(0)))
         let l_layer_interface = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
+        jr.while_simple(fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
             jr.set(l_point, jr.call(jr.get_field(this, "enumerationUtil"), "nextElement_1", [l_enumeration]))
             jr.set(l_layer_hashtable, jr.call(l_hashtable, "get_1", [jr.get(l_point)]))
             jr.set(l_x, jr.as_i(jr.add(jr.call(jr.get(l_point), "getX_0", []), jr.call(l_relative_point, "getX_0", []))))

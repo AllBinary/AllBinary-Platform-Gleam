@@ -195,7 +195,7 @@ fn c1_m15__processmotioninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 }
                     False -> Nil
                 }
-                jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.get_field(this, "DOUBLE_CLICK_DELAY"))
+                jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.as_i(jr.get_field(this, "DOUBLE_CLICK_DELAY")))
                 jr.call(jr.get_field(this, "doubleClickTimeHelper"), "setStartTimeTNT_0", [])
                 Nil
             }
@@ -206,7 +206,7 @@ fn c1_m15__processmotioninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> case jr.truth(jr.eq(l_motion_gesture_input, jr.get_field(l_touch_motion_gesture_factory, "PRESSED"))) {
             True -> {
-            jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.JInt(0))
+            jr.set_field(jr.get_field(this, "doubleClickTimeHelper"), "delay", jr.as_i(jr.JInt(0)))
             jr.set_field(this, "hasPressed", jr.JBool(True))
             Nil
         }

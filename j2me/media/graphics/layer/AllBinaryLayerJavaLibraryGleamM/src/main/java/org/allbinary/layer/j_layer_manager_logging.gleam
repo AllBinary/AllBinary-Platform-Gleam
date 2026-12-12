@@ -104,7 +104,7 @@ fn c1_m18__log(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_all_binary_layer = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_all_binary_layer, jr.call(l_layer_manager, "getLayerAt_1", [jr.get(l_index)]))
             jr.call(jr.call(jr.get_field(this, "stringBuilder"), "append_1", [jr.call(jr.get(l_all_binary_layer), "getName_0", [])]), "append_1", [jr.get_field(l_common_seps, "COMMA")])
             Nil

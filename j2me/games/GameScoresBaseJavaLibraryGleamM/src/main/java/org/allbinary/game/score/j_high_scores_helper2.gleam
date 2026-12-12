@@ -49,7 +49,7 @@ fn c1_m6__selecthighscores(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(jr.get_field(this, "circularIndexUtil"), "next_0", [])
             let l_high_scores = jr.cell(jr.aget(jr.get_inherited(this, "HighScoresHelper2", "highScoresArrayP"), jr.call(jr.get_field(this, "circularIndexUtil"), "getIndex_0", [])))
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.while_loop("", fn() { case jr.truth(jr.lt(jr.call(jr.get(l_high_scores), "getTotal_0", []), jr.JInt(1))) { True -> jr.lt(jr.get(l_index), jr.alen(jr.get_inherited(this, "HighScoresHelper2", "highScoresArrayP"))) False -> jr.JBool(False) } }, fn() {
+            jr.while_simple(fn() { case jr.truth(jr.lt(jr.call(jr.get(l_high_scores), "getTotal_0", []), jr.JInt(1))) { True -> jr.lt(jr.get(l_index), jr.alen(jr.get_inherited(this, "HighScoresHelper2", "highScoresArrayP"))) False -> jr.JBool(False) } }, fn() {
             jr.set(l_high_scores, jr.aget(jr.get_inherited(this, "HighScoresHelper2", "highScoresArrayP"), jr.call(jr.get_field(this, "circularIndexUtil"), "next_0", [])))
             jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
             Nil

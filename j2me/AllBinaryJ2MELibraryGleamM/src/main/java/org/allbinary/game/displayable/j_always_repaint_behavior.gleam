@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class AlwaysRepaintBehavior
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "NAME", jr.JStr("AlwaysRepaintBehavior"))
+    jr.set_field(this, "NAME_AlwaysRepaintBehavior", jr.JStr("AlwaysRepaintBehavior"))
     jr.JNull
 }
 
@@ -32,7 +32,7 @@ fn c1_m4__repaint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             Nil
         }
             False -> {
-            let l_thread = jr.new("Thread", [jr.new("RepaintRunnable", [l_canvas]), jr.get_field(this, "NAME")])
+            let l_thread = jr.new("Thread", [jr.new("RepaintRunnable", [l_canvas]), jr.get_field(this, "NAME_AlwaysRepaintBehavior")])
             jr.call(l_thread, "start_0", [])
             Nil
         }
@@ -58,7 +58,7 @@ fn c1_class() -> jr.Class {
         "RepaintBehavior",
         [],
         False,
-        [#("NAME", jr.JNull)],
+        [#("NAME_AlwaysRepaintBehavior", jr.JNull)],
         [#("instanceC", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 

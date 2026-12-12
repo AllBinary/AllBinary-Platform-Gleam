@@ -34,7 +34,7 @@ fn c1_m4__nextelement(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m5__getasarray(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_enumeration] = jargs
         let l_basic_array_list = jr.new("BasicArrayListD", [])
-        jr.while_loop("", fn() { jr.call(this, "hasMoreElements_1", [l_enumeration]) }, fn() {
+        jr.while_simple(fn() { jr.call(this, "hasMoreElements_1", [l_enumeration]) }, fn() {
             jr.call(l_basic_array_list, "add_1", [jr.call(this, "nextElement_1", [l_enumeration])])
             Nil
         })

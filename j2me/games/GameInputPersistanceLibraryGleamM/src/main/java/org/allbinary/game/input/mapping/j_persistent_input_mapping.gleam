@@ -97,10 +97,10 @@ fn c1_m17__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_game_action_input = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_hashtable, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
             jr.set(l_enumeration, jr.call(jr.get(l_hashtable), "keys_0", []))
-            jr.while_loop("", fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [jr.get(l_enumeration)]) }, fn() {
+            jr.while_simple(fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [jr.get(l_enumeration)]) }, fn() {
                 jr.set(l_mapped_to_input, jr.call(jr.get_field(this, "enumerationUtil"), "nextElement_1", [jr.get(l_enumeration)]))
                 jr.set(l_game_action_input, jr.call(jr.get(l_hashtable), "get_1", [jr.get(l_mapped_to_input)]))
                 jr.incr(fn() { jr.get(l_total_mapped_to) }, fn(jv) { jr.set(l_total_mapped_to, jv) }, 1, True)

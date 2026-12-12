@@ -56,7 +56,7 @@ fn c1_m10__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         let l_vector_index = jr.cell(jr.as_i(jr.JInt(0)))
         let l_high_score = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { case jr.truth(jr.lt(jr.get(l_vector_index), l_size)) { True -> jr.lt(jr.mul(l_char_height, jr.get(l_index)), jr.sub(l_height, jr.mul(l_char_height, jr.JInt(2)))) False -> jr.JBool(False) } }, fn() {
+        jr.while_simple(fn() { case jr.truth(jr.lt(jr.get(l_vector_index), l_size)) { True -> jr.lt(jr.mul(l_char_height, jr.get(l_index)), jr.sub(l_height, jr.mul(l_char_height, jr.JInt(2)))) False -> jr.JBool(False) } }, fn() {
             jr.set(l_high_score, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_vector_index)))
             let l_next_score_width = jr.as_i(jr.call(jr.call(l_graphics, "getFont_0", []), "stringWidth_1", [jr.call(jr.get(l_high_score), "getScoreString_0", [])]))
             case jr.truth(jr.gt(l_next_score_width, jr.get(l_largest_second_column_width))) {
@@ -70,7 +70,7 @@ fn c1_m10__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             Nil
         })
         jr.set(l_vector_index, jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { case jr.truth(jr.lt(jr.get(l_vector_index), l_size)) { True -> jr.lt(jr.mul(l_char_height, jr.get(l_index)), jr.sub(l_height, jr.mul(l_char_height, jr.JInt(2)))) False -> jr.JBool(False) } }, fn() {
+        jr.while_simple(fn() { case jr.truth(jr.lt(jr.get(l_vector_index), l_size)) { True -> jr.lt(jr.mul(l_char_height, jr.get(l_index)), jr.sub(l_height, jr.mul(l_char_height, jr.JInt(2)))) False -> jr.JBool(False) } }, fn() {
             jr.set(l_high_score, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_vector_index)))
             jr.call(l_graphics, "drawString_4", [jr.call(jr.get(l_high_score), "getName_0", []), jr.JInt(10), jr.mul(l_char_height, jr.get(l_index)), jr.get_field(this, "anchor")])
             jr.call(l_graphics, "drawString_4", [jr.call(jr.get(l_high_score), "getScoreString_0", []), jr.sub(jr.sub(l_width, jr.JInt(10)), jr.get(l_largest_second_column_width)), jr.mul(l_char_height, jr.get(l_index)), jr.get_field(this, "anchor")])
