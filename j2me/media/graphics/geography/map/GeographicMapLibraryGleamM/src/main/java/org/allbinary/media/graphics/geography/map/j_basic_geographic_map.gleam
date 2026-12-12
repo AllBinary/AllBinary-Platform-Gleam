@@ -123,7 +123,7 @@ fn c1_m9__isoffourdirections(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.JInt(4)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.JInt(4)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(l_new_geographic_map_cell_position, jr.call(this, "getCellPositionNoThrow_2", [jr.get(l_index), l_old_geographic_map_cell_position]))) {
                 True -> {
                 jr.ret(jr.JBool(True))
@@ -212,10 +212,10 @@ fn c1_m13__getcellpositionatnothrow(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_i__row_max = jr.as_i(jr.add(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.div(l_y2, jr.call(l_all_binary_tiled_layer, "getCellWidth_0", []))]), jr.JInt(1)))
         {
             let l_column_index = jr.cell(jr.as_i(l_i__column_min))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_column_index), l_i__column_max) }, fn() { jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_column_index), l_i__column_max) }, fn() { jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row_index = jr.cell(jr.as_i(l_i__row_min))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row_index), l_i__row_max) }, fn() { jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_row_index), l_i__row_max) }, fn() { jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(case jr.truth(jr.gt(jr.call(l_all_binary_tiled_layer, "getColumns_0", []), jr.get(l_column_index))) { True -> jr.gt(jr.call(l_all_binary_tiled_layer, "getRows_0", []), jr.get(l_row_index)) False -> jr.JBool(False) }) {
                     True -> {
                     jr.call(l_geographic_map_cell_position_list, "add_1", [jr.call(jr.get_field(this, "geographicMapCellPositionFactory"), "getAt_2", [jr.get(l_column_index), jr.get(l_row_index)])])
@@ -243,10 +243,10 @@ fn c1_m14__getcellpositionsat(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_y_portion = jr.as_i(jr.div(jr.call(l_layer, "getYP_0", []), jr.sub(l_size, jr.JInt(1))))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 let l_x = jr.as_i(jr.mul(l_x_portion, jr.get(l_index)))
                 let l_y = jr.as_i(jr.mul(l_y_portion, jr.get(l_index)))
                 jr.aset(jr.aget(l_cell_position_array, jr.get(l_index)), jr.get(l_index2), jr.call(this, "getCellPositionAtXY_2", [l_x, l_y]))

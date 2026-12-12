@@ -63,7 +63,7 @@ fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_ids_with_type_list = jr.cell(jr.JNull)
         let l_key = jr.cell(jr.JNull)
         let l_basic_platorm_geographic_map_cell_type = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
+        jr.while_simple(fn() { jr.call(jr.get_field(this, "enumerationUtil"), "hasMoreElements_1", [l_enumeration]) }, fn() {
             jr.set(l_key, jr.call(jr.get_field(this, "enumerationUtil"), "nextElement_1", [l_enumeration]))
             jr.call(jr.get_inherited(this, "BasicPlatormGeographicMapCellTypeFactory", "logUtil"), "putF_3", [jr.get(l_key), this, jr.get_field(l_common_strings, "INIT")])
             jr.set(l_ids_with_type_list, jr.call(l_tile_type_to_tile_ids_map, "get_1", [jr.get(l_key)]))

@@ -145,7 +145,7 @@ fn c1_m15__attemptbuild(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_geographic_map_cell_type = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.call(l_list, "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_geographic_map_cell_type, jr.call(l_geographic_map_interface, "getCellTypeAt_1", [jr.call(l_list, "get_1", [jr.get(l_index)])]))
             case jr.truth(jr.call(l_race_track_geographic_map_cell_type_factory, "isPath_1", [jr.get(l_geographic_map_cell_type)])) {
                 True -> {
@@ -269,7 +269,7 @@ fn c1_class() -> jr.Class {
             jr.Method("processStickyGameSpecific_5", ["CollidableDestroyableDamageableLayer", "RTSPlayerLayerInterface", "AllBinaryLayerManager", "ABCustomItem", "int"], False, c1_m14__processstickygamespecific), 
             jr.Method("attemptBuild_4", ["RTSPlayerLayerInterface", "AllBinaryLayerManager", "RTSLayer", "int"], False, c1_m15__attemptbuild), 
             jr.Method("addWayPoint_1", ["WaypointLayer"], False, c1_m16__addwaypoint), 
-            jr.Method("jinit_2", ["GroupArr", "boolean"], False, c1_jinit10)],
+            jr.Method("jinit_2", ["GameGroupArr", "boolean"], False, c1_jinit10)],
         c1_jfields,
         c1_jclinit,
     )

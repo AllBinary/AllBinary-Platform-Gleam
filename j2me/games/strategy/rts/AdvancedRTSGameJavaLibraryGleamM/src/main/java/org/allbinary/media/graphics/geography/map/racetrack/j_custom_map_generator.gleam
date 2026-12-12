@@ -22,10 +22,10 @@ fn c1_m5__copymapintocustommap(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_start_index2 = jr.as_i(jr.sub(jr.alen(jr.aget(l_map_array, jr.JInt(0))), jr.JInt(1)))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(l_map_array), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             {
                 let l_index2 = jr.cell(jr.as_i(l_start_index2))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
                 jr.aset(jr.aget(jr.get_field(this, "customMapArray"), jr.get(l_index)), jr.get(l_index2), jr.call(this, "getCustomType_3", [jr.get(l_index2), jr.get(l_index), jr.aget(jr.aget(l_map_array, jr.get(l_index)), jr.get(l_index2))]))
                 Nil
             })

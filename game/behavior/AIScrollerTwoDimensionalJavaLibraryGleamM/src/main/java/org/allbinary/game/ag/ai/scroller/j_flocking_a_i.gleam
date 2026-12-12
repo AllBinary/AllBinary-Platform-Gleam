@@ -62,22 +62,22 @@ fn c1_m3__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 jr.set(l_owner_layer_interface, jr.call_inherited(this, "FlockingAI", "getOwnerLayerInterface_0", []))
                 case jr.truth(jr.lt(jr.call(jr.get(l_far_allbinary_layer), "getXP_0", []), jr.call(jr.get(l_owner_layer_interface), "getXP_0", []))) {
                     True -> {
-                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("Canvas", "LEFT")])
+                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("MidpCanvas", "LEFT")])
                     Nil
                 }
                     False -> case jr.truth(jr.gt(jr.call(jr.get(l_far_allbinary_layer), "getXP_0", []), jr.call(jr.get(l_owner_layer_interface), "getXP_0", []))) {
                     True -> {
-                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("Canvas", "RIGHT")])
+                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("MidpCanvas", "RIGHT")])
                     Nil
                 }
                     False -> case jr.truth(jr.gt(jr.call(jr.get(l_far_allbinary_layer), "getYP_0", []), jr.call(jr.get(l_owner_layer_interface), "getYP_0", []))) {
                     True -> {
-                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("Canvas", "UP")])
+                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("MidpCanvas", "UP")])
                     Nil
                 }
                     False -> case jr.truth(jr.lt(jr.call(jr.get(l_far_allbinary_layer), "getYP_0", []), jr.call(jr.get(l_owner_layer_interface), "getYP_0", []))) {
                     True -> {
-                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("Canvas", "DOWN")])
+                    jr.call_inherited(this, "FlockingAI", "processKeyAI_1", [jr.get_static("MidpCanvas", "DOWN")])
                     Nil
                 }
                     False -> Nil

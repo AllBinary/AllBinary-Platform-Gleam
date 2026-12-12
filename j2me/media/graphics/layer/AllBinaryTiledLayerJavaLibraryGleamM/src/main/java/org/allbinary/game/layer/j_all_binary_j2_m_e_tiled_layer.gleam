@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class AllBinaryJ2METiledLayer
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "font2", jr.call_static("Font", "getFont_3", [jr.get_static("Font", "FACE_SYSTEM"), jr.get_static("Font", "STYLE_PLAIN"), jr.JInt(4)]))
+    jr.set_field(this, "font2", jr.call_static("MidpFont", "getFont_3", [jr.get_static("MidpFont", "FACE_SYSTEM"), jr.get_static("MidpFont", "STYLE_PLAIN"), jr.JInt(4)]))
     jr.JNull
 }
 
@@ -42,7 +42,7 @@ fn c1_m6__paintdebug(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_maker = jr.new("StringMaker", [])
         {
             let l_row_index = jr.cell(jr.as_i(l_first_row))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_row_index), l_total_rows) }, fn() { jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True) jr.compound(fn() { jr.get(l_y) }, fn(jv) { jr.add(jv, l_tile_height) }, fn(jv) { jr.set(l_y, jv) }) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_row_index), l_total_rows) }, fn() { jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True) jr.compound(fn() { jr.get(l_y) }, fn(jv) { jr.add(jv, l_tile_height) }, fn(jv) { jr.set(l_y, jv) }) Nil }, fn() {
             jr.set(l_x, jr.as_i(l_x0))
             {
                 let l_column_index = jr.cell(jr.as_i(l_first_column))

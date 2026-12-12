@@ -52,7 +52,7 @@ fn c1_m10__write(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_license_server_crypted = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_number_of_license_servers) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_number_of_license_servers) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_license_server_crypted, jr.call(l_ts_util, "getByteArray_1", [jr.call(jr.new("WeakCrypt", [jr.JInt(3)]), "encrypt_1", [jr.call(l_init_data, "getServer_1", [jr.get(l_index)])])]))
                 jr.call(l_data_output_stream, "writeUTF_1", [jr.call_static("DatabaseEncoder", "encode_1", [jr.get(l_license_server_crypted)])])
                 Nil
@@ -101,7 +101,7 @@ fn c1_m12__readagain(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 let l_license_server_decoded = jr.cell(jr.JNull)
                 {
                     let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_number_of_license_servers) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_index), l_number_of_license_servers) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                     jr.set(l_decoded_byte_array, jr.call_static("DatabaseEncoder", "decode_1", [jr.call(l_i_data, "readUTF_0", [])]))
                     jr.set(l_license_server_decoded, jr.new("String", [jr.get(l_decoded_byte_array)]))
                     jr.call(l_init_info, "setServer_2", [jr.call(jr.new("WeakCrypt", [jr.JInt(3)]), "decrypt_1", [jr.get(l_license_server_decoded)]), jr.get(l_index)])

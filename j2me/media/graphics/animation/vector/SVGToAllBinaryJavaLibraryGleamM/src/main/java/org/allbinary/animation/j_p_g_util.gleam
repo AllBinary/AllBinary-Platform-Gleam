@@ -36,7 +36,7 @@ fn c1_m3__flattencubicbezier(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_steps = jr.as_i(jr.JInt(10))
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(1)))
-            jr.for_loop("", fn() { jr.le(jr.get(l_i), l_steps) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.le(jr.get(l_i), l_steps) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             let l_t = jr.as_i(jr.call(l_fixed_point, "div_2", [jr.call(l_fixed_point, "toFixed_1", [jr.to_d(jr.get(l_i))]), jr.call(l_fixed_point, "toFixed_1", [l_steps])]))
             let l_mt = jr.as_i(jr.sub(jr.get_field(l_fixed_point, "ONE"), l_t))
             let l_mt3 = jr.as_i(jr.call(l_fixed_point, "mul_2", [jr.call(l_fixed_point, "mul_2", [l_mt, l_mt]), l_mt]))

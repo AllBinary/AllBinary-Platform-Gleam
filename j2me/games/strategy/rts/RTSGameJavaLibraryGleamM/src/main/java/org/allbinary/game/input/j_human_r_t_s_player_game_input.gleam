@@ -129,7 +129,7 @@ fn c1_m20__makeselection(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_rts_layer = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_rts_layer_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_rts_layer, jr.call(l_rts_layer_list, "get_1", [jr.get(l_index)]))
             jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
             let l_view_position = jr.call(jr.get(l_rts_layer), "getViewPosition_0", [])
@@ -139,7 +139,7 @@ fn c1_m20__makeselection(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(l_string_buffer, "append_1", [jr.get_field(this, "AT")])
             jr.call(l_string_buffer, "appendint_1", [jr.add(jr.call(l_view_position, "getX_0", []), jr.call(jr.get(l_rts_layer), "getHalfWidth_0", []))])
             jr.call(l_string_buffer, "append_1", [jr.get_field(this, "SPACE")])
-            jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.add(jr.call(l_view_position, "getY_0", []), jr.call(jr.get(l_rts_layer), "getHalfHeight_0", [])))])
+            jr.call(l_string_buffer, "appendint_1", [jr.add(jr.call(l_view_position, "getY_0", []), jr.call(jr.get(l_rts_layer), "getHalfHeight_0", []))])
             jr.call(jr.get_inherited(this, "HumanRTSPlayerGameInput", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.get_field(this, "METHOD")])
             case jr.truth(jr.call(jr.get_field(this, "rectangleCollisionUtil"), "isInside_6", [jr.get(l_rect_x1), jr.get(l_rect_y1), jr.get(l_rect_x2), jr.get(l_rect_y2), jr.add(jr.call(l_view_position, "getX_0", []), jr.call(jr.get(l_rts_layer), "getHalfWidth_0", [])), jr.add(jr.call(l_view_position, "getY_0", []), jr.call(jr.get(l_rts_layer), "getHalfHeight_0", []))])) {
                 True -> {
@@ -178,7 +178,7 @@ fn c1_m21__processselectionboxmotioninput(this: jr.V, jargs: List(jr.V)) -> jr.V
     let assert [l_layer_manager] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.call_inherited(this, "HumanRTSPlayerGameInput", "getMotionGestureInputList_0", []), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_motion_gesture_event = jr.call(jr.call_inherited(this, "HumanRTSPlayerGameInput", "getMotionGestureInputList_0", []), "get_1", [jr.get(l_index)])
             let l_motion_gesture_input = jr.call(l_motion_gesture_event, "getMotionGesture_0", [])
             let l_point = jr.call(l_motion_gesture_event, "getCurrentPoint_0", [])

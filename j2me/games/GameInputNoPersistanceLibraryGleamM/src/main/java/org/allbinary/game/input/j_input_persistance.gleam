@@ -25,7 +25,7 @@ fn c1_m3__loadall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         let l_small_integer_singleton_factory = jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", [])
         let l_id = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
+        jr.while_simple(fn() { jr.call(l_record_enum, "hasNextElement_0", []) }, fn() {
             jr.set(l_id, jr.as_i(jr.call(l_record_enum, "nextRecordId_0", [])))
             jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
             jr.call(jr.get_inherited(this, "InputPersistance", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(l_string_buffer, "append_1", [jr.get_field(jr.get_inherited(this, "InputPersistance", "persistanceStrings"), "LOADING_ID")]), "appendint_1", [jr.get(l_id)]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "InputPersistance", "persistanceStrings"), "LOAD_ALL")])
@@ -49,12 +49,12 @@ fn c1_m4__save(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_input_object_array))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_game_action_input, jr.aget(l_input_object_array, jr.get(l_index)))
             jr.set(l_list, jr.call(l_hashtable, "get_1", [jr.aget(l_input_object_array, jr.get(l_index))]))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), jr.call(jr.get(l_list), "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), jr.call(jr.get(l_list), "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.set(l_input, jr.call(jr.get(l_list), "get_1", [jr.get(l_index2)]))
                 Nil
             })

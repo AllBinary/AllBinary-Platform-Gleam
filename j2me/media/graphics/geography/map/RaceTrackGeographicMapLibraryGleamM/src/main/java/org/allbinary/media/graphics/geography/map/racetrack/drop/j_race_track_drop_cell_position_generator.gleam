@@ -57,7 +57,7 @@ fn c1_m9__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_ahead = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(l_last_index))
-            jr.for_loop("", fn() { jr.gt(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.gt(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_geographic_map_cell_position, jr.call(l_tracked_list, "get_1", [jr.get(l_index)]))
             jr.set(l_total, jr.as_i(jr.JInt(0)))
             jr.set(l_ahead, jr.as_i(jr.get(l_index)))
@@ -88,7 +88,7 @@ fn c1_m9__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(this, "drop_2", [l_all_binary_game_layer_manager, jr.get(l_index)])
             Nil
         })

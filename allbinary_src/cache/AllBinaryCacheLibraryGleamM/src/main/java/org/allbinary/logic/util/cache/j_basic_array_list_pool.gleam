@@ -43,7 +43,7 @@ fn c1_m4__addall(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_used_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.call(l_used_list, "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_any_type = jr.aget(jr.get_field(l_used_list, "objectArray"), jr.get(l_index))
             jr.call_inherited(this, "BasicArrayListPool", "add_1", [l_any_type])
             Nil
@@ -58,7 +58,7 @@ fn c1_m5__releaseusedbacktopool(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_used_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.call(l_used_list, "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_list = jr.aget(jr.get_field(l_used_list, "objectArray"), jr.get(l_index))
             case jr.truth(jr.eq(jr.call(l_list, "size_0", []), jr.JInt(0))) {
                 True -> {

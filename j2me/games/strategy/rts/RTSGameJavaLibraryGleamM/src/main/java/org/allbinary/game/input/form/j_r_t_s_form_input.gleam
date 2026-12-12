@@ -182,7 +182,7 @@ fn c1_jinit10(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "newUnconstructedRTSLayerInterfaceArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_field(this, "newUnconstructedRTSLayerInterfaceArray"), jr.get(l_index), jr.call_static("CollidableDestroyableDamageableLayer", "getNullInstance_0", []))
             Nil
         })
@@ -228,7 +228,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getSelectedStickyItemIndex_0", [], False, c1_m26__getselectedstickyitemindex), 
             jr.Method("setSelectedStickyItemIndex_1", ["int"], False, c1_m27__setselectedstickyitemindex), 
             jr.Method("getHashtable_0", [], False, c1_m28__gethashtable), 
-            jr.Method("jinit_1", ["GroupArr"], False, c1_jinit10)],
+            jr.Method("jinit_1", ["GameGroupArr"], False, c1_jinit10)],
         c1_jfields,
         c1_jclinit,
     )

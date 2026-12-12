@@ -37,7 +37,7 @@ fn c1_m6__print(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_data))
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_size) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), l_size) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             jr.call(l_string_builder, "appendint_1", [jr.aget(l_data, jr.get(l_i))])
             jr.call(l_string_builder, "append_1", [jr.get_field(l_common_seps, "SPACE")])
             Nil

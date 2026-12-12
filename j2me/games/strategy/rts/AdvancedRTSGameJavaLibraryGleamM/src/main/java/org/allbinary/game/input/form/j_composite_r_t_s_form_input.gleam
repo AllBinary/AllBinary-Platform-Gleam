@@ -24,7 +24,7 @@ fn c1_m5__setallbinarygamelayermanager(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "rtsFormInputArray")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "rtsFormInputArray"), jr.get(l_index)), "setAllBinaryGameLayerManager_1", [l_all_binary_game_layer_manager])
             Nil
         })
@@ -63,7 +63,7 @@ fn c1_m7__processgamespecific(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_associated_rts_layer, l_rts_player_layer_interface, l_layer_manager, l_item, l_index] = jargs
     let l_index = jr.as_i(l_index)
         let l_common_strings = jr.call_static("CommonStrings", "getInstance_0", [])
-        jr.call(jr.get_inherited(this, "CompositeRTSFormInput", "logUtil"), "putF_3", [jr.concat(jr.concat(jr.add(jr.get_field(jr.call_static("CommonLabels", "getInstance_0", []), "INDEX_LABEL"), l_index), jr.JStr(" > ")), jr.aget(jr.get_field(this, "itemIndex"), jr.JInt(0))), this, jr.get_field(l_common_strings, "PROCESS")])
+        jr.call(jr.get_inherited(this, "CompositeRTSFormInput", "logUtil"), "putF_3", [jr.concat(jr.concat(jr.concat(jr.get_field(jr.call_static("CommonLabels", "getInstance_0", []), "INDEX_LABEL"), l_index), jr.JStr(" > ")), jr.aget(jr.get_field(this, "itemIndex"), jr.JInt(0))), this, jr.get_field(l_common_strings, "PROCESS")])
         case jr.truth(case jr.truth(jr.call(this, "isStickyItemSelected_0", [])) { True -> jr.eq(l_associated_rts_layer, jr.call_static("CollidableDestroyableDamageableLayer", "getNullInstance_0", [])) False -> jr.JBool(False) }) {
             True -> {
             case jr.truth(jr.le(jr.call(this, "getSelectedStickyItemIndex_0", []), jr.aget(jr.get_field(this, "itemIndex"), jr.JInt(0)))) {
@@ -154,7 +154,7 @@ fn c1_class() -> jr.Class {
             jr.Method("setStickyItemSelected_1", ["boolean"], False, c1_m12__setstickyitemselected), 
             jr.Method("getSelectedStickyItem_0", [], False, c1_m13__getselectedstickyitem), 
             jr.Method("setSelectedStickyItem_1", ["ABCustomItem"], False, c1_m14__setselectedstickyitem), 
-            jr.Method("jinit_3", ["GroupArr", "boolean", "intArr"], False, c1_jinit4)],
+            jr.Method("jinit_3", ["GameGroupArr", "boolean", "intArr"], False, c1_jinit4)],
         c1_jfields,
         c1_jclinit,
     )

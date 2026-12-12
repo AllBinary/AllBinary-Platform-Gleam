@@ -42,10 +42,10 @@ fn c1_m7__setallbinarygamelayermanager(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m8__releasecachedpaths(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_column_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "paths"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             {
                 let l_row_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "paths"))))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 let l_paths_list = jr.aget(jr.aget(jr.get_field(this, "paths"), jr.get(l_column_index)), jr.get(l_row_index))
                 case jr.truth(jr.ne(l_paths_list, jr.call(jr.get_field(this, "basicArrayListUtil"), "getImmutableInstance_0", []))) {
                     True -> {
@@ -183,10 +183,10 @@ fn c1_m14__onbuildingevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m15__clearpaths(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_column_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "paths"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             {
                 let l_row_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "paths"))))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 jr.aset(jr.aget(jr.get_field(this, "paths"), jr.get(l_column_index)), jr.get(l_row_index), jr.call(jr.get_field(this, "basicArrayListUtil"), "getImmutableInstance_0", []))
                 Nil
             })

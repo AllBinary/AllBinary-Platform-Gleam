@@ -201,12 +201,12 @@ fn c1_m30__generatemoveoutofbuildareapaths(this: jr.V, jargs: List(jr.V)) -> jr.
         let l_list = jr.cell(jr.JNull)
         {
             let l_index2 = jr.cell(jr.as_i(jr.sub(jr.call(l_occupy_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
             jr.set(l_paths_list, jr.new("BasicArrayListD", []))
             jr.set(l_occupy_geographic_map_cell_position, jr.call(l_occupy_list, "get_1", [jr.get(l_index2)]))
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_surround_list, "size_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.set(l_surround_geographic_map_cell_position, jr.call(l_surround_list, "get_1", [jr.get(l_index)]))
                 case jr.truth(jr.ne(jr.call(l_geographic_map_direction_util, "getEightDirectionFromCellPositionToAdjacentCellPosition_2", [jr.get(l_surround_geographic_map_cell_position), jr.get(l_occupy_geographic_map_cell_position)]), l__n_o___d_i_r_e_c_t_i_o_n)) {
                     True -> {
@@ -449,7 +449,7 @@ fn c1_class() -> jr.Class {
             jr.Method("getStaticType_0", [], True, c1_m43__getstatictype), 
             jr.Method("getRotationAnimationInterface_0", [], False, c1_m44__getrotationanimationinterface), 
             jr.Method("setFrame_1", ["int"], False, c1_m45__setframe), 
-            jr.Method("jinit_17", ["RemoteInfo", "BuildingPropertiesFactory", "AdvancedRTSProperties", "GroupArr", "String", "String", "Health", "RTSFormInput", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "Rectangle", "int", "int"], False, c1_jinit11)],
+            jr.Method("jinit_17", ["RemoteInfo", "BuildingPropertiesFactory", "AdvancedRTSProperties", "GameGroupArr", "String", "String", "Health", "RTSFormInput", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "GameRectangle", "int", "int"], False, c1_jinit11)],
         c1_jfields,
         c1_jclinit,
     )

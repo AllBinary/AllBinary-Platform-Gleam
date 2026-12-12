@@ -22,10 +22,10 @@ fn c1_m1__visit(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.as_i(jr.sub(jr.alen(jr.aget(l_map_data, jr.JInt(0))), jr.JInt(7)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.compound(fn() { jr.get(l_index2) }, fn(jv) { jr.add(jv, jr.JInt(7)) }, fn(jv) { jr.set(l_index2, jv) }) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.compound(fn() { jr.get(l_index2) }, fn(jv) { jr.add(jv, jr.JInt(7)) }, fn(jv) { jr.set(l_index2, jv) }) Nil }, fn() {
                 jr.aset(jr.aget(l_map_data, jr.get(l_index)), jr.get(l_index2), jr.JInt(1))
                 jr.aset(jr.aget(l_map_data, jr.get(l_index)), jr.add(jr.get(l_index2), jr.JInt(1)), jr.JInt(17))
                 jr.aset(jr.aget(l_map_data, jr.get(l_index)), jr.add(jr.get(l_index2), jr.JInt(2)), jr.JInt(33))

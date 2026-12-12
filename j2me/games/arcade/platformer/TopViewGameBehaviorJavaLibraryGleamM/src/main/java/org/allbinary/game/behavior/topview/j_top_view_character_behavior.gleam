@@ -37,7 +37,7 @@ fn c1_m3__hassolidblock(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_basic_top_view_geographic_map_cell_type_factory = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_basic_top_view_geographic_map_cell_type_factory, jr.call(jr.aget(l_geographic_map_interface_array, jr.get(l_index)), "getGeographicMapCellTypeFactory_0", []))
             case jr.truth(jr.call(jr.get_field(jr.get(l_basic_top_view_geographic_map_cell_type_factory), "BLOCK_CELL_TYPE"), "isType_1", [jr.aget(l_geographic_map_cell_type_array, jr.get(l_index))])) {
                 True -> {

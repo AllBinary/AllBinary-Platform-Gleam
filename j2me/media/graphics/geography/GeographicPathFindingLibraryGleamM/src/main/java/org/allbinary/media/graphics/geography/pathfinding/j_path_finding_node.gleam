@@ -35,7 +35,7 @@ fn c1_m6__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_string_buffer, "append_1", [jr.JStr(" Path: ")])
         jr.call(l_string_buffer, "append_1", [jr.call(jr.get_field(this, "geographicMapCellPosition"), "toString_0", [])])
         let l_path_finding_node = jr.cell(jr.call(this, "getParentP_0", []))
-        jr.while_loop("", fn() { jr.ne(jr.get(l_path_finding_node), jr.JNull) }, fn() {
+        jr.while_simple(fn() { jr.ne(jr.get(l_path_finding_node), jr.JNull) }, fn() {
             jr.call(l_string_buffer, "append_1", [jr.call(jr.get_field(jr.get(l_path_finding_node), "geographicMapCellPosition"), "toString_0", [])])
             jr.call(l_string_buffer, "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "SPACE")])
             jr.set(l_path_finding_node, jr.call(jr.get(l_path_finding_node), "getParentP_0", []))

@@ -112,7 +112,7 @@ fn c1_m11__drop(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_geographic_map_cell_type = jr.cell(jr.JNull)
             {
                 let l_index2 = jr.cell(jr.as_i(jr.call(l_list, "size_0", [])))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 jr.set(l_geographic_map_cell_type, jr.call(jr.get_inherited(this, "RaceTrackAdjacentDropCellPositionGenerator", "raceTrackGeographicMap"), "getCellTypeAt_1", [jr.call(l_list, "get_1", [jr.get(l_index2)])]))
                 case jr.truth(jr.call(jr.get_inherited(this, "RaceTrackAdjacentDropCellPositionGenerator", "raceTrackGeographicMapCellTypeFactory"), "isPath_1", [jr.get(l_geographic_map_cell_type)])) {
                     True -> {

@@ -28,7 +28,7 @@ fn c1_m3__getpixelbuffer(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_point_count = jr.as_i(jr.call_static("PathParser", "parsePath_4", [l_svg_path, l_path_x, l_path_y, jr.alen(l_path_x)]))
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.alen(l_pixel_buffer)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.alen(l_pixel_buffer)) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_pixel_buffer, jr.get(l_i), jr.as_i(jr.JInt(jr.wrap_i(0xFFFFFFFF))))
             Nil
         })
@@ -58,7 +58,7 @@ fn c1_m4__fillpolygon(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_max_y = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_num_points) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), l_num_points) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_x, jr.get(l_i), jr.as_i(jr.call(l_fixed_point, "toInt_1", [jr.aget(l_poly_x, jr.get(l_i))])))
             jr.aset(l_y, jr.get(l_i), jr.as_i(jr.call(l_fixed_point, "toInt_1", [jr.aget(l_poly_y, jr.get(l_i))])))
             case jr.truth(jr.lt(jr.aget(l_y, jr.get(l_i)), jr.get(l_min_y))) {
@@ -96,11 +96,11 @@ fn c1_m4__fillpolygon(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_scanline_x = jr.new_array("I", 1, [l_num_points])
         {
             let l_scan_y = jr.cell(jr.as_i(jr.get(l_min_y)))
-            jr.for_loop("", fn() { jr.le(jr.get(l_scan_y), jr.get(l_max_y)) }, fn() { jr.incr(fn() { jr.get(l_scan_y) }, fn(jv) { jr.set(l_scan_y, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.le(jr.get(l_scan_y), jr.get(l_max_y)) }, fn() { jr.incr(fn() { jr.get(l_scan_y) }, fn(jv) { jr.set(l_scan_y, jv) }, 1, True) Nil }, fn() {
             let l_intersect_count = jr.cell(jr.as_i(jr.JInt(0)))
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), l_num_points) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), l_num_points) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 let l_next = jr.as_i(jr.rem(jr.add(jr.get(l_i), jr.JInt(1)), l_num_points))
                 let l_x1 = jr.as_i(jr.aget(l_x, jr.get(l_i)))
                 let l_y1 = jr.as_i(jr.aget(l_y, jr.get(l_i)))
@@ -126,10 +126,10 @@ fn c1_m4__fillpolygon(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.sub(jr.get(l_intersect_count), jr.JInt(1))) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.sub(jr.get(l_intersect_count), jr.JInt(1))) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 {
                     let l_j = jr.cell(jr.as_i(jr.add(jr.get(l_i), jr.JInt(1))))
-                    jr.for_loop("", fn() { jr.lt(jr.get(l_j), jr.get(l_intersect_count)) }, fn() { jr.incr(fn() { jr.get(l_j) }, fn(jv) { jr.set(l_j, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.lt(jr.get(l_j), jr.get(l_intersect_count)) }, fn() { jr.incr(fn() { jr.get(l_j) }, fn(jv) { jr.set(l_j, jv) }, 1, True) Nil }, fn() {
                     case jr.truth(jr.gt(jr.aget(l_scanline_x, jr.get(l_i)), jr.aget(l_scanline_x, jr.get(l_j)))) {
                         True -> {
                         let l_temp = jr.as_i(jr.aget(l_scanline_x, jr.get(l_i)))
@@ -176,7 +176,7 @@ fn c1_m4__fillpolygon(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 let l_row_offset = jr.as_i(jr.mul(jr.get(l_scan_y), l_width))
                 {
                     let l_pixel_x = jr.cell(jr.as_i(jr.get(l_start_x)))
-                    jr.for_loop("", fn() { jr.le(jr.get(l_pixel_x), jr.get(l_end_x)) }, fn() { jr.incr(fn() { jr.get(l_pixel_x) }, fn(jv) { jr.set(l_pixel_x, jv) }, 1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.le(jr.get(l_pixel_x), jr.get(l_end_x)) }, fn() { jr.incr(fn() { jr.get(l_pixel_x) }, fn(jv) { jr.set(l_pixel_x, jv) }, 1, True) Nil }, fn() {
                     jr.aset(l_buffer, jr.add(l_row_offset, jr.get(l_pixel_x)), jr.as_i(l_color_r_g_b))
                     Nil
                 })

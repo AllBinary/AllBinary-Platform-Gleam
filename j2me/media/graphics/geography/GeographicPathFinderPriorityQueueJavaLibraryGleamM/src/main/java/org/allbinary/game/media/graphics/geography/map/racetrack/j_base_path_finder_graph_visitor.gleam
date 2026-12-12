@@ -26,7 +26,7 @@ fn c1_m7__fixpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_start_path_finding_node = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_start_path_finding_node_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_start_path_finding_node, jr.call(l_start_path_finding_node_list, "get_1", [jr.get(l_index)]))
             jr.call(l_path_list, "remove_1", [jr.get_field(jr.get(l_start_path_finding_node), "geographicMapCellPosition")])
             jr.call(l_path_list, "addAt_2", [jr.JInt(0), jr.get_field(jr.get(l_start_path_finding_node), "geographicMapCellPosition")])

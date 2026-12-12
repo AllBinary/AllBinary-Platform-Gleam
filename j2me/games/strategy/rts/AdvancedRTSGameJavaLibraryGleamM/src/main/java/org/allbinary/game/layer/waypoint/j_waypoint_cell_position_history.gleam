@@ -34,7 +34,7 @@ fn c1_m6__addlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_list, l_layer_interface] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(this, "add_2", [jr.call(l_list, "get_1", [jr.get(l_index)]), l_layer_interface])
             Nil
         })
@@ -60,7 +60,7 @@ fn c1_m7__remove(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m8__removelayer(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_layer_interface] = jargs
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.ne(jr.get(l_index), jr.JInt(-1)) }, fn() {
+        jr.while_simple(fn() { jr.ne(jr.get(l_index), jr.JInt(-1)) }, fn() {
             jr.set(l_index, jr.as_i(jr.call(jr.get_field(this, "layerList"), "indexOf_1", [l_layer_interface])))
             case jr.truth(jr.ge(jr.get(l_index), jr.JInt(0))) {
                 True -> {
@@ -91,7 +91,7 @@ fn c1_m11__anycellpositionwithdrop(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             case jr.truth(jr.call(this, "isCellPositionWithDrop_1", [jr.call(l_list, "get_1", [jr.get(l_index)])])) {
                 True -> {
                 jr.ret(jr.JBool(True))

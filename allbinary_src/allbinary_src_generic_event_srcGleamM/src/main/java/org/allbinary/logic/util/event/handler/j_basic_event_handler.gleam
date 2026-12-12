@@ -24,7 +24,7 @@ fn c1_m5__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_string_buffer, "appendint_1", [jr.call(jr.get_field(this, "eventListenerInterfaceList"), "size_0", [])])
         let l_event_listener_interface = jr.cell(jr.JNull)
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.lt(jr.get(l_index), jr.call(jr.get_field(this, "eventListenerInterfaceList"), "size_0", [])) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_index), jr.call(jr.get_field(this, "eventListenerInterfaceList"), "size_0", [])) }, fn() {
             jr.try_catch(fn() {
                 jr.set(l_event_listener_interface, jr.aget(jr.get_field(jr.get_field(this, "eventListenerInterfaceList"), "objectArray"), jr.get(l_index)))
                 jr.call(l_string_buffer, "append_1", [l__l_i_s_t_e_n_e_r])
@@ -86,7 +86,7 @@ fn c1_m11__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
         let l_event_listener_interface = jr.cell(jr.JNull)
-        jr.while_loop("", fn() { jr.lt(jr.get(l_index), jr.call(jr.get_field(this, "eventListenerInterfaceList"), "size_0", [])) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_index), jr.call(jr.get_field(this, "eventListenerInterfaceList"), "size_0", [])) }, fn() {
             jr.try_catch(fn() {
                 jr.set(l_event_listener_interface, jr.aget(jr.get_field(jr.get_field(this, "eventListenerInterfaceList"), "objectArray"), jr.get(l_index)))
                 jr.call(this, "process_2", [l_event_object, jr.get(l_event_listener_interface)])

@@ -35,7 +35,7 @@ fn c1_m8__getfontbitmapgl(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 case jr.truth(case jr.truth(jr.call(l_open_g_l_capabilities, "isTextureSizeValid_1", [jr.JInt(1024)])) { True -> jr.eq(jr.get_inherited(this, "TrueTypeFontUtil", "scale"), jr.JInt(2)) False -> jr.JBool(False) }) {
                     True -> {
                     let l__f_o_n_t___a_t_l_a_s__1024 = jr.JStr("/font_1024.png")
-                    let l_image = jr.call_static("Image", "createImageFromInputStream_1", [jr.call(jr.call_static("ResourceUtil", "getInstance_0", []), "getResourceAsStream_1", [l__f_o_n_t___a_t_l_a_s__1024])])
+                    let l_image = jr.call_static("MidpImage", "createImageFromInputStream_1", [jr.call(jr.call_static("ResourceUtil", "getInstance_0", []), "getResourceAsStream_1", [l__f_o_n_t___a_t_l_a_s__1024])])
                     jr.call(l_image, "setName_1", [jr.get_field(l_canvas_strings, "FONT_ATLAS")])
                     jr.set_field(this, "fontImage", jr.call(jr.get_field(this, "preResourceImageUtil"), "encapsulate_1", [l_image]))
                     Nil
@@ -43,14 +43,14 @@ fn c1_m8__getfontbitmapgl(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     False -> case jr.truth(jr.call(l_open_g_l_capabilities, "isTextureSizeValid_1", [jr.JInt(512)])) {
                     True -> {
                     let l__f_o_n_t___a_t_l_a_s__512 = jr.JStr("/font_512.png")
-                    let l_image = jr.call_static("Image", "createImageFromInputStream_1", [jr.call(jr.call_static("ResourceUtil", "getInstance_0", []), "getResourceAsStream_1", [l__f_o_n_t___a_t_l_a_s__512])])
+                    let l_image = jr.call_static("MidpImage", "createImageFromInputStream_1", [jr.call(jr.call_static("ResourceUtil", "getInstance_0", []), "getResourceAsStream_1", [l__f_o_n_t___a_t_l_a_s__512])])
                     jr.call(l_image, "setName_1", [jr.get_field(l_canvas_strings, "FONT_ATLAS")])
                     jr.set_field(this, "fontImage", jr.call(jr.get_field(this, "preResourceImageUtil"), "encapsulate_1", [l_image]))
                     Nil
                 }
                     False -> {
                     let l__f_o_n_t___a_t_l_a_s__512 = jr.JStr("/font_512.png")
-                    let l_image = jr.call_static("Image", "createImageFromInputStream_1", [jr.call(jr.call_static("ResourceUtil", "getInstance_0", []), "getResourceAsStream_1", [l__f_o_n_t___a_t_l_a_s__512])])
+                    let l_image = jr.call_static("MidpImage", "createImageFromInputStream_1", [jr.call(jr.call_static("ResourceUtil", "getInstance_0", []), "getResourceAsStream_1", [l__f_o_n_t___a_t_l_a_s__512])])
                     jr.call(l_image, "setName_1", [jr.get_field(l_canvas_strings, "FONT_ATLAS")])
                     jr.set_field(this, "fontImage", jr.call(jr.get_field(this, "preResourceImageUtil"), "encapsulate_1", [l_image]))
                     Nil
@@ -86,7 +86,7 @@ fn c1_m9__savefontatlasasfile(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_image_data = jr.new("ImageData", [l_width, l_height, jr.JInt(32), jr.new("PaletteData", [jr.JInt(jr.wrap_i(0xFF0000)), jr.JInt(jr.wrap_i(0xFF00)), jr.JInt(jr.wrap_i(0xFF))])])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_pixels)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_pixels)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.compound(fn() { jr.aget(l_pixels, jr.get(l_index)) }, fn(jv) { jr.band(jv, jr.JInt(jr.wrap_i(0xFFFFFF))) }, fn(jv) { jr.aset(l_pixels, jr.get(l_index), jv) })
             Nil
         })
@@ -94,15 +94,15 @@ fn c1_m9__savefontatlasasfile(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         {
             let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_height) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_row), l_height) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
             jr.call(l_image_data, "setPixels_5", [jr.JInt(0), jr.get(l_row), l_width, l_pixels, jr.mul(jr.get(l_row), l_width)])
             Nil
         })
             Nil
         }
-        jr.set_field(l_image_data, "transparentPixel", jr.call(l_image_data, "getPixel_2", [jr.JInt(0), jr.JInt(0)]))
+        jr.set_field(l_image_data, "transparentPixel", jr.as_i(jr.call(l_image_data, "getPixel_2", [jr.JInt(0), jr.JInt(0)])))
         jr.set_field(l_image_loader, "data", jr.array_of("L", [l_image_data]))
-        jr.call(l_image_loader, "save_2", [jr.add(jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "PERIOD"), jr.get_field(jr.call_static("CanvasStrings", "getInstance_0", []), "FONT_ATLAS")), jr.get_static("SWT", "IMAGE_PNG")])
+        jr.call(l_image_loader, "save_2", [jr.concat(jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "PERIOD"), jr.get_field(jr.call_static("CanvasStrings", "getInstance_0", []), "FONT_ATLAS")), jr.get_static("SWT", "IMAGE_PNG")])
     jr.JNull
 }
 
@@ -115,16 +115,16 @@ fn c1_m10__getfontbitmap(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_cells_per_row5 = jr.as_i(jr.mul(jr.get_inherited(this, "TrueTypeFontUtil", "CELLS_PER_ROW"), jr.JInt(5)))
         let l_cells_per_row6 = jr.as_i(jr.mul(jr.get_inherited(this, "TrueTypeFontUtil", "CELLS_PER_ROW"), jr.JInt(6)))
         let l_cells_per_row7 = jr.as_i(jr.mul(jr.get_inherited(this, "TrueTypeFontUtil", "CELLS_PER_ROW"), jr.JInt(7)))
-        let l_image = jr.call_static("Image", "createImage_2", [jr.get_inherited(this, "TrueTypeFontUtil", "textureSize"), jr.get_inherited(this, "TrueTypeFontUtil", "textureSize")])
+        let l_image = jr.call_static("MidpImage", "createImage_2", [jr.get_inherited(this, "TrueTypeFontUtil", "textureSize"), jr.get_inherited(this, "TrueTypeFontUtil", "textureSize")])
         let l_graphics = jr.call(l_image, "getGraphics_0", [])
         jr.call(l_graphics, "setColor_1", [jr.call(l_basic_color, "intValue_0", [])])
         let l_biggest_height = jr.cell(jr.as_i(jr.JInt(0)))
-        let l_bounds = jr.new("Rectangle", [jr.call(jr.call_static("PointFactory", "getInstance_0", []), "createXY_2", [jr.JInt(0), jr.JInt(0)]), l_cell_size, l_cell_size])
+        let l_bounds = jr.new("GameRectangle", [jr.call(jr.call_static("PointFactory", "getInstance_0", []), "createXY_2", [jr.JInt(0), jr.JInt(0)]), l_cell_size, l_cell_size])
         let l_x = jr.cell(jr.as_i(jr.JInt(0)))
         let l_y = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_inherited(this, "TrueTypeFontUtil", "size")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_inherited(this, "TrueTypeFontUtil", "size")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_inherited(this, "TrueTypeFontUtil", "characterArray"), jr.JInt(0), jr.call(jr.get_inherited(this, "TrueTypeFontUtil", "pattern"), "charAt_1", [jr.get(l_index)]))
             jr.aset(jr.get_inherited(this, "TrueTypeFontUtil", "_characterWidth"), jr.get(l_index), jr.call(l_bounds, "getMaxX_0", []))
             case jr.truth(jr.gt(jr.sub(jr.call(l_bounds, "getMaxY_0", []), jr.call(jr.call(l_bounds, "getPoint_0", []), "getX_0", [])), jr.get(l_biggest_height))) {
@@ -203,7 +203,7 @@ fn c1_m11__getfontwidths(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_common_strings = jr.call_static("CommonStrings", "getInstance_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.get_inherited(this, "TrueTypeFontUtil", "size")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.get_inherited(this, "TrueTypeFontUtil", "size")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(jr.get_inherited(this, "TrueTypeFontUtil", "characterArray"), jr.JInt(0), jr.call(jr.get_inherited(this, "TrueTypeFontUtil", "pattern"), "charAt_1", [jr.get(l_index)]))
             case jr.truth(jr.eq(jr.aget(jr.get_inherited(this, "TrueTypeFontUtil", "characterArray"), jr.JInt(0)), jr.JChar(32))) {
                 True -> {

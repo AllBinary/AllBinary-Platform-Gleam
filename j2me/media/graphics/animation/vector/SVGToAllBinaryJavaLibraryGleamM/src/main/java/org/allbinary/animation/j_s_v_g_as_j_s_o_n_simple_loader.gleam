@@ -59,7 +59,7 @@ fn c1_m22__load(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(l_object_array))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_key = jr.aget(l_object_array, jr.get(l_index))
                 let l_value = jr.call(l_svg, "opt_1", [l_key])
                 case jr.truth(jr.call(jr.get_field(jr.get_field(this, "shapeTypeFactory"), "KEY_LINE"), "equals_1", [l_key])) {
@@ -103,7 +103,7 @@ fn c1_m23__addshapes(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.call(l_array, "length_0", []))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 jr.call(this, "addShape_3", [l_point_vector, jr.call(l_array, "opt_1", [jr.get(l_index)]), l_shape_type])
                 Nil
             })
@@ -156,8 +156,8 @@ fn c1_m26__addcircle(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_radius = jr.as_i(jr.call(this, "readInt_2", [l_circle, jr.get_field(this, "KEY_R")]))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.le(jr.get(l_index), jr.get_field(this, "CIRCLE_SEGMENTS")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
-            let l_angle = jr.as_d(jr.div(jr.mul(jr.mul(jr.get_static("Math", "PI"), jr.JDouble(2.0)), jr.get(l_index)), jr.get_field(this, "CIRCLE_SEGMENTS")))
+            jr.for_simple(fn() { jr.le(jr.get(l_index), jr.get_field(this, "CIRCLE_SEGMENTS")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            let l_angle = jr.as_d(jr.div(jr.mul(jr.mul(jr.get_static("Math", "PI"), jr.JDouble(2.0)), jr.to_d(jr.get(l_index))), jr.to_d(jr.get_field(this, "CIRCLE_SEGMENTS"))))
             let l_x = jr.as_i(jr.to_i(jr.call_static("Math", "round_1", [jr.add(jr.to_d(l_cx), jr.mul(jr.call_static("Math", "cos_1", [l_angle]), jr.to_d(l_radius)))])))
             let l_y = jr.as_i(jr.to_i(jr.call_static("Math", "round_1", [jr.add(jr.to_d(l_cy), jr.mul(jr.call_static("Math", "sin_1", [l_angle]), jr.to_d(l_radius)))])))
             jr.call(this, "addPoint_3", [l_point_vector, l_x, l_y])
@@ -284,7 +284,7 @@ fn c1_m34__topoints(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_points = jr.new_array("I", 2, [jr.call(l_point_vector, "size_0", []), jr.JInt(2)])
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.call(l_point_vector, "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.call(l_point_vector, "size_0", [])) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_point = jr.call(l_point_vector, "get_1", [jr.get(l_index)])
             jr.aset(l_points, jr.get(l_index), l_point)
             Nil
@@ -304,11 +304,11 @@ fn c1_m35__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_points))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_size2 = jr.as_i(jr.alen(jr.aget(l_points, jr.get(l_index))))
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 jr.call(l_string_builder, "appendint_1", [jr.to_i(jr.aget(jr.aget(l_points, jr.get(l_index)), jr.get(l_index2)))])
                 jr.call(l_string_builder, "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "COMMA")])
                 Nil

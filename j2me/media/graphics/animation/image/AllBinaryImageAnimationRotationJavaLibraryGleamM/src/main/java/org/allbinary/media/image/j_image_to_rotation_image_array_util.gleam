@@ -31,7 +31,7 @@ fn c1_m4__generate(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.aset(l_image_array, jr.JInt(0), l_image)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(1)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_total_frames) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_total_frames) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_image_array, jr.get(l_index), jr.call(l_image_rotation_util, "createRotatedImage_2", [l_image, jr.mul(jr.get(l_index), l_angle_increment)]))
             Nil
         })
@@ -57,7 +57,7 @@ fn c1_class() -> jr.Class {
         [#("instance", jr.JNull)],
         [
             jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("generate_3", ["Image", "int", "int"], False, c1_m4__generate), 
+            jr.Method("generate_3", ["MidpImage", "int", "int"], False, c1_m4__generate), 
             jr.Method("jinit_0", [], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,

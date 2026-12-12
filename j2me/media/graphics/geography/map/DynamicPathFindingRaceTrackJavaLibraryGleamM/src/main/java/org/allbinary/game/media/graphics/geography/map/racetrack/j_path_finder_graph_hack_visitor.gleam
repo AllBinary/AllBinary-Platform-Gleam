@@ -31,7 +31,7 @@ fn c1_m4__fixstart(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_tiled_layer = jr.call(jr.get_inherited(this, "PathFinderGraphHackVisitor", "geographicMapInterface"), "getAllBinaryTiledLayer_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_start_path_finding_node_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_start_path_finding_node = jr.call(l_start_path_finding_node_list, "get_1", [jr.get(l_index)])
             let l_geographic_map_cell_position = jr.get_field(l_start_path_finding_node, "geographicMapCellPosition")
             let l_column = jr.as_i(jr.call(l_geographic_map_cell_position, "getColumn_0", []))
@@ -58,7 +58,7 @@ fn c1_m5__fixend(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_tiled_layer = jr.call(jr.get_inherited(this, "PathFinderGraphHackVisitor", "geographicMapInterface"), "getAllBinaryTiledLayer_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_end_path_finding_node_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_end_path_finding_node = jr.call(l_end_path_finding_node_list, "get_1", [jr.get(l_index)])
             let l_geographic_map_cell_position = jr.get_field(l_end_path_finding_node, "geographicMapCellPosition")
             jr.call(l_graph, "addVertex_1", [l_geographic_map_cell_position])
@@ -87,7 +87,7 @@ fn c1_m6__fixoverpassedges(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l__cell_position_array = jr.call(jr.call(l_race_track_geographic_map, "getRaceTrackData_0", []), "getOverPassGeographicMapCellPositionArray_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(l__cell_position_array), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_over_pass_geographic_map_cell_position = jr.aget(l__cell_position_array, jr.get(l_index))
             jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.concat(jr.concat(jr.concat(jr.JStr("Fixing Over Pass: "), jr.call(l_over_pass_geographic_map_cell_position, "getColumn_0", [])), jr.JStr(", ")), jr.call(l_over_pass_geographic_map_cell_position, "getRow_0", [])), this, jr.JStr("fixOverPassEdges")])
             let l_under_pass_geographic_map_cell_position = jr.call(l_geographic_map_cell_position_factory, "getAt_2", [jr.call(l_over_pass_geographic_map_cell_position, "getColumn_0", []), jr.call(l_over_pass_geographic_map_cell_position, "getRow_0", [])])
@@ -109,7 +109,7 @@ fn c1_m7__fixpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_start_path_finding_node_list, l_end_path_finding_node_list, l_path_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_start_path_finding_node_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_end_path_finding_node = jr.call(l_end_path_finding_node_list, "get_1", [jr.get(l_index)])
             let l_start_path_finding_node = jr.call(l_start_path_finding_node_list, "get_1", [jr.get(l_index)])
             case jr.truth(jr.call(jr.call_static("BasicGeographicMapUtil", "getInstance_0", []), "isSameCellPosition_2", [jr.get_field(l_start_path_finding_node, "geographicMapCellPosition"), jr.get_field(l_end_path_finding_node, "geographicMapCellPosition")])) {
@@ -141,7 +141,7 @@ fn c1_m8__removeoverpassedges(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l__cell_position_array = jr.call(jr.call(l_race_track_geographic_map, "getRaceTrackData_0", []), "getOverPassGeographicMapCellPositionArray_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(l__cell_position_array), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_over_pass_geographic_map_cell_position = jr.aget(l__cell_position_array, jr.get(l_index))
             let l_under_pass_geographic_map_cell_position = jr.call(l_geographic_map_cell_position_factory, "getAt_2", [jr.call(l_over_pass_geographic_map_cell_position, "getColumn_0", []), jr.call(l_over_pass_geographic_map_cell_position, "getRow_0", [])])
             let l_index_of = jr.as_i(jr.call(l_path_list, "indexOf_1", [l_over_pass_geographic_map_cell_position]))

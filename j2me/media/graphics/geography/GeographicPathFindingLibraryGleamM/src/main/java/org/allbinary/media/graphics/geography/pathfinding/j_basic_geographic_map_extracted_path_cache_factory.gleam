@@ -29,7 +29,7 @@ fn c1_m6__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(l_max_concurrent_paths))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "maxConcurrentPaths")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "maxConcurrentPaths")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.call(jr.get_inherited(this, "BasicGeographicMapExtractedPathCacheFactory", "list"), "add_1", [jr.new("BasicArrayListS", [l_max_paths])])
                 Nil
             })

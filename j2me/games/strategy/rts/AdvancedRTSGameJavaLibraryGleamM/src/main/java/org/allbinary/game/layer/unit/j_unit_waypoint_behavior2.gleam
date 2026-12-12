@@ -438,7 +438,7 @@ fn c1_m30__processtargetlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "targetWithoutCachedPathLayerInterface", jr.call_static("CollidableDestroyableDamageableLayer", "getNullInstance_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.call_inherited(this, "UnitWaypointBehavior2", "getPossibleTargetList_0", []), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_layer_interface = jr.call(jr.call_inherited(this, "UnitWaypointBehavior2", "getPossibleTargetList_0", []), "get_1", [jr.get(l_index)])
             case jr.truth(jr.call(l_layer_interface, "isDestroyed_0", [])) {
                 True -> {
@@ -617,7 +617,7 @@ fn c1_m38__iswaypointlistemptyoronlytargets(this: jr.V, jargs: List(jr.V)) -> jr
         }
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_layer_interface = jr.call(l_list, "get_1", [jr.get(l_index)])
             case jr.truth(jr.call(l_layer_interface, "isWaypointListEmptyOrOnlyTargets_0", [])) {
                 True -> {

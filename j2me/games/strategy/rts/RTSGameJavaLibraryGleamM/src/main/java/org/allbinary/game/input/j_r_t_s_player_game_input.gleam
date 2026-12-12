@@ -48,27 +48,27 @@ fn c1_m15__ondisplaychangeevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m16__left(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.call(jr.get_field(this, "rtsPlayerLayerInterface"), "getCurrentScrollSelectionForm_0", []), "processInputKey_1", [jr.get_static("Canvas", "LEFT")])
+        jr.call(jr.call(jr.get_field(this, "rtsPlayerLayerInterface"), "getCurrentScrollSelectionForm_0", []), "processInputKey_1", [jr.get_static("MidpCanvas", "LEFT")])
     jr.JNull
 }
 
 fn c1_m17__right(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.call(jr.get_field(this, "rtsPlayerLayerInterface"), "getCurrentScrollSelectionForm_0", []), "processInputKey_1", [jr.get_static("Canvas", "RIGHT")])
+        jr.call(jr.call(jr.get_field(this, "rtsPlayerLayerInterface"), "getCurrentScrollSelectionForm_0", []), "processInputKey_1", [jr.get_static("MidpCanvas", "RIGHT")])
     jr.JNull
 }
 
 fn c1_m18__initinputprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "LEFT"), jr.new("RTSPlayerLeftGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM0"), jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "LEFT")))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "RIGHT"), jr.new("RTSPlayerRightGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_POUND"), jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "RIGHT")))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1"), jr.new("RTSPlayerFireGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM3"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1")))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM3"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1")))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "LEFT"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1")))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "RIGHT"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1")))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM0"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1")))
-        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_POUND"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1")))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "LEFT"), jr.new("RTSPlayerLeftGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM0"), jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "LEFT")))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "RIGHT"), jr.new("RTSPlayerRightGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_POUND"), jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "RIGHT")))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1"), jr.new("RTSPlayerFireGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM3"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1")))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM3"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1")))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "LEFT"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1")))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "RIGHT"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1")))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM0"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1")))
+        jr.aset(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_POUND"), jr.aget(jr.get_field(this, "removeInputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1")))
         jr.call_static("GameInputProcessorUtil", "init_1", [jr.get_field(this, "inputProcessorArray")])
         jr.call_static("GameInputProcessorUtil", "init_1", [jr.get_field(this, "removeInputProcessorArray")])
     jr.JNull
@@ -82,7 +82,7 @@ fn c1_m19__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_key = jr.cell(jr.as_i(jr.JInt(0)))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_game_key_event = jr.call(jr.get_field(this, "inputList"), "get_1", [jr.get(l_index)])
                 jr.set(l_key, jr.as_i(jr.call(l_game_key_event, "getKey_0", [])))
                 jr.call(jr.call(this, "getScrollPlayerGameInput_0", []), "processInputKey_1", [jr.get(l_key)])
@@ -172,7 +172,7 @@ fn c1_m23__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 let l_rts_layer = jr.call(l_list, "get_1", [jr.get(l_index)])
                 jr.set(l_width, jr.as_i(jr.call(l_rts_layer, "getWidth_0", [])))
                 jr.set(l_height, jr.as_i(jr.call(l_rts_layer, "getHeight_0", [])))

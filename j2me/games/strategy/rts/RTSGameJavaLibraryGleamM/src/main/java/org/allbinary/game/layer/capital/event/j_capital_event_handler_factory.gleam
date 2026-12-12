@@ -11,7 +11,7 @@ pub fn jclasses() -> List(jr.Class) {
 fn c1_jstaticinit0(this: jr.V) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_static("CapitalEventHandlerFactory", "capitalEventHandlerArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.aset(jr.get_static("CapitalEventHandlerFactory", "capitalEventHandlerArray"), jr.get(l_index), jr.new("CapitalEventHandler", []))
             Nil
         })
@@ -39,7 +39,7 @@ fn c1_m3__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m4__removeall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_static("CapitalEventHandlerFactory", "capitalEventHandlerArray")), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.aget(jr.get_static("CapitalEventHandlerFactory", "capitalEventHandlerArray"), jr.get(l_index)), "removeAllListeners_0", [])
             Nil
         })
@@ -64,7 +64,7 @@ fn c1_class() -> jr.Class {
         [],
         [#("capitalEventHandlerArray", jr.JNull)],
         [
-            jr.Method("getInstance_1", ["Group"], True, c1_m3__getinstance), 
+            jr.Method("getInstance_1", ["GameGroup"], True, c1_m3__getinstance), 
             jr.Method("removeAll_0", [], True, c1_m4__removeall), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,

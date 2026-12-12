@@ -58,10 +58,10 @@ fn c1_m11__buildpathfindingnodes(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_total_rows = jr.as_i(jr.call(l_all_binary_tiled_layer, "getRows_0", []))
         {
             let l_column = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_column), l_total_columns) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_column), l_total_columns) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_total_rows) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_row), l_total_rows) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
                 jr.call(this, "buildPathFindingNodesForCellPosition_4", [l_geographic_map_interface, l_path_finding_info, l_map_array, jr.call(l_geographic_map_cell_position_factory, "getAt_2", [jr.get(l_column), jr.get(l_row)])])
                 Nil
             })

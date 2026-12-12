@@ -30,7 +30,7 @@ fn c1_m6__changedirectionifcliffreached(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_terrain_event = jr.call(l_list, "removeAt_1", [jr.get(l_index)])
             let l_basic_terrain_info = jr.call(l_terrain_event, "getBasicTerrainInfo_0", [])
             let l_angle = jr.call(l_basic_terrain_info, "getAngle_0", [])

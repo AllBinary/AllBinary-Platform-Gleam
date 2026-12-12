@@ -52,7 +52,7 @@ fn c1_m15__upgrade(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_any_changed = jr.cell(jr.JBool(False))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "selectedRTSLayersList"), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_rts_layer = jr.call(jr.get_field(this, "selectedRTSLayersList"), "get_1", [jr.get(l_index)])
             case jr.truth(jr.call(l_rts_layer, "isUpgradeable_0", [])) {
                 True -> {
@@ -108,7 +108,7 @@ fn c1_m16__downgrade(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_any_changed = jr.cell(jr.JBool(False))
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "selectedRTSLayersList"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_rts_layer = jr.call(jr.get_field(this, "selectedRTSLayersList"), "get_1", [jr.get(l_index)])
             case jr.truth(jr.call(l_rts_layer, "isDowngradeable_0", [])) {
                 True -> {
@@ -145,8 +145,8 @@ fn c1_m16__downgrade(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m17__initinputprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM1"), jr.new("SelectedRTSLayersPlayerUpgradeGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM3"), jr.new("SelectedRTSLayersPlayerDowngradeGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM1"), jr.new("SelectedRTSLayersPlayerUpgradeGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM3"), jr.new("SelectedRTSLayersPlayerDowngradeGameInputProcessor", [this]))
         jr.call_static("GameInputProcessorUtil", "init_1", [jr.get_field(this, "inputProcessorArray")])
     jr.JNull
 }
@@ -171,7 +171,7 @@ fn c1_m19__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_key = jr.cell(jr.as_i(jr.JInt(0)))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_game_key_event = jr.call(jr.get_field(this, "list"), "get_1", [jr.get(l_index)])
                 jr.set(l_key, jr.as_i(jr.call(l_game_key_event, "getKey_0", [])))
                 jr.call(this, "processInputKey_1", [jr.get(l_key)])
@@ -285,7 +285,7 @@ fn c1_m24__selectallpreselected(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_inherited(this, "SelectedRTSLayersPlayerGameInput", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.JStr("selectAllPreselected")])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "preSelectedRTSLayersList"), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_rts_layer = jr.call(jr.get_field(this, "preSelectedRTSLayersList"), "get_1", [jr.get(l_index)])
             jr.call(l_rts_layer, "select_0", [])
             Nil
@@ -302,7 +302,7 @@ fn c1_m25__deselectallpreselected(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_inherited(this, "SelectedRTSLayersPlayerGameInput", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.JStr("deselectAllPreselected")])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "preSelectedRTSLayersList"), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_rts_layer = jr.call(jr.get_field(this, "preSelectedRTSLayersList"), "get_1", [jr.get(l_index)])
             jr.call(l_rts_layer, "deselect_0", [])
             Nil
@@ -316,7 +316,7 @@ fn c1_m25__deselectallpreselected(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m26__deselectall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "selectedRTSLayersList"), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_rts_layer = jr.call(jr.get_field(this, "selectedRTSLayersList"), "get_1", [jr.get(l_index)])
             jr.call(l_rts_layer, "deselect_0", [])
             Nil

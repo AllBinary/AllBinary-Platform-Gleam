@@ -62,7 +62,7 @@ fn c1_m15__addstationarycellpositions(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_cell_position = jr.call(l_list, "get_1", [jr.get(l_index)])
             jr.incr(fn() { jr.aget(jr.aget(jr.get_field(this, "stationaryVisibleCellPositions"), jr.call(l_cell_position, "getRow_0", [])), jr.call(l_cell_position, "getColumn_0", [])) }, fn(jv) { jr.aset(jr.aget(jr.get_field(this, "stationaryVisibleCellPositions"), jr.call(l_cell_position, "getRow_0", [])), jr.call(l_cell_position, "getColumn_0", []), jv) }, 1, True)
             Nil
@@ -76,7 +76,7 @@ fn c1_m16__removestationarycellpositions(this: jr.V, jargs: List(jr.V)) -> jr.V 
     let assert [l_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_cell_position = jr.call(l_list, "get_1", [jr.get(l_index)])
             jr.incr(fn() { jr.aget(jr.aget(jr.get_field(this, "stationaryVisibleCellPositions"), jr.call(l_cell_position, "getRow_0", [])), jr.call(l_cell_position, "getColumn_0", [])) }, fn(jv) { jr.aset(jr.aget(jr.get_field(this, "stationaryVisibleCellPositions"), jr.call(l_cell_position, "getRow_0", [])), jr.call(l_cell_position, "getColumn_0", []), jv) }, -1, True)
             Nil
@@ -94,10 +94,10 @@ fn c1_m17__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.set_field(this, "visibleCellPositions", l_temp)
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.alen(jr.get_field(this, "visibleCellPositions")), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 {
                     let l_index2 = jr.cell(jr.as_i(jr.sub(jr.alen(jr.aget(jr.get_field(this, "visibleCellPositions"), jr.JInt(0))), jr.JInt(1))))
-                    jr.for_loop("", fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
                     jr.aset(jr.aget(jr.get_field(this, "visibleCellPositions"), jr.get(l_index)), jr.get(l_index2), jr.aget(jr.aget(jr.get_field(this, "stationaryVisibleCellPositions"), jr.get(l_index)), jr.get(l_index2)))
                     Nil
                 })
@@ -142,7 +142,7 @@ fn c1_m19__addcellpositions(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_cell_position = jr.call(l_list, "get_1", [jr.get(l_index)])
             jr.incr(fn() { jr.aget(jr.aget(jr.get_field(this, "visibleCellPositions"), jr.call(l_cell_position, "getRow_0", [])), jr.call(l_cell_position, "getColumn_0", [])) }, fn(jv) { jr.aset(jr.aget(jr.get_field(this, "visibleCellPositions"), jr.call(l_cell_position, "getRow_0", [])), jr.call(l_cell_position, "getColumn_0", []), jv) }, 1, True)
             Nil

@@ -123,7 +123,7 @@ fn c1_m8__getallbinarytiledlayerarray(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_count = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.add(l_size, l_start_index)))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), l_start_index) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), l_start_index) }, fn() { Nil }, fn() {
             jr.set(l_geographic_map_interface, jr.aget(l_geographic_map_interface_array, jr.get(l_index)))
             jr.aset(l_tiled_layer_array, jr.incr(fn() { jr.get(l_count) }, fn(jv) { jr.set(l_count, jv) }, 1, True), jr.call(jr.get(l_geographic_map_interface), "getAllBinaryTiledLayer_0", []))
             Nil
@@ -141,7 +141,7 @@ fn c1_m9__move(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_geographic_map_interface_array))
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_geographic_map_interface, jr.aget(l_geographic_map_interface_array, jr.get(l_index)))
             jr.call(jr.call(jr.get(l_geographic_map_interface), "getAllBinaryTiledLayer_0", []), "moveDXY_2", [l_dx, l_dy])
             Nil
@@ -159,7 +159,7 @@ fn c1_m10__setposition(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(l_geographic_map_interface_array))
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_geographic_map_interface, jr.aget(l_geographic_map_interface_array, jr.get(l_index)))
             jr.call(jr.call(jr.get(l_geographic_map_interface), "getAllBinaryTiledLayer_0", []), "setPosition_3", [l_x, l_y, jr.call(jr.call(jr.get(l_geographic_map_interface), "getAllBinaryTiledLayer_0", []), "getZP_0", [])])
             Nil

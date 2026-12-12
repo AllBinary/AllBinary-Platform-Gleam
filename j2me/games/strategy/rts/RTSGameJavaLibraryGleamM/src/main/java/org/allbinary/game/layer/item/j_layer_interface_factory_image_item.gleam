@@ -27,7 +27,7 @@ fn c1_m5__paintxy(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("ABCustomImageItem", this, "paintXY_3", [l_graphics, l_x, l_y])
         {
             let l_index = jr.cell(jr.as_i(jr.alen(jr.get_field(this, "animationArray"))))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.call(jr.aget(jr.get_field(this, "animationArray"), jr.get(l_index)), "paintXY_3", [l_graphics, l_x, l_y])
             Nil
         })
@@ -58,7 +58,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("getLayerInterfaceFactoryInterface_0", [], False, c1_m4__getlayerinterfacefactoryinterface), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m5__paintxy), 
-            jr.Method("jinit_7", ["String", "Image", "int", "String", "BasicColor", "AnimationArr", "LayerInterfaceFactoryInterface"], False, c1_jinit3)],
+            jr.Method("jinit_7", ["String", "MidpImage", "int", "String", "BasicColor", "AnimationArr", "LayerInterfaceFactoryInterface"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

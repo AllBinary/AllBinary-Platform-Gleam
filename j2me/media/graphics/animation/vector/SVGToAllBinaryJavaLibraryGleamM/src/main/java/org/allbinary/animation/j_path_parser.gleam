@@ -22,7 +22,7 @@ fn c1_m1__tokenize(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_sb = jr.new("StringBuffer", [])
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), jr.call(l_d, "length_0", [])) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), jr.call(l_d, "length_0", [])) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             let l_c = jr.as_c(jr.call(l_d, "charAt_1", [jr.get(l_i)]))
             case jr.truth(case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_c, jr.JChar(32))) { True -> jr.JBool(True) False -> jr.eq(l_c, jr.JChar(44)) }) { True -> jr.JBool(True) False -> jr.eq(l_c, jr.JChar(9)) }) { True -> jr.JBool(True) False -> jr.eq(l_c, jr.JChar(10)) }) { True -> jr.JBool(True) False -> jr.eq(l_c, jr.JChar(13)) }) {
                 True -> {
@@ -82,7 +82,7 @@ fn c1_m2__parsepath(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_start_x = jr.cell(jr.as_i(jr.JInt(0)))
         let l_start_y = jr.cell(jr.as_i(jr.JInt(0)))
         let l_idx = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_loop("", fn() { jr.lt(jr.get(l_idx), jr.alen(l_tokens)) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_idx), jr.alen(l_tokens)) }, fn() {
             let l_tok = jr.aget(l_tokens, jr.incr(fn() { jr.get(l_idx) }, fn(jv) { jr.set(l_idx, jv) }, 1, True))
             let l_cmd = jr.as_c(jr.call(l_tok, "charAt_1", [jr.JInt(0)]))
             case jr.truth(case jr.truth(jr.eq(l_cmd, jr.JChar(77))) { True -> jr.JBool(True) False -> jr.eq(l_cmd, jr.JChar(109)) }) {
@@ -181,7 +181,7 @@ fn c1_m2__parsepath(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             }
             }
-            jr.while_loop("", fn() { case jr.truth(jr.lt(jr.get(l_idx), jr.alen(l_tokens))) { True -> jr.not(jr.call_static("PathParser", "isCommand_1", [jr.aget(l_tokens, jr.get(l_idx))])) False -> jr.JBool(False) } }, fn() {
+            jr.while_simple(fn() { case jr.truth(jr.lt(jr.get(l_idx), jr.alen(l_tokens))) { True -> jr.not(jr.call_static("PathParser", "isCommand_1", [jr.aget(l_tokens, jr.get(l_idx))])) False -> jr.JBool(False) } }, fn() {
                 case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_cmd, jr.JChar(77))) { True -> jr.JBool(True) False -> jr.eq(l_cmd, jr.JChar(109)) }) { True -> jr.JBool(True) False -> jr.eq(l_cmd, jr.JChar(76)) }) { True -> jr.JBool(True) False -> jr.eq(l_cmd, jr.JChar(108)) }) {
                     True -> {
                     let l_x = jr.cell(jr.as_i(jr.call(l_fixed_point, "toFixed_1", [jr.call_static("Double", "parseDouble_1", [jr.aget(l_tokens, jr.incr(fn() { jr.get(l_idx) }, fn(jv) { jr.set(l_idx, jv) }, 1, True))])])))

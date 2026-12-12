@@ -30,7 +30,7 @@ fn c1_m5__isanyprogress(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_total_visited = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_total_visited, jr.as_i(jr.call(jr.aget(jr.get_field(this, "geographicMapCellHistoryArray"), jr.get(l_index)), "getTotalVisited_0", [])))
             jr.set(l_current_total_visited, jr.as_i(jr.aget(jr.get_field(this, "totalVisitedArray"), jr.get(l_index))))
             case jr.truth(jr.lt(jr.get(l_current_total_visited), jr.get(l_total_visited))) {

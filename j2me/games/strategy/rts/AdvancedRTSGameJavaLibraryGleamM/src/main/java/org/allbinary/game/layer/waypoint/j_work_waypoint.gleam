@@ -36,7 +36,7 @@ fn c1_m3__visit(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_geological_resource = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.call(l_occupy_list, "size_0", [])))
-                jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
                 jr.set(l_geological_geographic_map_cell_position, jr.call(l_occupy_list, "get_1", [jr.get(l_index)]))
                 jr.set(l_geological_resource, jr.call(jr.get(l_geological_geographic_map_cell_position), "getGeologicalResource_0", []))
                 case jr.truth(jr.ge(jr.call(jr.get(l_geological_resource), "getTotal_0", []), jr.JInt(1))) {

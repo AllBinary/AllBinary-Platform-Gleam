@@ -26,30 +26,30 @@ fn c1_m5__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             case jr.truth(case jr.truth(jr.ne(jr.get_inherited(this, "PacePatrolAI", "lastKeyDirection"), jr.get_inherited(this, "PacePatrolAI", "keyDirection"))) { True -> jr.JBool(True) False -> jr.not(jr.get_field(this, "isFollowLimitedByTerrain")) }) {
                 True -> {
-                jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("Canvas", "LEFT")])
+                jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "LEFT")])
                 Nil
             }
                 False -> Nil
             }
-            jr.set_inherited(this, "PacePatrolAI", "keyDirection", jr.get_static("Canvas", "LEFT"))
+            jr.set_inherited(this, "PacePatrolAI", "keyDirection", jr.get_static("MidpCanvas", "LEFT"))
             jr.set_inherited(this, "PacePatrolAI", "lastKeyDirection", jr.get_inherited(this, "PacePatrolAI", "keyDirection"))
             jr.set_inherited(this, "PacePatrolAI", "xTotalDistance", jr.JInt(0))
-            jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+            jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
             Nil
         }
             False -> case jr.truth(jr.eq(l_direction, jr.get_field(l_direction_factory, "RIGHT"))) {
             True -> {
             case jr.truth(case jr.truth(jr.ne(jr.get_inherited(this, "PacePatrolAI", "lastKeyDirection"), jr.get_inherited(this, "PacePatrolAI", "keyDirection"))) { True -> jr.JBool(True) False -> jr.not(jr.get_field(this, "isFollowLimitedByTerrain")) }) {
                 True -> {
-                jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("Canvas", "RIGHT")])
+                jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "RIGHT")])
                 Nil
             }
                 False -> Nil
             }
-            jr.set_inherited(this, "PacePatrolAI", "keyDirection", jr.get_static("Canvas", "RIGHT"))
+            jr.set_inherited(this, "PacePatrolAI", "keyDirection", jr.get_static("MidpCanvas", "RIGHT"))
             jr.set_inherited(this, "PacePatrolAI", "lastKeyDirection", jr.get_inherited(this, "PacePatrolAI", "keyDirection"))
             jr.set_inherited(this, "PacePatrolAI", "xTotalDistance", jr.JInt(0))
-            jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+            jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
             Nil
         }
             False -> {
@@ -71,7 +71,7 @@ fn c1_m6__setfiringdirectionfortargetifinrange(this: jr.V, jargs: List(jr.V)) ->
         let l_size = jr.as_i(jr.call(jr.get_field(this, "trackingList"), "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_last_tracking_event, jr.call(jr.get_field(this, "trackingList"), "get_1", [jr.JInt(0)]))
             jr.set(l_last_tracking_layer_interface, jr.call(jr.get(l_last_tracking_event), "getLayerInterface_0", []))
             let l_x = jr.as_i(jr.call(jr.get(l_last_tracking_layer_interface), "getXP_0", []))

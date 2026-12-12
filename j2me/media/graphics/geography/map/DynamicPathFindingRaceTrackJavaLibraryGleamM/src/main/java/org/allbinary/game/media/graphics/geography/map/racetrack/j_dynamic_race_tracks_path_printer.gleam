@@ -23,7 +23,7 @@ fn c1_m2__printallpaths(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.try_catch(fn() {
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_geographic_map_interface = jr.call(l_race_track_geographic_map_interface_factory_interface, "getTrackInstance_1", [jr.call(jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", []), "getAt_1", [jr.get(l_index)])])
                 let l_list = jr.call(jr.call_static("PathGenerator", "getInstance_0", []), "createList_4", [l_geographic_map_interface, jr.call_static("RaceTrackRoadsGeographicMapCellHistoryFactory", "getInstance_0", []), l_path_finding_info, jr.JInt(10)])
                 jr.call(jr.get_static("System", "out"), "println_1", [jr.concat(jr.JStr("Track "), jr.get(l_index))])

@@ -32,7 +32,7 @@ fn c1_m6__updateselectioninfo(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_total = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.call(l_list, "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             let l_geographic_map_cell_position = jr.call(l_list, "get_1", [jr.get(l_index)])
             jr.compound(fn() { jr.get(l_total) }, fn(jv) { jr.add(jv, jr.call(jr.call(l_geographic_map_cell_position, "getGeologicalResource_0", []), "getTotal_0", [])) }, fn(jv) { jr.set(l_total, jv) })
             Nil

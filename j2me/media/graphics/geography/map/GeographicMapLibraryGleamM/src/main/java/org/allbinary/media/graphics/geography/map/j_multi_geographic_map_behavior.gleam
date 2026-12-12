@@ -22,7 +22,7 @@ fn c1_m1__getcelltypeat(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_cell_type = jr.cell(jr.get_static("GeographicMapCellType", "NULL_GEOGRAPHIC_MAP_CELL_TYPE"))
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_cell_type, jr.call(jr.aget(l_geographic_map_interface_array, jr.get(l_index)), "getCellTypeAt_1", [l_geographic_map_cell_position]))
             jr.aset(l_geographic_map_cell_type_array, jr.get(l_index), jr.get(l_cell_type))
             Nil

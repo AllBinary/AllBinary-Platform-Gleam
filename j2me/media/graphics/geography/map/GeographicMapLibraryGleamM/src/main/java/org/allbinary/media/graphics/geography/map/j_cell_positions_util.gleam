@@ -41,10 +41,10 @@ fn c1_m3__getall(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             {
             let l_row_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_row_index), l_rows) }, fn() { jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_row_index), l_rows) }, fn() { jr.incr(fn() { jr.get(l_row_index) }, fn(jv) { jr.set(l_row_index, jv) }, 1, True) Nil }, fn() {
             {
                 let l_column_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_column_index), l_columns) }, fn() { jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_column_index), l_columns) }, fn() { jr.incr(fn() { jr.get(l_column_index) }, fn(jv) { jr.set(l_column_index, jv) }, 1, True) Nil }, fn() {
                 let l_geographic_map_cell_position = jr.call(l_geographic_map_cell_position_factory, "getAt_2", [jr.add(jr.call(l_top_right_geographic_map_cell_position, "getColumn_0", []), jr.get(l_column_index)), jr.add(jr.call(l_top_right_geographic_map_cell_position, "getRow_0", []), jr.get(l_row_index))])
                 jr.call(l_reusable_list, "add_1", [l_geographic_map_cell_position])
                 Nil
@@ -65,12 +65,12 @@ fn c1_m5__getallsurrounding(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(l_reusable_list, "clear_0", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_occupy_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_layer_geographic_map_cell_position = jr.call(l_occupy_list, "get_1", [jr.get(l_index)])
             let l_surrounding_geographic_map_cell_position_list = jr.call(this, "getAllSurroundingAt_3", [l_geographic_map_interface, l_layer_geographic_map_cell_position, jr.get_field(this, "reusableSingleThreadedSurroundingList")])
             {
                 let l_index2 = jr.cell(jr.as_i(jr.sub(jr.call(l_surrounding_geographic_map_cell_position_list, "size_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index2), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
                 let l_geographic_map_cell_position = jr.call(l_surrounding_geographic_map_cell_position_list, "get_1", [jr.get(l_index2)])
                 case jr.truth(case jr.truth(jr.not(jr.call(l_reusable_list, "contains_1", [l_geographic_map_cell_position]))) { True -> jr.not(jr.call(l_occupy_list, "contains_1", [l_geographic_map_cell_position])) False -> jr.JBool(False) }) {
                     True -> {
@@ -99,7 +99,7 @@ fn c1_m7__getallsurroundingat(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_column = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.JInt(8)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.JInt(8)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_column, jr.as_i(jr.add(jr.call(l_layer_geographic_map_cell_position, "getColumn_0", []), jr.aget(jr.aget(jr.get_field(this, "surroundArray"), jr.get(l_index)), jr.JInt(0)))))
             jr.set(l_row, jr.as_i(jr.add(jr.call(l_layer_geographic_map_cell_position, "getRow_0", []), jr.aget(jr.aget(jr.get_field(this, "surroundArray"), jr.get(l_index)), jr.JInt(1)))))
             case jr.truth(jr.call(l_tiled_layer, "isOnTileLayer_2", [jr.get(l_column), jr.get(l_row)])) {

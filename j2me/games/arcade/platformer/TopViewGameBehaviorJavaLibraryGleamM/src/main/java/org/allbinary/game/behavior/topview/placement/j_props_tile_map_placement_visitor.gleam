@@ -27,10 +27,10 @@ fn c1_m3__visit(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size2 = jr.as_i(jr.alen(jr.aget(l_map_data, jr.JInt(0))))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             {
                 let l_index2 = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index2), l_size2) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.eq(jr.aget(jr.aget(l_map_array, jr.get(l_index)), jr.get(l_index2)), jr.JInt(14))) {
                     True -> {
                     Nil
@@ -157,7 +157,7 @@ fn c1_m4__visit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_index3 = jr.cell(jr.as_i(jr.sub(l_index, jr.JInt(1))))
             {
             let l_index4 = jr.cell(jr.as_i(jr.sub(l_index2, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.gt(jr.get(l_index4), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index4) }, fn(jv) { jr.set(l_index4, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.gt(jr.get(l_index4), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index4) }, fn(jv) { jr.set(l_index4, jv) }, -1, True) Nil }, fn() {
             jr.incr(fn() { jr.get(l_index3) }, fn(jv) { jr.set(l_index3, jv) }, -1, True)
             case jr.truth(case jr.truth(jr.lt(jr.get(l_index3), jr.JInt(0))) { True -> jr.JBool(True) False -> jr.lt(jr.get(l_index4), jr.JInt(0)) }) {
                 True -> {
@@ -172,10 +172,10 @@ fn c1_m4__visit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     True -> {
                     {
                         let l_index5 = jr.cell(jr.as_i(jr.add(jr.get(l_index3), jr.JInt(1))))
-                        jr.for_loop("", fn() { jr.lt(jr.get(l_index5), jr.sub(l_index, jr.JInt(1))) }, fn() { jr.incr(fn() { jr.get(l_index5) }, fn(jv) { jr.set(l_index5, jv) }, 1, True) Nil }, fn() {
+                        jr.for_simple(fn() { jr.lt(jr.get(l_index5), jr.sub(l_index, jr.JInt(1))) }, fn() { jr.incr(fn() { jr.get(l_index5) }, fn(jv) { jr.set(l_index5, jv) }, 1, True) Nil }, fn() {
                         {
                             let l_index6 = jr.cell(jr.as_i(jr.add(jr.get(l_index4), jr.JInt(1))))
-                            jr.for_loop("", fn() { jr.lt(jr.get(l_index6), jr.sub(l_index2, jr.JInt(1))) }, fn() { jr.incr(fn() { jr.get(l_index6) }, fn(jv) { jr.set(l_index6, jv) }, 1, True) Nil }, fn() {
+                            jr.for_simple(fn() { jr.lt(jr.get(l_index6), jr.sub(l_index2, jr.JInt(1))) }, fn() { jr.incr(fn() { jr.get(l_index6) }, fn(jv) { jr.set(l_index6, jv) }, 1, True) Nil }, fn() {
                             case jr.truth(case jr.truth(jr.ne(jr.aget(jr.aget(l_map_array, jr.get(l_index5)), jr.get(l_index6)), jr.JInt(14))) { True -> jr.JBool(True) False -> jr.ne(jr.aget(jr.aget(l_map_data, jr.get(l_index5)), jr.get(l_index6)), jr.JInt(0)) }) {
                                 True -> {
                                 jr.ret(jr.JNull)

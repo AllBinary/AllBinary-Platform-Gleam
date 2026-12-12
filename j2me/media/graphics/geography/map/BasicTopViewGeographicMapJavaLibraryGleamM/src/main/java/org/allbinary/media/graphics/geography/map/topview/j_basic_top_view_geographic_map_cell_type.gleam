@@ -38,7 +38,7 @@ fn c1_m8__hastype(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(jr.get_field(this, "types")))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.aget(jr.get_field(this, "types"), jr.get(l_index)), l_type)) {
                 True -> {
                 jr.ret(jr.JBool(True))
@@ -64,7 +64,7 @@ fn c1_m10__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.alen(jr.get_field(this, "types")))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.call(l_string_maker, "appendint_1", [jr.aget(jr.get_field(this, "types"), jr.get(l_index))]), "append_1", [jr.get_field(jr.call_static("CommonSeps", "getInstance_0", []), "COMMA")])
             Nil
         })
@@ -84,7 +84,7 @@ fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_type = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_type_as_integer, jr.call(l_types, "get_1", [jr.get(l_index)]))
             jr.set(l_type, jr.as_i(jr.call(jr.get(l_type_as_integer), "intValue_0", [])))
             case jr.truth(jr.eq(jr.aget(jr.call(jr.call_static("GeographicMapCellTypeFactory", "getInstance_0", []), "getGeographicMapCellTypeArray_0", []), jr.get(l_type)), jr.JNull)) {

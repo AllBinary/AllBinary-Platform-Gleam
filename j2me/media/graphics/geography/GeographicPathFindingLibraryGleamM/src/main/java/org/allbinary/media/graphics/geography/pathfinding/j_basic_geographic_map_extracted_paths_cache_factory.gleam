@@ -29,7 +29,7 @@ fn c1_m6__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(l_max_concurrent_paths))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get_field(this, "maxConcurrentPaths")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get_field(this, "maxConcurrentPaths")) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 jr.call(jr.get_inherited(this, "BasicGeographicMapExtractedPathsCacheFactory", "list"), "add_1", [jr.new("BasicArrayListS", [l_max_paths])])
                 Nil
             })
@@ -64,7 +64,7 @@ fn c1_m8__release(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_list] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.call(jr.call_static("BasicGeographicMapExtractedPathCacheFactory", "getInstance_0", []), "release_1", [jr.call(l_list, "get_1", [jr.get(l_index)])])
             Nil
         })

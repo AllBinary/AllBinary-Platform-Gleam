@@ -32,7 +32,7 @@ fn c1_m12__oninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_any_type = jr.call(l_list, "get_1", [jr.get(l_index)])
             let l_key = jr.as_i(jr.call_static("GameKeyEventUtil", "getKey_1", [l_any_type]))
-            case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "LEFT"))) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "RIGHT")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "UP")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("Canvas", "DOWN")) }) {
+            case jr.truth(case jr.truth(case jr.truth(case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "LEFT"))) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "RIGHT")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "UP")) }) { True -> jr.JBool(True) False -> jr.eq(l_key, jr.get_static("MidpCanvas", "DOWN")) }) {
                 True -> {
                 case jr.truth(jr.call(jr.get_field(this, "inputTimeHelper"), "isTimeTNT_0", [])) {
                     True -> {
@@ -45,7 +45,7 @@ fn c1_m12__oninput(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 }
                 Nil
             }
-                False -> case jr.truth(jr.eq(l_key, jr.get_static("Canvas", "KEY_NUM0"))) {
+                False -> case jr.truth(jr.eq(l_key, jr.get_static("MidpCanvas", "KEY_NUM0"))) {
                 True -> {
                 let l_selected_index = jr.as_i(jr.call(jr.call(jr.get_field(this, "preGameSelectorPaintable"), "getPreGameSelectionForm_0", []), "getSelectedIndex_0", []))
                 case jr.truth(case jr.truth(jr.lt(l_selected_index, jr.get_field(this, "lockedIndex"))) { True -> jr.JBool(True) False -> jr.not(jr.call(jr.call_static("LockedUtil", "getInstance_0", []), "isLocked_0", [])) }) {

@@ -34,10 +34,10 @@ fn c1_m8__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size_y = jr.as_i(jr.alen(jr.aget(jr.get_field(this, "costArray"), jr.JInt(0))))
         {
             let l_column = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_column), l_size_x) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_column), l_size_x) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_size_y) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_row), l_size_y) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
                 let l_geographic_map_cell_type = jr.call(l_geographic_map_interface, "getCellTypeAt_1", [jr.call(l_basic_geographic_map_cell_position_factory, "getAt_2", [jr.get(l_column), jr.get(l_row)])])
                 let l_race_track_geographic_map_cell_type = l_geographic_map_cell_type
                 jr.set(l_node, jr.new("PathFindingNodeCost", [jr.get_field(jr.call_static("NullUtil", "getInstance_0", []), "NULL_OBJECT"), jr.call(l_basic_geographic_map_cell_position_factory, "getAt_2", [jr.get(l_column), jr.get(l_row)]), jr.new("PathFindingNodeCostInfo", [jr.to_j(jr.call(l_race_track_geographic_map_cell_type, "getTravelCost_0", [])), jr.to_j(jr.JInt(-1))])]))
@@ -125,8 +125,8 @@ fn c1_m13__searchn(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             let l_path_list = jr.new("BasicArrayListD", [])
             jr.call(l_path_list, "add_1", [l_list])
-            jr.set_field(l_multipass_state, "iteration", jr.JInt(0))
-            jr.set_field(l_multipass_state, "step", jr.JInt(0))
+            jr.set_field(l_multipass_state, "iteration", jr.as_i(jr.JInt(0)))
+            jr.set_field(l_multipass_state, "step", jr.as_i(jr.JInt(0)))
             jr.ret(l_path_list)
         jr.JNull
     })
@@ -145,11 +145,11 @@ fn c1_m14__findpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size_y = jr.as_i(jr.alen(jr.aget(jr.get_field(this, "costArray"), jr.JInt(0))))
             {
             let l_column = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_column), l_size_x) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_column), l_size_x) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_size_y) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
-                jr.set(l_discovery_calculation, jr.as_j(jr.add(jr.to_j(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_column), l_target_column)])), jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_row), l_target_row)]))))
+                jr.for_simple(fn() { jr.lt(jr.get(l_row), l_size_y) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+                jr.set(l_discovery_calculation, jr.as_j(jr.add(jr.to_j(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_column), l_target_column)])), jr.to_j(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_row), l_target_row)])))))
                 jr.set(l_node, jr.aget(jr.aget(jr.get_field(this, "costArray"), jr.get(l_column)), jr.get(l_row)))
                 jr.set_field(jr.get_field(jr.get(l_node), "pathFindingNodeCostInfoP"), "totalCostP", jr.as_j(jr.JLong(0)))
                 jr.set_field(jr.get_field(jr.get(l_node), "pathFindingNodeCostInfoP"), "costToEndP", jr.as_j(jr.get(l_discovery_calculation)))
@@ -168,7 +168,7 @@ fn c1_m14__findpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_all_binary_tiled_layer = jr.call(l_geographic_map_interface, "getAllBinaryTiledLayer_0", [])
             let l_target_node = jr.aget(jr.aget(jr.get_field(this, "costArray"), jr.call(l_target, "getColumn_0", [])), jr.call(l_target, "getRow_0", []))
             let l_current = jr.cell(jr.JNull)
-            jr.do_loop("", fn() {
+            jr.do_simple(fn() {
             jr.set(l_current, jr.call(jr.get_field(this, "openPriorityQueue"), "poll_0", []))
             jr.call(jr.get_field(this, "closedSet"), "add_1", [jr.get(l_current)])
             case jr.truth(jr.call(jr.get(l_current), "equals_1", [l_target_node])) {
@@ -183,7 +183,7 @@ fn c1_m14__findpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_calculated_cost = jr.cell(jr.as_j(jr.JLong(0)))
             {
                 let l_column = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getColumn_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_column), jr.add(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getColumn_0", []), jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_column), jr.add(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getColumn_0", []), jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
                 {
                     let l_row = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getRow_0", []), jr.JInt(1))))
                     jr.for_loop("", fn() { jr.lt(jr.get(l_row), jr.add(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getRow_0", []), jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
@@ -251,11 +251,11 @@ fn c1_m15__findpathstart(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size_y = jr.as_i(jr.alen(jr.aget(jr.get_field(this, "costArray"), jr.JInt(0))))
         {
             let l_column = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_column), l_size_x) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_column), l_size_x) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_size_y) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
-                jr.set(l_discovery_calculation, jr.as_j(jr.add(jr.to_j(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_column), l_target_column)])), jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_row), l_target_row)]))))
+                jr.for_simple(fn() { jr.lt(jr.get(l_row), l_size_y) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+                jr.set(l_discovery_calculation, jr.as_j(jr.add(jr.to_j(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_column), l_target_column)])), jr.to_j(jr.call(jr.get_field(this, "mathUtil"), "abs_1", [jr.sub(jr.get(l_row), l_target_row)])))))
                 jr.set(l_node, jr.aget(jr.aget(jr.get_field(this, "costArray"), jr.get(l_column)), jr.get(l_row)))
                 jr.set_field(jr.get_field(jr.get(l_node), "pathFindingNodeCostInfoP"), "totalCostP", jr.as_j(jr.JLong(0)))
                 jr.set_field(jr.get_field(jr.get(l_node), "pathFindingNodeCostInfoP"), "costToEndP", jr.as_j(jr.get(l_discovery_calculation)))
@@ -282,7 +282,7 @@ fn c1_m16__findpathend(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_target_node = jr.aget(jr.aget(jr.get_field(this, "costArray"), jr.call(l_target, "getColumn_0", [])), jr.call(l_target, "getRow_0", []))
             let l_current = jr.cell(jr.JNull)
             let l_total = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.do_loop("", fn() {
+            jr.do_simple(fn() {
             jr.set(l_current, jr.call(jr.get_field(this, "openPriorityQueue"), "poll_0", []))
             jr.call(jr.get_field(this, "closedSet"), "add_1", [jr.get(l_current)])
             case jr.truth(jr.call(jr.get(l_current), "equals_1", [l_target_node])) {
@@ -297,7 +297,7 @@ fn c1_m16__findpathend(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_calculated_cost = jr.cell(jr.as_j(jr.JLong(0)))
             {
                 let l_column = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getColumn_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_column), jr.add(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getColumn_0", []), jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_column), jr.add(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getColumn_0", []), jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_column) }, fn(jv) { jr.set(l_column, jv) }, 1, True) Nil }, fn() {
                 {
                     let l_row = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getRow_0", []), jr.JInt(1))))
                     jr.for_loop("", fn() { jr.lt(jr.get(l_row), jr.add(jr.call(jr.get_field(jr.get(l_current), "geographicMapCellPosition"), "getRow_0", []), jr.JInt(2))) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
@@ -365,7 +365,7 @@ fn c1_m17__extractpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_start, l_current] = jargs
     let l_current = jr.cell(l_current)
         let l_path = jr.new("BasicArrayListD", [])
-        jr.while_loop("", fn() { jr.ne(jr.get_field(jr.get(l_current), "parent"), jr.get_field(jr.call_static("NullUtil", "getInstance_0", []), "NULL_OBJECT")) }, fn() {
+        jr.while_simple(fn() { jr.ne(jr.get_field(jr.get(l_current), "parent"), jr.get_field(jr.call_static("NullUtil", "getInstance_0", []), "NULL_OBJECT")) }, fn() {
             jr.call(l_path, "add_1", [jr.get_field(jr.get(l_current), "geographicMapCellPosition")])
             jr.set(l_current, jr.get_field(jr.get(l_current), "parent"))
             Nil

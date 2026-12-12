@@ -39,7 +39,7 @@ fn c1_m8__addarray(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_cacheable_interfaces] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), jr.alen(l_cacheable_interfaces)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), jr.alen(l_cacheable_interfaces)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.call(jr.get_field(this, "buffers"), "add_1", [jr.aget(l_cacheable_interfaces, jr.get(l_index))])
             Nil
         })

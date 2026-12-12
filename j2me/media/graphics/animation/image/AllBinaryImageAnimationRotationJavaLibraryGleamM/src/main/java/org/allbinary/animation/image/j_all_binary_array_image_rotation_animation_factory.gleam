@@ -61,7 +61,7 @@ fn c1_m8__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_image = jr.call_inherited(this, "AllBinaryArrayImageRotationAnimationFactory", "getImage_0", [])
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_scaled_image_array, jr.get(l_index), jr.call(jr.get_inherited(this, "AllBinaryArrayImageRotationAnimationFactory", "animationFactoryImageScaleUtil"), "createImage_5", [l_image, jr.call(l_image, "getWidth_0", []), jr.call(l_image, "getHeight_0", []), jr.get_field(jr.get_inherited(this, "AllBinaryArrayImageRotationAnimationFactory", "scaleProperties"), "scaleWidth"), jr.get_field(jr.get_inherited(this, "AllBinaryArrayImageRotationAnimationFactory", "scaleProperties"), "scaleHeight")]))
             Nil
         })
@@ -114,14 +114,14 @@ fn c1_class() -> jr.Class {
         [#("imageArray", jr.JNull), #("angleIncrement", jr.JInt(0))],
         [],
         [
-            jr.Method("createFactory_3", ["Image", "int", "int"], True, c1_m3__createfactory), 
-            jr.Method("createFactoryA_4", ["Image", "int", "int", "int"], True, c1_m4__createfactorya), 
+            jr.Method("createFactory_3", ["MidpImage", "int", "int"], True, c1_m3__createfactory), 
+            jr.Method("createFactoryA_4", ["MidpImage", "int", "int", "int"], True, c1_m4__createfactorya), 
             jr.Method("init_0", [], False, c1_m6__init), 
             jr.Method("initDXY_2", ["int", "int"], False, c1_m7__initdxy), 
             jr.Method("getInstance_1", ["int"], False, c1_m8__getinstance), 
-            jr.Method("setImageArray_1", ["ImageArr"], False, c1_m9__setimagearray), 
+            jr.Method("setImageArray_1", ["MidpImageArr"], False, c1_m9__setimagearray), 
             jr.Method("getAngleIncrement_0", [], False, c1_m10__getangleincrement), 
-            jr.Method("jinit_5", ["Image", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit5)],
+            jr.Method("jinit_5", ["MidpImage", "int", "int", "int", "AnimationBehaviorFactory"], False, c1_jinit5)],
         c1_jfields,
         c1_jclinit,
     )

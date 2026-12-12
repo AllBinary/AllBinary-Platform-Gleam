@@ -176,7 +176,7 @@ fn c1_m18__attemptbuild(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_geographic_map_cell_type = jr.cell(jr.JNull)
             {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_occupy_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_geographic_map_composite_interface = l_layer_manager
             let l_geographic_map_interface = jr.aget(jr.call(l_geographic_map_composite_interface, "getGeographicMapInterface_0", []), jr.JInt(0))
             jr.set(l_geographic_map_cell_type, jr.call(l_geographic_map_interface, "getCellTypeAt_1", [jr.call(l_occupy_list, "get_1", [jr.get(l_index)])]))
@@ -394,7 +394,7 @@ fn c1_class() -> jr.Class {
             jr.Method("isBuildAttemptValid_2", ["RTSPlayerLayerInterface", "RTSLayer"], False, c1_m19__isbuildattemptvalid), 
             jr.Method("add_3", ["RTSPlayerLayerInterface", "AllBinaryLayerManager", "RTSLayer"], False, c1_m20__add), 
             jr.Method("isSurroundingCellsOffMap_1", ["RTSLayer"], False, c1_m21__issurroundingcellsoffmap), 
-            jr.Method("jinit_2", ["GroupArr", "boolean"], False, c1_jinit12)],
+            jr.Method("jinit_2", ["GameGroupArr", "boolean"], False, c1_jinit12)],
         c1_jfields,
         c1_jclinit,
     )

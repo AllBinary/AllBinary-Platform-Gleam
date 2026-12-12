@@ -82,7 +82,7 @@ fn c1_jinit9(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_basic_platorm_geographic_map_cell_type = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_key, jr.aget(l_key_array, jr.get(l_index)))
             jr.set(l_ids_with_type_list, jr.call(l_tile_type_to_tile_ids_map, "get_1", [jr.get(l_key)]))
             case jr.truth(jr.call(jr.get(l_key), "equals_1", [jr.get_field(l_basic_top_view_geographic_map_strings, "WALL")])) {

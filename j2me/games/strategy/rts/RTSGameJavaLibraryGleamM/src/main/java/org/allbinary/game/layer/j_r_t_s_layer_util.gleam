@@ -54,7 +54,7 @@ fn c1_m6__downgrade(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_part_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_part_interface, jr.aget(l_part_interface_array, jr.get(l_index)))
             jr.call(jr.get(l_part_interface), "setWeaponProperties_1", [jr.call(this, "createWeaponProperties_3", [jr.call(jr.get(l_part_interface), "getWeaponProperties_0", []), jr.call(l_rts_layer, "getLevel_0", []), jr.add(jr.call(l_rts_layer, "getLevel_0", []), jr.JInt(1))])])
             Nil
@@ -73,7 +73,7 @@ fn c1_m7__upgrade(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_part_interface = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(l_size))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_part_interface, jr.aget(l_part_interface_array, jr.get(l_index)))
             jr.call(jr.get(l_part_interface), "setWeaponProperties_1", [jr.call(this, "createWeaponProperties_3", [jr.call(jr.get(l_part_interface), "getWeaponProperties_0", []), jr.call(l_rts_layer, "getLevel_0", []), jr.sub(jr.call(l_rts_layer, "getLevel_0", []), jr.JInt(1))])])
             Nil
@@ -92,7 +92,7 @@ fn c1_m9__getcostexponential(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m10__getweaponpropertiescost(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_weapon_properties] = jargs
-        let l_cost = jr.cell(jr.as_j(jr.add(jr.add(jr.call(l_weapon_properties, "getDamage_0", []), jr.call(l_weapon_properties, "getRange_0", [])), jr.shr(jr.div(jr.get_field(this, "MAX_RELOAD_TIME"), jr.call(l_weapon_properties, "getReloadTime_0", [])), jr.JInt(1)))))
+        let l_cost = jr.cell(jr.as_j(jr.add(jr.to_j(jr.add(jr.call(l_weapon_properties, "getDamage_0", []), jr.call(l_weapon_properties, "getRange_0", []))), jr.shr(jr.div(jr.get_field(this, "MAX_RELOAD_TIME"), jr.call(l_weapon_properties, "getReloadTime_0", [])), jr.JInt(1)))))
         jr.set(l_cost, jr.as_j(jr.call(this, "getCostExponential_1", [jr.get(l_cost)])))
     jr.as_i(jr.to_i(jr.get(l_cost)))
 }
@@ -106,7 +106,7 @@ fn c1_m11__getcost(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_weapon_properties = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_part_interface, jr.aget(l_part_interface_array, jr.get(l_index)))
             jr.set(l_weapon_properties, jr.call(jr.get(l_part_interface), "getWeaponProperties_0", []))
             jr.compound(fn() { jr.get(l_total) }, fn(jv) { jr.add(jv, jr.call(this, "getWeaponPropertiesCost_1", [jr.get(l_weapon_properties)])) }, fn(jv) { jr.set(l_total, jv) })
@@ -128,7 +128,7 @@ fn c1_m12__getdowngradecost(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_current_weapon_cost = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_part_interface, jr.aget(l_part_interface_array, jr.get(l_index)))
             jr.set(l_weapon_properties, jr.call(jr.get(l_part_interface), "getWeaponProperties_0", []))
             jr.set(l_downgrade_weapon_cost, jr.as_i(jr.call(this, "getWeaponPropertiesCost_1", [jr.call(this, "createWeaponProperties_3", [jr.get(l_weapon_properties), jr.sub(jr.call(l_rts_layer, "getLevel_0", []), jr.JInt(1)), jr.call(l_rts_layer, "getLevel_0", [])])])))
@@ -154,7 +154,7 @@ fn c1_m13__getupgradecost(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_current_weapon_cost = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(l_size, jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_part_interface, jr.aget(l_part_interface_array, jr.get(l_index)))
             jr.set(l_weapon_properties, jr.call(jr.get(l_part_interface), "getWeaponProperties_0", []))
             jr.set(l_upgraded_weapon_cost, jr.as_i(jr.call(this, "getWeaponPropertiesCost_1", [jr.call(this, "createWeaponProperties_3", [jr.get(l_weapon_properties), jr.add(jr.call(l_rts_layer, "getLevel_0", []), jr.JInt(1)), jr.call(l_rts_layer, "getLevel_0", [])])])))
@@ -173,7 +173,7 @@ fn c1_m14__destroyandclear(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_rts_layer = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             jr.set(l_rts_layer, jr.call(l_list, "get_1", [jr.get(l_index)]))
             jr.call(jr.get(l_rts_layer), "setDestroyed_1", [jr.JBool(True)])
             Nil

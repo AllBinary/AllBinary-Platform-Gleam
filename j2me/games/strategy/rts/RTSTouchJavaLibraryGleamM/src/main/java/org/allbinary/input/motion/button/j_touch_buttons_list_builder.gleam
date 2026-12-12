@@ -23,7 +23,7 @@ fn c1_m2__addlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_base_touch_input = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_base_touch_input, jr.call(jr.get_field(this, "baseTouchInputList"), "get_1", [jr.get(l_index)]))
             jr.call(l_list, "addAllList_1", [jr.call(jr.get(l_base_touch_input), "getList_0", [])])
             Nil

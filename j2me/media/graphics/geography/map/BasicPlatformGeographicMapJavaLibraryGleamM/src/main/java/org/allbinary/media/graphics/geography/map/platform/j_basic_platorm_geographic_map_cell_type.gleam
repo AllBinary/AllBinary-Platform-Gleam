@@ -37,7 +37,7 @@ fn c1_m5__hastype(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_size = jr.as_i(jr.alen(jr.get_field(this, "types")))
             {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             case jr.truth(jr.eq(jr.aget(jr.get_field(this, "types"), jr.get(l_index)), l_type)) {
                 True -> {
                 jr.ret(jr.JBool(True))
@@ -64,7 +64,7 @@ fn c1_jinit3(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_type = jr.cell(jr.as_i(jr.JInt(0)))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             jr.set(l_type_as_integer, jr.call(l_types, "get_1", [jr.get(l_index)]))
             jr.set(l_type, jr.as_i(jr.call(jr.get(l_type_as_integer), "intValue_0", [])))
             jr.new("GeographicMapCellType", [jr.get(l_type), jr.JInt(0)])

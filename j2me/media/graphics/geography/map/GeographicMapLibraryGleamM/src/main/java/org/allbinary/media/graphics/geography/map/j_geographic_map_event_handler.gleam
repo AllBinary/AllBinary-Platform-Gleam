@@ -50,7 +50,7 @@ fn c1_m7__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m8__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.try_catch(fn() {
                 let l_game_layer = jr.call(jr.get_field(this, "list"), "get_1", [jr.get(l_index)])
                 jr.call(l_game_layer, "move_0", [])

@@ -37,7 +37,7 @@ fn c1_m10__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "totalCharArray", jr.call(jr.call_inherited(this, "MultiSelectPaintable", "getPrimitiveLongUtil_0", []), "getCharArray_1", [l_size]))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_rts_layer = jr.call(l_list, "get_1", [jr.get(l_index)])
             case jr.truth(jr.not(jr.call(jr.get_field(this, "rootNameList"), "contains_1", [jr.call(l_rts_layer, "getRootName_0", [])]))) {
                 True -> {
@@ -54,7 +54,7 @@ fn c1_m10__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "rootNameList"), "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_root_name = jr.call(jr.get_field(this, "rootNameList"), "get_1", [jr.get(l_index)])
             jr.call(l_string_buffer, "append_1", [l_root_name])
             case jr.truth(jr.ne(jr.get(l_index), jr.JInt(0))) {

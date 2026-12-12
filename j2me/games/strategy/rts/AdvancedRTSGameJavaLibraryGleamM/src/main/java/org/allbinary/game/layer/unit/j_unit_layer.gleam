@@ -116,10 +116,10 @@ fn c1_m35__updatesensorgeographicmapcellpositionlist(this: jr.V, jargs: List(jr.
             }
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.get(l_last_column), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.get(l_first_column)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.get(l_first_column)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 {
                     let l_index2 = jr.cell(jr.as_i(jr.sub(jr.get(l_last_row), jr.JInt(1))))
-                    jr.for_loop("", fn() { jr.ge(jr.get(l_index2), jr.get(l_first_row)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
+                    jr.for_simple(fn() { jr.ge(jr.get(l_index2), jr.get(l_first_row)) }, fn() { jr.incr(fn() { jr.get(l_index2) }, fn(jv) { jr.set(l_index2, jv) }, -1, True) Nil }, fn() {
                     let l_geographic_map_cell_position = jr.call(l_geographic_map_cell_position_factory, "getAt_2", [jr.get(l_index), jr.get(l_index2)])
                     case jr.truth(jr.not(jr.call(jr.get_field(this, "sensorGeographicMapCellPositionList"), "contains_1", [l_geographic_map_cell_position]))) {
                         True -> {
@@ -197,7 +197,7 @@ fn c1_m40__setclosestgeographicmapcellhistory(this: jr.V, jargs: List(jr.V)) -> 
         let l_current_distance = jr.cell(jr.as_i(jr.get_static("Integer", "MAX_VALUE")))
         {
             let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_paths_list, "size_0", []), jr.JInt(1))))
-            jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_geographic_map_cell_position_basic_array_list = jr.call(l_paths_list, "get_1", [jr.get(l_index)])
             let l_geographic_map_cell_position = jr.call(l_geographic_map_cell_position_basic_array_list, "get_1", [jr.sub(jr.call(l_geographic_map_cell_position_basic_array_list, "size_0", []), jr.JInt(1))])
             jr.set(l_current_distance, jr.as_i(jr.call(jr.get_field(this, "layerDistanceUtil_UnitLayer"), "getDistanceAt_2", [this, jr.call(l_geographic_map_cell_position, "getMidPoint_0", [])])))
@@ -272,7 +272,7 @@ fn c1_m45__initrangehack(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_sensor_range = jr.as_i(jr.mul(jr.get_field(this, "weaponRange"), jr.get_static("UnitLayer", "SENSOR_RANGE_MULTIPLIER")))
         jr.set_inherited(this, "UnitLayer", "initSensorRangeAnimation", jr.call_static("AdjustedCircleAnimation", "createW_4", [l_sensor_range, l_sensor_range, jr.call_inherited(this, "UnitLayer", "getWidth_0", []), jr.get_field(jr.get_field(this, "basicColorFactory"), "RED")]))
         jr.call(jr.call(this, "getUnitWaypointBehavior_0", []), "initRange_1", [jr.get_field(this, "weaponRange")])
-        jr.set_field(jr.get_inherited(this, "UnitLayer", "fireTimeHelper"), "delay", jr.to_i(jr.call(l_weapon_properties, "getReloadTime_0", [])))
+        jr.set_field(jr.get_inherited(this, "UnitLayer", "fireTimeHelper"), "delay", jr.as_i(jr.to_i(jr.call(l_weapon_properties, "getReloadTime_0", []))))
     jr.JNull
 }
 
@@ -399,12 +399,12 @@ fn c1_m53__up(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m54__initinputprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "RIGHT"), jr.new("SpecialRightGameInputProcessor", [this]))
-        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "LEFT"), jr.new("SpecialLeftGameInputProcessor", [this]))
-        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM0"), jr.new("SpecialFireGameInputProcessor", [this]))
-        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "KEY_POUND"), jr.aget(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM0")))
-        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "DOWN"), jr.new("SpecialDownGameInputProcessor", [this]))
-        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("Canvas", "UP"), jr.new("SpecialUpGameInputProcessor", [this]))
+        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "RIGHT"), jr.new("SpecialRightGameInputProcessor", [this]))
+        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "LEFT"), jr.new("SpecialLeftGameInputProcessor", [this]))
+        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM0"), jr.new("SpecialFireGameInputProcessor", [this]))
+        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_POUND"), jr.aget(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM0")))
+        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "DOWN"), jr.new("SpecialDownGameInputProcessor", [this]))
+        jr.aset(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), jr.get_static("MidpCanvas", "UP"), jr.new("SpecialUpGameInputProcessor", [this]))
         jr.call_super("AdvancedRTSGameLayer", this, "initInputProcessors_0", [])
     jr.JNull
 }
@@ -415,7 +415,7 @@ fn c1_m55__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_size = jr.as_i(jr.call(l_list, "size_0", []))
         {
             let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
             let l_any_type = jr.call(l_list, "get_1", [jr.get(l_index)])
             let l_key = jr.as_i(jr.call_static("GameKeyEventUtil", "getKey_1", [l_any_type]))
             jr.call(jr.aget(jr.get_inherited(this, "UnitLayer", "inputProcessorArray"), l_key), "processEvent_2", [l_layer_manager, jr.get_static("GameKeyEvent", "NONE")])
@@ -439,7 +439,7 @@ fn c1_m57__fireall(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_layer_manager] = jargs
         let l_angle_info = jr.call(jr.get_field(this, "rotationAnimationInterfaceP"), "getAngleInfoP_0", [])
         let l_angle = jr.as_i(jr.to_i(jr.add(jr.call(l_angle_info, "getAngle_0", []), jr.get_inherited(this, "UnitLayer", "slightAngle"))))
-        jr.call(jr.get_inherited(this, "UnitLayer", "hashtable"), "put_2", [jr.call(jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", []), "getAt_1", [jr.JInt(1)]), jr.call(jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", []), "getAt_1", [jr.call(jr.call(jr.call_static("AngleFactory", "getInstance_0", []), "getAt_1", [l_angle]), "getValue_0", [])])])
+        jr.call(jr.get_inherited(this, "UnitLayer", "hashtable"), "put_2", [jr.call(jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", []), "getAt_1", [jr.JInt(1)]), jr.call(jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", []), "getAt_1", [jr.to_i(jr.call(jr.call(jr.call_static("AngleFactory", "getInstance_0", []), "getAt_1", [l_angle]), "getValue_0", []))])])
         let l_salvo_interface = jr.aget(jr.call_inherited(this, "UnitLayer", "getPartInterfaceArray_0", []), jr.JInt(0))
         jr.call(l_salvo_interface, "process_3", [l_layer_manager, jr.to_s(l_angle), jr.to_s(jr.JInt(90))])
     jr.JNull
@@ -508,7 +508,7 @@ fn c1_m63__turnto(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> Nil
         }
             let l_angle_info = jr.call(jr.get_field(this, "rotationAnimationInterfaceP"), "getAngleInfoP_0", [])
-            let l_angle = jr.as_i(jr.call(jr.call_static("FrameUtil", "getInstance_0", []), "adjustAngleToFrameAngle_1", [jr.sub(jr.call(l_angle_info, "getAngle_0", []), jr.JInt(270))]))
+            let l_angle = jr.as_i(jr.call(jr.call_static("FrameUtil", "getInstance_0", []), "adjustAngleToFrameAngle_1", [jr.sub(jr.to_i(jr.call(l_angle_info, "getAngle_0", [])), jr.JInt(270))]))
             jr.call(jr.get_field(this, "rtsLogHelper"), "turnTo_8", [this, l_dx, l_dy, l_angle_info, l_angle, jr.get_field(this, "movementAngle"), jr.get(l_evading), jr.get(l_target_angle)])
             let l_game_key_event_factory = jr.call_static("GameKeyEventFactory", "getInstance_0", [])
             case jr.truth(case jr.truth(jr.eq(l_dx, jr.JInt(0))) { True -> jr.eq(l_dy, jr.JInt(0)) False -> jr.JBool(False) }) {
@@ -517,7 +517,7 @@ fn c1_m63__turnto(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.ret(jr.JBool(True))
             Nil
         }
-            False -> case jr.truth(jr.eq(jr.call(jr.get_field(this, "movementAngle"), "getValue_0", []), l_angle)) {
+            False -> case jr.truth(jr.eq(jr.to_i(jr.call(jr.get_field(this, "movementAngle"), "getValue_0", [])), l_angle)) {
             True -> {
             case jr.truth(case jr.truth(jr.gt(l_dx, jr.JInt(0))) { True -> jr.eq(jr.get_field(this, "movementAngle"), jr.get_field(jr.get_field(this, "angleFactory"), "LEFT")) False -> jr.JBool(False) }) {
                 True -> {
@@ -597,12 +597,12 @@ fn c1_m63__turnto(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 case jr.truth(jr.gt(l_delta_angle2, jr.JInt(0))) {
                     True -> {
                     jr.call(jr.get_field(this, "rtsLogHelper"), "rotateRight_1", [this])
-                    jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("Canvas", "RIGHT")])])
+                    jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("MidpCanvas", "RIGHT")])])
                     Nil
                 }
                     False -> {
                     jr.call(jr.get_field(this, "rtsLogHelper"), "rotateLeft_1", [this])
-                    jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("Canvas", "LEFT")])])
+                    jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("MidpCanvas", "LEFT")])])
                     Nil
                 }
                 }
@@ -677,7 +677,7 @@ fn c1_m66__tracktodxytargetangle(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.call(l_list, "size_0", []), jr.JInt(1))))
-                jr.for_loop("", fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
                 let l_steering_visitor = jr.call(l_list, "get_1", [jr.get(l_index)])
                 let l_any_type = jr.call(l_steering_visitor, "visit_1", [this])
                 case jr.truth(jr.eq(l_any_type, jr.JNull)) {
@@ -717,14 +717,14 @@ fn c1_m68__fireormove(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
                 False -> Nil
             }
-            jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("Canvas", "UP")])])
+            jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("MidpCanvas", "UP")])])
             Nil
         }
             False -> {
             jr.call(jr.get_field(this, "captionAnimationHelper"), "update_2", [jr.get_field(jr.call_static("CommonPhoneStrings", "getInstance_0", []), "FIRE"), jr.get_field(jr.get_field(this, "basicColorFactory"), "RED")])
             jr.call(jr.get_inherited(this, "UnitLayer", "rtsLayer2LogHelper"), "steeringFireOrStop_1", [this])
             jr.call(this, "allStop_0", [])
-            jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("Canvas", "KEY_NUM0")])])
+            jr.call(jr.call_inherited(this, "UnitLayer", "getGameKeyEventList_0", []), "add_1", [jr.call(l_game_key_event_factory, "getInstanceForKey_2", [this, jr.get_static("MidpCanvas", "KEY_NUM0")])])
             jr.call(jr.call_static("TrackingEventHandler", "getInstance_0", []), "fireEvent_1", [jr.call(this, "getTrackingEvent_0", [])])
             Nil
         }
@@ -1112,7 +1112,7 @@ fn c1_class() -> jr.Class {
             jr.Method("isSelfUpgradeable_0", [], False, c1_m90__isselfupgradeable), 
             jr.Method("getMaxResourceLoad_0", [], False, c1_m91__getmaxresourceload), 
             jr.Method("getPartialpositionlist_0", [], True, c1_m92__getpartialpositionlist), 
-            jr.Method("jinit_25", ["RemoteInfo", "PathFindingLayerInterface", "AdvancedRTSProperties", "GroupArr", "String", "String", "VehicleProperties", "Health", "Integer", "Sound", "LayerInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "Rectangle", "Direction", "int", "int", "int", "ViewPositionBase"], False, c1_jinit30)],
+            jr.Method("jinit_25", ["RemoteInfo", "PathFindingLayerInterface", "AdvancedRTSProperties", "GameGroupArr", "String", "String", "VehicleProperties", "Health", "Integer", "Sound", "LayerInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "GameRectangle", "Direction", "int", "int", "int", "ViewPositionBase"], False, c1_jinit30)],
         c1_jfields,
         c1_jclinit,
     )

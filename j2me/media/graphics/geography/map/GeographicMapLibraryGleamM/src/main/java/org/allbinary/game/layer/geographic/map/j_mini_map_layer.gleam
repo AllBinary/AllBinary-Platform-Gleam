@@ -93,7 +93,7 @@ fn c1_m12__paintdots(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_basic_color = jr.cell(jr.JNull)
         {
             let l_index = jr.cell(jr.as_i(l_length))
-            jr.for_loop("", fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
             jr.set(l_point, jr.call(l_local_position_list, "get_1", [jr.get(l_index)]))
             jr.set(l_basic_color, jr.call(l_local_basic_color_list, "get_1", [jr.get(l_index)]))
             jr.call(l_graphics, "setColor_1", [jr.call(jr.get(l_basic_color), "intValue_0", [])])
@@ -115,7 +115,7 @@ fn c1_m13__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_jinit7(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_geographic_map_interface, l_view_position] = jargs
-        jr.super_init("AllBinaryLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.new("Rectangle", [jr.call(jr.call_static("PointFactory", "getInstance_0", []), "createXY_2", [jr.JInt(0), jr.call(l_view_position, "getY_0", [])]), jr.call(jr.call(l_geographic_map_interface, "getAllBinaryTiledLayer_0", []), "getWidth_0", []), jr.call(jr.call(l_geographic_map_interface, "getAllBinaryTiledLayer_0", []), "getHeight_0", [])]), l_view_position])
+        jr.super_init("AllBinaryLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.new("GameRectangle", [jr.call(jr.call_static("PointFactory", "getInstance_0", []), "createXY_2", [jr.JInt(0), jr.call(l_view_position, "getY_0", [])]), jr.call(jr.call(l_geographic_map_interface, "getAllBinaryTiledLayer_0", []), "getWidth_0", []), jr.call(jr.call(l_geographic_map_interface, "getAllBinaryTiledLayer_0", []), "getHeight_0", [])]), l_view_position])
         c1_jfields(this)
         jr.set_field(this, "allBinaryTiledLayer", jr.call(l_geographic_map_interface, "getAllBinaryTiledLayer_0", []))
         jr.set_field(this, "geographicMapCellPositionFactory", jr.call(l_geographic_map_interface, "getGeographicMapCellPositionFactory_0", []))

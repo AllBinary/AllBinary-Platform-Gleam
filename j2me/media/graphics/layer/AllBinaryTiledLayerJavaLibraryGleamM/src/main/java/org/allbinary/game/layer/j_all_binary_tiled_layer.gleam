@@ -32,10 +32,10 @@ fn c1_m9__setcells(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_columns = jr.as_i(jr.call(this, "getColumns_0", []))
         {
             let l_col = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_col), l_columns) }, fn() { jr.incr(fn() { jr.get(l_col) }, fn(jv) { jr.set(l_col, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_col), l_columns) }, fn() { jr.incr(fn() { jr.get(l_col) }, fn(jv) { jr.set(l_col, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_rows) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_row), l_rows) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
                 jr.call(this, "setCell_3", [jr.get(l_col), jr.get(l_row), jr.aget(jr.aget(l_map_two_d_array, jr.get(l_row)), jr.get(l_col))])
                 Nil
             })
@@ -56,10 +56,10 @@ fn c1_m10__updatecells(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_columns = jr.as_i(jr.call(this, "getColumns_0", []))
         {
             let l_col = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_col), l_columns) }, fn() { jr.incr(fn() { jr.get(l_col) }, fn(jv) { jr.set(l_col, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_col), l_columns) }, fn() { jr.incr(fn() { jr.get(l_col) }, fn(jv) { jr.set(l_col, jv) }, 1, True) Nil }, fn() {
             {
                 let l_row = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_row), l_rows) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_row), l_rows) }, fn() { jr.incr(fn() { jr.get(l_row) }, fn(jv) { jr.set(l_row, jv) }, 1, True) Nil }, fn() {
                 case jr.truth(jr.eq(l_from_tile_id, jr.aget(jr.aget(l_map_two_d_array, jr.get(l_row)), jr.get(l_col)))) {
                     True -> {
                     jr.aset(jr.aget(l_map_two_d_array, jr.get(l_row)), jr.get(l_col), l_to_tile_id)

@@ -27,19 +27,19 @@ fn c1_m6__getnext(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_data] = jargs
         let l_length = jr.as_i(jr.alen(l_data))
         let l_i = jr.cell(jr.as_i(jr.sub(l_length, jr.JInt(1))))
-        jr.while_loop("", fn() { jr.ge(jr.aget(l_data, jr.sub(jr.get(l_i), jr.JInt(1))), jr.aget(l_data, jr.get(l_i))) }, fn() {
+        jr.while_simple(fn() { jr.ge(jr.aget(l_data, jr.sub(jr.get(l_i), jr.JInt(1))), jr.aget(l_data, jr.get(l_i))) }, fn() {
             jr.set(l_i, jr.as_i(jr.sub(jr.get(l_i), jr.JInt(1))))
             Nil
         })
         let l_j = jr.cell(jr.as_i(l_length))
-        jr.while_loop("", fn() { jr.le(jr.aget(l_data, jr.sub(jr.get(l_j), jr.JInt(1))), jr.aget(l_data, jr.sub(jr.get(l_i), jr.JInt(1)))) }, fn() {
+        jr.while_simple(fn() { jr.le(jr.aget(l_data, jr.sub(jr.get(l_j), jr.JInt(1))), jr.aget(l_data, jr.sub(jr.get(l_i), jr.JInt(1)))) }, fn() {
             jr.set(l_j, jr.as_i(jr.sub(jr.get(l_j), jr.JInt(1))))
             Nil
         })
         jr.call(this, "swap_3", [l_data, jr.sub(jr.get(l_i), jr.JInt(1)), jr.sub(jr.get(l_j), jr.JInt(1))])
         jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True)
         jr.set(l_j, jr.as_i(l_length))
-        jr.while_loop("", fn() { jr.lt(jr.get(l_i), jr.get(l_j)) }, fn() {
+        jr.while_simple(fn() { jr.lt(jr.get(l_i), jr.get(l_j)) }, fn() {
             jr.call(this, "swap_3", [l_data, jr.sub(jr.get(l_i), jr.JInt(1)), jr.sub(jr.get(l_j), jr.JInt(1))])
             jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True)
             jr.incr(fn() { jr.get(l_j) }, fn(jv) { jr.set(l_j, jv) }, -1, True)
@@ -66,7 +66,7 @@ fn c1_m8__factorial(this: jr.V, jargs: List(jr.V)) -> jr.V {
             True -> {
             {
                 let l_i = jr.cell(jr.as_i(jr.JInt(1)))
-                jr.for_loop("", fn() { jr.le(jr.get(l_i), l_data_length) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.le(jr.get(l_i), l_data_length) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
                 jr.compound(fn() { jr.get(l_temp) }, fn(jv) { jr.mul(jv, jr.to_j(jr.get(l_i))) }, fn(jv) { jr.set(l_temp, jv) })
                 Nil
             })
@@ -86,7 +86,7 @@ fn c1_m9__generate(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_static("System", "out"), "println_1", [l_iterations])
         {
             let l_count = jr.cell(jr.as_j(jr.JLong(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_count), jr.sub(l_iterations, jr.JLong(1))) }, fn() { jr.incr(fn() { jr.get(l_count) }, fn(jv) { jr.set(l_count, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_count), jr.sub(l_iterations, jr.JLong(1))) }, fn() { jr.incr(fn() { jr.get(l_count) }, fn(jv) { jr.set(l_count, jv) }, 1, True) Nil }, fn() {
             jr.call(this, "getNext_1", [l_data])
             jr.call(l_visitor, "visit_1", [this])
             Nil
@@ -103,7 +103,7 @@ fn c1_m10__main(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_data = jr.new_array("I", 1, [l__t_o_t_a_l])
         {
             let l_i = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_loop("", fn() { jr.lt(jr.get(l_i), l__t_o_t_a_l) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
+            jr.for_simple(fn() { jr.lt(jr.get(l_i), l__t_o_t_a_l) }, fn() { jr.incr(fn() { jr.get(l_i) }, fn(jv) { jr.set(l_i, jv) }, 1, True) Nil }, fn() {
             jr.aset(l_data, jr.get(l_i), jr.as_i(jr.get(l_i)))
             Nil
         })

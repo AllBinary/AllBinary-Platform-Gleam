@@ -139,10 +139,10 @@ fn c1_m17__left(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m18__initinputprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "UP"), jr.new("ScrollMapUpGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "DOWN"), jr.new("ScrollMapDownGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM9"), jr.new("ScrollMapRightGameInputProcessor", [this]))
-        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("Canvas", "KEY_NUM7"), jr.new("ScrollMapLeftGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "UP"), jr.new("ScrollMapUpGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "DOWN"), jr.new("ScrollMapDownGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM9"), jr.new("ScrollMapRightGameInputProcessor", [this]))
+        jr.aset(jr.get_field(this, "inputProcessorArray"), jr.get_static("MidpCanvas", "KEY_NUM7"), jr.new("ScrollMapLeftGameInputProcessor", [this]))
         jr.call_static("GameInputProcessorUtil", "init_1", [jr.get_field(this, "inputProcessorArray")])
     jr.JNull
 }
@@ -161,7 +161,7 @@ fn c1_m20__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
             let l_key = jr.cell(jr.as_i(jr.JInt(0)))
             {
                 let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-                jr.for_loop("", fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
                 let l_game_key_event = jr.call(jr.get_field(this, "inputList"), "get_1", [jr.get(l_index)])
                 jr.set(l_key, jr.as_i(jr.call(l_game_key_event, "getKey_0", [])))
                 jr.call(this, "processInputKey_1", [jr.get(l_key)])
