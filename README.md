@@ -26,3 +26,9 @@ Travis Berthelot travisberthelot@allbinary.com
 ## Instructions
 
 Use the instructions from https://github.com/AllBinary/AllBinary-Platform
+
+<!-- polyglot-cards -->
+## Language Honors
+
+<a href="https://github.com/AllBinary/LanguageCreators/blob/main/LouisPilfold_Gleam.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/LouisPilfold_Gleam.png" width="400" alt="Louis Pilfold — Gleam"></a>
+<!-- /polyglot-cards -->
