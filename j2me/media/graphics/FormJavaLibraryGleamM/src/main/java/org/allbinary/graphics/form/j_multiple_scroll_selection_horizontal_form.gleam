@@ -121,7 +121,7 @@ fn c1_m15__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     }
                         False -> {
                         jr.set_field(this, "logged", jr.JBool(True))
-                        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("painting beyond maxx: ")]), "appendint_1", [jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", [])]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "canvasStrings"), "PAINT")])
+                        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("painting beyond maxx: ")]), "appendint_1", [jr.to_i(jr.call(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "rectangle"), "getMaxX_0", []))]), "toString_0", []), this, jr.get_field(jr.get_inherited(this, "MultipleScrollSelectionHorizontalForm", "canvasStrings"), "PAINT")])
                         Nil
                     }
                     }

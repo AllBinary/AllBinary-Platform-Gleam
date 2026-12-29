@@ -285,7 +285,7 @@ fn c1_m17__getgeographicmapcellpositionfactoryinterface(this: jr.V, jargs: List(
 }
 
 fn c1_m18__getgeographicmapcelltypefactory(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.get_field(this, "geographicMapCellTypeFactory_BasicGeographicMap")
+    jr.get_field(this, "geographicMapCellTypeFactory_pBasicGeographicMap")
 }
 
 fn c1_m19__getid(this: jr.V, jargs: List(jr.V)) -> jr.V {
@@ -330,7 +330,7 @@ fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
         c1_jfields(this)
         jr.set_field(this, "geographicMapCellPositionFactoryInterface", l_geographic_map_cell_position_factory_interface)
         jr.set_field(this, "geographicMapCellPositionFactory", jr.call(l_geographic_map_cell_position_base_factory, "getInstance_1", [this]))
-        jr.set_field(this, "geographicMapCellTypeFactory_BasicGeographicMap", l_geographic_map_cell_type_factory)
+        jr.set_field(this, "geographicMapCellTypeFactory_pBasicGeographicMap", l_geographic_map_cell_type_factory)
     this
 }
 
@@ -341,7 +341,7 @@ fn c1_class() -> jr.Class {
         "SimpleGeographicMap",
         ["GeographicMapInterface"],
         False,
-        [#("mathUtil", jr.JNull), #("geographicMapCellPositionFactory", jr.JNull), #("geographicMapCellPositionFactoryInterface", jr.JNull), #("geographicMapCellTypeFactory_BasicGeographicMap", jr.JNull)],
+        [#("mathUtil", jr.JNull), #("geographicMapCellPositionFactory", jr.JNull), #("geographicMapCellPositionFactoryInterface", jr.JNull), #("geographicMapCellTypeFactory_pBasicGeographicMap", jr.JNull)],
         [#("NULL_BASIC_GEOGRAPHIC_MAP_ARRAY", jr.JNull)],
         [
             jr.Method("getCellPosition_2", ["int", "GeographicMapCellPosition"], False, c1_m7__getcellposition), 

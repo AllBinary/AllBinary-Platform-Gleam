@@ -23,7 +23,7 @@ fn c1_m5__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_time_fired_interface = jr.call_inherited(this, "TimedFireAI", "getOwnerLayerInterface_0", [])
         case jr.truth(case jr.truth(jr.call(jr.get_field(this, "maxFireDelayTimeHelper"), "isTime_1", [jr.get_field(jr.call_static("GameTickTimeDelayHelperFactory", "getInstance_0", []), "startTime")])) { True -> jr.lt(jr.add(jr.call(l_time_fired_interface, "getLastFireTime_0", []), jr.get_field(jr.get_field(this, "maxFireDelayTimeHelper"), "delay")), jr.call(jr.get_field(this, "maxFireDelayTimeHelper"), "getStartTime_0", [])) False -> jr.JBool(False) }) {
             True -> {
-            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+            jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
             jr.set_field(jr.get_field(this, "maxFireDelayTimeHelper"), "delay", jr.get_field(this, "delay"))
             Nil
         }

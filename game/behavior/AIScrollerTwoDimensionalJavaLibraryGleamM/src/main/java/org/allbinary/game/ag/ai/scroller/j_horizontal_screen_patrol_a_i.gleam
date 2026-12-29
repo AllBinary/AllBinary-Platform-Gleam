@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class HorizontalScreenPatrolAI
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("Canvas", "LEFT")))
+    jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("MidpCanvas", "LEFT")))
     jr.set_field(this, "displayInfoSingleton", jr.call_static("DisplayInfoSingleton", "getInstance_0", []))
     jr.set_field(this, "firingX", jr.as_i(jr.call(jr.get_field(this, "displayInfoSingleton"), "getLastHalfWidth_0", [])))
     jr.set_field(this, "firedIndex", jr.as_i(jr.JInt(0)))
@@ -44,7 +44,7 @@ fn c1_m11__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             case jr.truth(case jr.truth(jr.lt(l_current_owner_layer_x, jr.get_field(this, "firingX"))) { True -> jr.gt(l_current_owner_layer_x, jr.neg(jr.call(l_layer_interface, "getWidth_0", []))) False -> jr.JBool(False) }) {
                 True -> {
-                jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+                jr.call_super("BasicAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
                 let l_game_layer_manager = l_all_binary_layer_manager
                 let l__f_i_r_e = jr.cell(jr.as_i(jr.shr(jr.add(jr.call(jr.call(l_game_layer_manager, "getGameInfo_0", []), "getCurrentLevel_0", []), jr.JInt(12)), jr.JInt(2))))
                 case jr.truth(jr.gt(jr.get(l__f_i_r_e), jr.get_field(this, "MAX_FIRE"))) {

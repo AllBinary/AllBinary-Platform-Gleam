@@ -9,7 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class FullScreenPaintableFactory
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "paintable", jr.call_static("NullPaintable", "getInstance_0", []))
+    jr.set_field(this, "paintable", jr.call_static("FullScreenPaintable", "getInstance_0", []))
     jr.JNull
 }
 

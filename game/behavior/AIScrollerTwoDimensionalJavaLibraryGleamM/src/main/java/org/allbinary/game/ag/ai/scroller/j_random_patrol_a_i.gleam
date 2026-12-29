@@ -28,7 +28,7 @@ fn c1_m4__processai(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_inherited(this, "RandomPatrolAI", "keyDirection")])
         case jr.truth(jr.get_field(this, "changedDirection")) {
             True -> {
-            jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("Canvas", "KEY_NUM1")])
+            jr.call_super("BasePatrolAI", this, "processKeyAI_1", [jr.get_static("MidpCanvas", "KEY_NUM1")])
             jr.call(this, "updateRandomDistance_0", [])
             jr.set_field(this, "changedDirection", jr.JBool(False))
             Nil

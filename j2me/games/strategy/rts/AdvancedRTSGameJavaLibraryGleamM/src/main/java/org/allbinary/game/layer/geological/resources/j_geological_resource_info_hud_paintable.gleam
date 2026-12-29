@@ -39,21 +39,21 @@ fn c1_m6__updateselectioninfo(this: jr.V, jargs: List(jr.V)) -> jr.V {
         })
             Nil
         }
-        jr.call(jr.get_field(this, "keyvalueDrawString_GeologicalResourceInfoHudPaintable"), "update_2", [jr.call(jr.call_inherited(this, "GeologicalResourceInfoHudPaintable", "getPrimitiveLongUtil_0", []), "getCharArray_1", [jr.get(l_total)]), jr.call(jr.call_inherited(this, "GeologicalResourceInfoHudPaintable", "getPrimitiveLongUtil_0", []), "getCurrentTotalDigits_0", [])])
+        jr.call(jr.get_field(this, "keyvalueDrawString_pGeologicalResourceInfoHudPaintable"), "update_2", [jr.call(jr.call_inherited(this, "GeologicalResourceInfoHudPaintable", "getPrimitiveLongUtil_0", []), "getCharArray_1", [jr.get(l_total)]), jr.call(jr.call_inherited(this, "GeologicalResourceInfoHudPaintable", "getPrimitiveLongUtil_0", []), "getCurrentTotalDigits_0", [])])
     jr.JNull
 }
 
 fn c1_m7__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         jr.call_super("WaypointInfoHudPaintable", this, "paint_1", [l_graphics])
-        jr.call(jr.get_field(this, "keyvalueDrawString_GeologicalResourceInfoHudPaintable"), "paint_2", [l_graphics, jr.add(jr.get_inherited(this, "GeologicalResourceInfoHudPaintable", "y"), jr.get_field(this, "fontHeight"))])
+        jr.call(jr.get_field(this, "keyvalueDrawString_pGeologicalResourceInfoHudPaintable"), "paint_2", [l_graphics, jr.add(jr.get_inherited(this, "GeologicalResourceInfoHudPaintable", "y"), jr.get_field(this, "fontHeight"))])
     jr.JNull
 }
 
 fn c1_jinit4(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.super_init("WaypointInfoHudPaintable", this, [])
     c1_jfields(this)
-        jr.set_field(this, "keyvalueDrawString_GeologicalResourceInfoHudPaintable", jr.new("KeyValueDrawCharArray", [jr.get_static("GeologicalResourceInfoHudPaintable", "RESOURCES"), jr.get_inherited(this, "GeologicalResourceInfoHudPaintable", "textX")]))
+        jr.set_field(this, "keyvalueDrawString_pGeologicalResourceInfoHudPaintable", jr.new("KeyValueDrawCharArray", [jr.get_static("GeologicalResourceInfoHudPaintable", "RESOURCES"), jr.get_inherited(this, "GeologicalResourceInfoHudPaintable", "textX")]))
     this
 }
 
@@ -64,7 +64,7 @@ fn c1_class() -> jr.Class {
         "WaypointInfoHudPaintable",
         [],
         False,
-        [#("keyvalueDrawString_GeologicalResourceInfoHudPaintable", jr.JNull), #("fontHeight", jr.JInt(0))],
+        [#("keyvalueDrawString_pGeologicalResourceInfoHudPaintable", jr.JNull), #("fontHeight", jr.JInt(0))],
         [#("RESOURCES", jr.JStr("Resources: "))],
         [
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m5__updatemeasurement), 

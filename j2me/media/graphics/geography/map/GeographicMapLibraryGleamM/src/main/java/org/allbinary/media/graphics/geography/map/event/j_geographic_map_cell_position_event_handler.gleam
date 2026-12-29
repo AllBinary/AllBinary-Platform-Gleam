@@ -70,39 +70,42 @@ fn c1_m8__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m9__fireremoveevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
-        let l_list = jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "eventListenerInterfaceList")
         {
-            let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
-            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
-            jr.try_catch(fn() {
-                let l_mini_map_layer = jr.call(jr.get_field(this, "list"), "get_1", [jr.get(l_index)])
-                jr.call(l_mini_map_layer, "onRemoveGeographicMapCellPositionEvent_1", [l_event_object])
+            let l_list = jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "eventListenerInterfaceList")
+            {
+                let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.try_catch(fn() {
+                    let l_mini_map_layer = jr.call(jr.get_field(this, "list"), "get_1", [jr.get(l_index)])
+                    jr.call(l_mini_map_layer, "onRemoveGeographicMapCellPositionEvent_1", [l_event_object])
+                    Nil
+                }, [#(["Exception"], fn(l_e) { {
+                    jr.call(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+                    Nil
+                } })], fn() { Nil })
                 Nil
-            }, [#(["Exception"], fn(l_e) { {
-                jr.call(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+            })
                 Nil
-            } })], fn() { Nil })
-            Nil
-        })
-            Nil
-        }
-        let l_event_listener_interface = jr.cell(jr.JNull)
-        let l_geographic_map_cell_position_event_listener_interface = jr.cell(jr.JNull)
-        let l_size = jr.as_i(jr.call(l_list, "size_0", []))
-        {
-            let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
-            jr.try_catch(fn() {
-                jr.set(l_event_listener_interface, jr.call(l_list, "get_1", [jr.get(l_index)]))
-                jr.set(l_geographic_map_cell_position_event_listener_interface, jr.get(l_event_listener_interface))
-                jr.call(jr.get(l_geographic_map_cell_position_event_listener_interface), "onRemoveGeographicMapCellPositionEvent_1", [l_event_object])
+            }
+            let l_event_listener_interface = jr.cell(jr.JNull)
+            let l_geographic_map_cell_position_event_listener_interface = jr.cell(jr.JNull)
+            let l_size = jr.as_i(jr.call(l_list, "size_0", []))
+            {
+                let l_index = jr.cell(jr.as_i(jr.JInt(0)))
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.try_catch(fn() {
+                    jr.set(l_event_listener_interface, jr.call(l_list, "get_1", [jr.get(l_index)]))
+                    jr.set(l_geographic_map_cell_position_event_listener_interface, jr.get(l_event_listener_interface))
+                    jr.call(jr.get(l_geographic_map_cell_position_event_listener_interface), "onRemoveGeographicMapCellPositionEvent_1", [l_event_object])
+                    Nil
+                }, [#(["Exception"], fn(l_e) { {
+                    jr.call(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+                    Nil
+                } })], fn() { Nil })
                 Nil
-            }, [#(["Exception"], fn(l_e) { {
-                jr.call(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "GeographicMapCellPositionEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+            })
                 Nil
-            } })], fn() { Nil })
-            Nil
-        })
+            }
             Nil
         }
     jr.JNull

@@ -10,7 +10,7 @@ pub fn jclasses() -> List(jr.Class) {
 
 fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "logUtil", jr.call_static("LogUtil", "getInstance_0", []))
-    jr.set_field(this, "unitWaypointStrings_UnitWaypointBehavior2", jr.call_static("UnitWaypointStrings", "getInstance_0", []))
+    jr.set_field(this, "unitWaypointStrings_pUnitWaypointBehavior2", jr.call_static("UnitWaypointStrings", "getInstance_0", []))
     jr.set_field(this, "basicColorFactory", jr.call_static("BasicColorFactory", "getInstance_0", []))
     jr.set_field(this, "layerDistanceUtil", jr.call_static("LayerDistanceUtil", "getInstance_0", []))
     jr.set_field(this, "pathFindingThreadPool", jr.call_static("PathFindingThreadPool", "getInstance_0", []))
@@ -197,7 +197,7 @@ fn c1_m24__settarget(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_layer_interface, l_another_target_distance] = jargs
     let l_another_target_distance = jr.as_i(l_another_target_distance)
         jr.call(jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "waypoint2LogHelperP"), "setTarget_4", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), this, l_layer_interface, l_another_target_distance])
-        jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "TARGET"), jr.get_field(jr.call_static("BasicColorFactory", "getInstance_0", []), "GREEN")])
+        jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "TARGET"), jr.get_field(jr.call_static("BasicColorFactory", "getInstance_0", []), "GREEN")])
         jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "setLoad_1", [jr.JInt(0)])
         jr.call_inherited(this, "UnitWaypointBehavior2", "setCurrentTargetDistance_1", [l_another_target_distance])
         jr.call_inherited(this, "UnitWaypointBehavior2", "setCurrentTargetLayerInterface_1", [l_layer_interface])
@@ -237,7 +237,7 @@ fn c1_m25__settargetpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
             case jr.truth(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "currentTargetLayerInterfaceP"), "isDestroyed_0", [])) {
                 True -> {
                 jr.call(jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "waypoint2LogHelperP"), "setTargetPath_1", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer")])
-                jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "KILL"), jr.get_field(jr.get_field(this, "basicColorFactory"), "ORANGE")])
+                jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "KILL"), jr.get_field(jr.get_field(this, "basicColorFactory"), "ORANGE")])
                 jr.call(this, "clearTarget_0", [])
                 jr.ret(jr.JNull)
                 Nil
@@ -278,8 +278,8 @@ fn c1_m27__processwaypoint(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "waypoint2LogHelperP"), "processWaypoint_4", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), this, l_target_layer, l_size])
             case jr.truth(jr.call(l_target_layer, "isDestroyed_0", [])) {
                 True -> {
-                jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "WAYPOINT_DESTROYED_SHORT"), jr.get_field(jr.get_field(this, "basicColorFactory"), "YELLOW")])
-                jr.call(this, "removeWaypoint_2", [l_target_layer, jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "WAYPOINT_DESTROYED")])
+                jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "WAYPOINT_DESTROYED_SHORT"), jr.get_field(jr.get_field(this, "basicColorFactory"), "YELLOW")])
+                jr.call(this, "removeWaypoint_2", [l_target_layer, jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "WAYPOINT_DESTROYED")])
                 Nil
             }
                 False -> {
@@ -298,8 +298,8 @@ fn c1_m27__processwaypoint(this: jr.V, jargs: List(jr.V)) -> jr.V {
                         True -> {
                         let l_old_waypoint_layer = jr.get_inherited(this, "UnitWaypointBehavior2", "currentTargetLayerInterfaceP")
                         jr.call(jr.call(jr.call(l_old_waypoint_layer, "getWaypointBehavior_0", []), "getWaypoint_0", []), "visit_1", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer")])
-                        jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "ALL_VISITED_SHORT"), jr.get_field(jr.get_field(this, "basicColorFactory"), "GREEN")])
-                        jr.call(this, "removeWaypoint_2", [jr.get_inherited(this, "UnitWaypointBehavior2", "currentTargetLayerInterfaceP"), jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "ALL_VISITED")])
+                        jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "ALL_VISITED_SHORT"), jr.get_field(jr.get_field(this, "basicColorFactory"), "GREEN")])
+                        jr.call(this, "removeWaypoint_2", [jr.get_inherited(this, "UnitWaypointBehavior2", "currentTargetLayerInterfaceP"), jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "ALL_VISITED")])
                         Nil
                     }
                         False -> Nil
@@ -313,7 +313,7 @@ fn c1_m27__processwaypoint(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     case jr.truth(jr.eq(jr.get_inherited(this, "UnitWaypointBehavior2", "waypointPathsListP"), jr.JNull)) {
                         True -> {
                         jr.set_field(this, "waitingOnWaypointPath", jr.JBool(True))
-                        jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "THINKING"), jr.get_field(jr.get_field(this, "basicColorFactory"), "GREEN")])
+                        jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "THINKING"), jr.get_field(jr.get_field(this, "basicColorFactory"), "GREEN")])
                         jr.call(this, "runWaypointPathTask_1", [l_target_layer])
                         jr.ret(jr.JNull)
                         Nil
@@ -341,7 +341,7 @@ fn c1_m28__wander(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "currentGeographicMapCellHistoryP"), "isAllVisited2_0", [])) {
             True -> {
             jr.call(jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "waypoint2LogHelperP"), "wander_1", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer")])
-            jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "WANDERING"), jr.get_field(jr.get_field(this, "basicColorFactory"), "RED")])
+            jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "WANDERING"), jr.get_field(jr.get_field(this, "basicColorFactory"), "RED")])
             jr.call(jr.get_field(this, "wanderPathsList"), "clear_0", [])
             jr.call(jr.get_field(this, "wanderPathsList"), "add_1", [jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getSurroundingGeographicMapCellPositionList_0", [])])
             jr.call_inherited(this, "UnitWaypointBehavior2", "setRandomGeographicMapCellHistory_1", [jr.get_field(this, "wanderPathsList")])
@@ -351,7 +351,7 @@ fn c1_m28__wander(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         jr.call(this, "visitIfAtMidPoint_1", [jr.call_inherited(this, "UnitWaypointBehavior2", "getCurrentPathGeographicMapCellPosition_0", [])])
         jr.call(this, "updateCurrentPathGeographicMapCellPosition_0", [])
-        jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "trackTo_1", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "NEXT_PATH_NODE")])
+        jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "trackTo_1", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "NEXT_PATH_NODE")])
     jr.JNull
 }
 
@@ -457,7 +457,7 @@ fn c1_m30__processtargetlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.ne(jr.get_field(this, "targetWithoutCachedPathLayerInterface"), jr.call_static("CollidableDestroyableDamageableLayer", "getNullInstance_0", []))) {
             True -> {
             jr.set_field(this, "waitingOnTargetPath", jr.JBool(True))
-            jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "THINKING_ABOUT_TARGET"), jr.get_field(jr.get_field(this, "basicColorFactory"), "GREEN")])
+            jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "THINKING_ABOUT_TARGET"), jr.get_field(jr.get_field(this, "basicColorFactory"), "GREEN")])
             jr.call(this, "runWaypointPathTask_1", [jr.get_inherited(this, "UnitWaypointBehavior2", "currentTargetLayerInterfaceP")])
             Nil
         }
@@ -474,7 +474,7 @@ fn c1_m31__processtargeting(this: jr.V, jargs: List(jr.V)) -> jr.V {
             case jr.truth(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "currentTargetLayerInterfaceP"), "isDestroyed_0", [])) {
                 True -> {
                 jr.call(jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "waypoint2LogHelperP"), "targetDestroyed_1", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer")])
-                jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "KILL"), jr.get_field(jr.get_field(this, "basicColorFactory"), "ORANGE")])
+                jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "KILL"), jr.get_field(jr.get_field(this, "basicColorFactory"), "ORANGE")])
                 jr.call(this, "clearTarget_0", [])
                 jr.ret(jr.JNull)
                 Nil
@@ -511,7 +511,7 @@ fn c1_m31__processtargeting(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 False -> {
                 case jr.truth(jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "showMoreCaptionStates")) {
                     True -> {
-                    jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "STOP"), jr.get_field(jr.get_field(this, "basicColorFactory"), "YELLOW")])
+                    jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "STOP"), jr.get_field(jr.get_field(this, "basicColorFactory"), "YELLOW")])
                     Nil
                 }
                     False -> Nil
@@ -554,8 +554,8 @@ fn c1_m33__setwaypointpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> {
             jr.call(jr.call(jr.call(l_waypoint_layer, "getWaypointBehavior_0", []), "getWaypoint_0", []), "visit_1", [jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer")])
-            jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "ALREADY_THERE_SHORT"), jr.get_field(jr.get_field(this, "basicColorFactory"), "YELLOW")])
-            jr.call(this, "removeWaypoint_2", [l_waypoint_layer, jr.get_field(jr.get_field(this, "unitWaypointStrings_UnitWaypointBehavior2"), "ALREADY_THERE")])
+            jr.call(jr.call(jr.get_inherited(this, "UnitWaypointBehavior2", "associatedAdvancedRTSGameLayer"), "getCaptionAnimationHelper_0", []), "update_2", [jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "ALREADY_THERE_SHORT"), jr.get_field(jr.get_field(this, "basicColorFactory"), "YELLOW")])
+            jr.call(this, "removeWaypoint_2", [l_waypoint_layer, jr.get_field(jr.get_field(this, "unitWaypointStrings_pUnitWaypointBehavior2"), "ALREADY_THERE")])
             Nil
         }
         }
@@ -657,7 +657,7 @@ fn c1_m43__getcurrenttargetingstatestring(this: jr.V, jargs: List(jr.V)) -> jr.V
             jr.call(l_string_buffer, "append_1", [jr.JStr(" with ")])
             jr.call(l_string_buffer, "append_1", [jr.get_static("UnitWaypointBehavior2", "TARGET_DISTANCE")])
             jr.call(l_string_buffer, "append_1", [jr.get_field(jr.get_inherited(this, "UnitWaypointBehavior2", "commonSeps"), "SPACE")])
-            jr.call(l_string_buffer, "appendint_1", [jr.call_inherited(this, "UnitWaypointBehavior2", "getCurrentTargetDistance_0", [])])
+            jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call_inherited(this, "UnitWaypointBehavior2", "getCurrentTargetDistance_0", []))])
             Nil
         }
             False -> Nil
@@ -724,7 +724,7 @@ fn c1_class() -> jr.Class {
         "UnitWaypointBehavior",
         [],
         False,
-        [#("logUtil", jr.JNull), #("unitWaypointStrings_UnitWaypointBehavior2", jr.JNull), #("basicColorFactory", jr.JNull), #("layerDistanceUtil", jr.JNull), #("pathFindingThreadPool", jr.JNull), #("progressTimeDelayHelper", jr.JNull), #("wanderPathsList", jr.JNull), #("waypointPathRunnable", jr.JNull), #("sensorRange", jr.JInt(0)), #("closeRange", jr.JInt(0)), #("nextUnvisitedPathGeographicMapCellPosition", jr.JNull), #("afterNextUnvisitedPathGeographicMapCellPosition", jr.JNull), #("waitingOnTargetPath", jr.JBool(False)), #("waitingOnWaypointPath", jr.JBool(False)), #("targetWithoutCachedPathLayerInterface", jr.JNull), #("buildingSteeringVisitor", jr.JNull)],
+        [#("logUtil", jr.JNull), #("unitWaypointStrings_pUnitWaypointBehavior2", jr.JNull), #("basicColorFactory", jr.JNull), #("layerDistanceUtil", jr.JNull), #("pathFindingThreadPool", jr.JNull), #("progressTimeDelayHelper", jr.JNull), #("wanderPathsList", jr.JNull), #("waypointPathRunnable", jr.JNull), #("sensorRange", jr.JInt(0)), #("closeRange", jr.JInt(0)), #("nextUnvisitedPathGeographicMapCellPosition", jr.JNull), #("afterNextUnvisitedPathGeographicMapCellPosition", jr.JNull), #("waitingOnTargetPath", jr.JBool(False)), #("waitingOnWaypointPath", jr.JBool(False)), #("targetWithoutCachedPathLayerInterface", jr.JNull), #("buildingSteeringVisitor", jr.JNull)],
         [#("runningWaypointPathList", jr.JNull), #("TARGET_DISTANCE", jr.JStr("Target Distance")), #("TARGET_LAYER", jr.JStr("Target Layer"))],
         [
             jr.Method("initRange_1", ["int"], False, c1_m17__initrange), 

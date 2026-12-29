@@ -9,8 +9,8 @@ pub fn jclasses() -> List(jr.Class) {
 // class BasePatrolAI
 
 fn c1_jfields(this: jr.V) -> jr.V {
-    jr.set_field(this, "lastKeyDirection", jr.as_i(jr.get_static("Canvas", "RIGHT")))
-    jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("Canvas", "RIGHT")))
+    jr.set_field(this, "lastKeyDirection", jr.as_i(jr.get_static("MidpCanvas", "RIGHT")))
+    jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("MidpCanvas", "RIGHT")))
     jr.JNull
 }
 
@@ -49,16 +49,16 @@ fn c1_m13__changedirectionifreachedpacingareamax(this: jr.V, jargs: List(jr.V)) 
 }
 
 fn c1_m14__nextdirection(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        case jr.truth(jr.eq(jr.get_field(this, "lastKeyDirection"), jr.get_static("Canvas", "LEFT"))) {
+        case jr.truth(jr.eq(jr.get_field(this, "lastKeyDirection"), jr.get_static("MidpCanvas", "LEFT"))) {
             True -> {
-            jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("Canvas", "RIGHT")))
+            jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("MidpCanvas", "RIGHT")))
             jr.set_field(this, "lastKeyDirection", jr.as_i(jr.get_field(this, "keyDirection")))
             jr.set_field(this, "xTotalDistance", jr.as_i(jr.JInt(0)))
             Nil
         }
-            False -> case jr.truth(jr.eq(jr.get_field(this, "lastKeyDirection"), jr.get_static("Canvas", "RIGHT"))) {
+            False -> case jr.truth(jr.eq(jr.get_field(this, "lastKeyDirection"), jr.get_static("MidpCanvas", "RIGHT"))) {
             True -> {
-            jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("Canvas", "LEFT")))
+            jr.set_field(this, "keyDirection", jr.as_i(jr.get_static("MidpCanvas", "LEFT")))
             jr.set_field(this, "lastKeyDirection", jr.as_i(jr.get_field(this, "keyDirection")))
             jr.set_field(this, "xTotalDistance", jr.as_i(jr.JInt(0)))
             Nil

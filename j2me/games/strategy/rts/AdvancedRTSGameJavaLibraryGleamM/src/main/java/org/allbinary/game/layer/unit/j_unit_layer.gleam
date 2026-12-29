@@ -12,7 +12,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "basicColorFactory", jr.call_static("BasicColorFactory", "getInstance_0", []))
     jr.set_field(this, "groupCommonFactory", jr.call_static("GroupCommonFactory", "getInstance_0", []))
     jr.set_field(this, "layerPartialCellPositionsUtil", jr.call_static("LayerPartialCellPositionsUtil", "getInstance_0", []))
-    jr.set_field(this, "layerDistanceUtil_UnitLayer", jr.call_static("LayerDistanceUtil", "getInstance_0", []))
+    jr.set_field(this, "layerDistanceUtil_pUnitLayer", jr.call_static("LayerDistanceUtil", "getInstance_0", []))
     jr.set_field(this, "angleFactory", jr.call_static("AngleFactory", "getInstance_0", []))
     jr.set_field(this, "cellPositionFactory", jr.call_static("CellPositionFactory", "getInstance_0", []))
     jr.set_field(this, "accelerationBasicDecimal", jr.new("BasicDecimal", [jr.JInt(1600)]))
@@ -200,7 +200,7 @@ fn c1_m40__setclosestgeographicmapcellhistory(this: jr.V, jargs: List(jr.V)) -> 
             jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
             let l_geographic_map_cell_position_basic_array_list = jr.call(l_paths_list, "get_1", [jr.get(l_index)])
             let l_geographic_map_cell_position = jr.call(l_geographic_map_cell_position_basic_array_list, "get_1", [jr.sub(jr.call(l_geographic_map_cell_position_basic_array_list, "size_0", []), jr.JInt(1))])
-            jr.set(l_current_distance, jr.as_i(jr.call(jr.get_field(this, "layerDistanceUtil_UnitLayer"), "getDistanceAt_2", [this, jr.call(l_geographic_map_cell_position, "getMidPoint_0", [])])))
+            jr.set(l_current_distance, jr.as_i(jr.call(jr.get_field(this, "layerDistanceUtil_pUnitLayer"), "getDistanceAt_2", [this, jr.call(l_geographic_map_cell_position, "getMidPoint_0", [])])))
             case jr.truth(jr.lt(jr.get(l_current_distance), jr.get(l_shortest_distance))) {
                 True -> {
                 jr.set(l_shortest_distance, jr.as_i(jr.get(l_current_distance)))
@@ -272,7 +272,7 @@ fn c1_m45__initrangehack(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_sensor_range = jr.as_i(jr.mul(jr.get_field(this, "weaponRange"), jr.get_static("UnitLayer", "SENSOR_RANGE_MULTIPLIER")))
         jr.set_inherited(this, "UnitLayer", "initSensorRangeAnimation", jr.call_static("AdjustedCircleAnimation", "createW_4", [l_sensor_range, l_sensor_range, jr.call_inherited(this, "UnitLayer", "getWidth_0", []), jr.get_field(jr.get_field(this, "basicColorFactory"), "RED")]))
         jr.call(jr.call(this, "getUnitWaypointBehavior_0", []), "initRange_1", [jr.get_field(this, "weaponRange")])
-        jr.set_field(jr.get_inherited(this, "UnitLayer", "fireTimeHelper"), "delay", jr.as_i(jr.to_i(jr.call(l_weapon_properties, "getReloadTime_0", []))))
+        jr.set_field(jr.get_inherited(this, "UnitLayer", "fireTimeHelper"), "delay", jr.to_i(jr.call(l_weapon_properties, "getReloadTime_0", [])))
     jr.JNull
 }
 
@@ -508,7 +508,7 @@ fn c1_m63__turnto(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> Nil
         }
             let l_angle_info = jr.call(jr.get_field(this, "rotationAnimationInterfaceP"), "getAngleInfoP_0", [])
-            let l_angle = jr.as_i(jr.call(jr.call_static("FrameUtil", "getInstance_0", []), "adjustAngleToFrameAngle_1", [jr.sub(jr.to_i(jr.call(l_angle_info, "getAngle_0", [])), jr.JInt(270))]))
+            let l_angle = jr.as_i(jr.call(jr.call_static("FrameUtil", "getInstance_0", []), "adjustAngleToFrameAngle_1", [jr.sub(jr.call(l_angle_info, "getAngle_0", []), jr.JInt(270))]))
             jr.call(jr.get_field(this, "rtsLogHelper"), "turnTo_8", [this, l_dx, l_dy, l_angle_info, l_angle, jr.get_field(this, "movementAngle"), jr.get(l_evading), jr.get(l_target_angle)])
             let l_game_key_event_factory = jr.call_static("GameKeyEventFactory", "getInstance_0", [])
             case jr.truth(case jr.truth(jr.eq(l_dx, jr.JInt(0))) { True -> jr.eq(l_dy, jr.JInt(0)) False -> jr.JBool(False) }) {
@@ -1051,7 +1051,7 @@ fn c1_class() -> jr.Class {
         "AdvancedRTSGameLayer",
         ["BuildingEventListenerInterface", "TrackingEventListenerInterface"],
         False,
-        [#("basicColorFactory", jr.JNull), #("groupCommonFactory", jr.JNull), #("layerPartialCellPositionsUtil", jr.JNull), #("layerDistanceUtil_UnitLayer", jr.JNull), #("angleFactory", jr.JNull), #("cellPositionFactory", jr.JNull), #("maxResourceLoad", jr.JShort(0)), #("vehicleProperties", jr.JNull), #("accelerationBasicDecimal", jr.JNull), #("decelerationBasicDecimal", jr.JNull), #("trackingEvent", jr.JNull), #("damageFloaters", jr.JNull), #("damageFloatersPaintableInterface", jr.JNull), #("healthBar", jr.JNull), #("moveSoundInterface", jr.JNull), #("initResourceAnimation", jr.JNull), #("resourceAnimation", jr.JNull), #("initPathAnimation", jr.JNull), #("pathAnimation", jr.JNull), #("captionAnimationHelper", jr.JNull), #("decalAnimation", jr.JNull), #("waypointLayerInterfaceFactoryInterface", jr.JNull), #("resourceLoad", jr.JInt(0)), #("weaponRange", jr.JInt(0)), #("rtsLogHelper", jr.JNull), #("rotationAnimationInterfaceP", jr.JNull), #("movementAngle", jr.JNull), #("steeringInsideGeographicMapCellPosition", jr.JNull), #("sensorGeographicMapCellPositionList", jr.JNull), #("CAPITAL_EVENT", jr.JNull)],
+        [#("basicColorFactory", jr.JNull), #("groupCommonFactory", jr.JNull), #("layerPartialCellPositionsUtil", jr.JNull), #("layerDistanceUtil_pUnitLayer", jr.JNull), #("angleFactory", jr.JNull), #("cellPositionFactory", jr.JNull), #("maxResourceLoad", jr.JShort(0)), #("vehicleProperties", jr.JNull), #("accelerationBasicDecimal", jr.JNull), #("decelerationBasicDecimal", jr.JNull), #("trackingEvent", jr.JNull), #("damageFloaters", jr.JNull), #("damageFloatersPaintableInterface", jr.JNull), #("healthBar", jr.JNull), #("moveSoundInterface", jr.JNull), #("initResourceAnimation", jr.JNull), #("resourceAnimation", jr.JNull), #("initPathAnimation", jr.JNull), #("pathAnimation", jr.JNull), #("captionAnimationHelper", jr.JNull), #("decalAnimation", jr.JNull), #("waypointLayerInterfaceFactoryInterface", jr.JNull), #("resourceLoad", jr.JInt(0)), #("weaponRange", jr.JInt(0)), #("rtsLogHelper", jr.JNull), #("rotationAnimationInterfaceP", jr.JNull), #("movementAngle", jr.JNull), #("steeringInsideGeographicMapCellPosition", jr.JNull), #("sensorGeographicMapCellPositionList", jr.JNull), #("CAPITAL_EVENT", jr.JNull)],
         [#("partialPositionList", jr.JNull), #("SENSOR_RANGE_MULTIPLIER", jr.as_i(jr.JInt(6))), #("MOVE", jr.JStr("Moving"))],
         [
             jr.Method("setAllBinaryGameLayerManager_1", ["AllBinaryGameLayerManager"], False, c1_m31__setallbinarygamelayermanager), 

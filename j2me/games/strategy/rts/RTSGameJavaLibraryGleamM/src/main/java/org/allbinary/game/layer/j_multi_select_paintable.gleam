@@ -13,7 +13,7 @@ fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "totalCharArray", jr.get_field(jr.call_static("NullUtil", "getInstance_0", []), "NULL_CHAR_ARRAY"))
     jr.set_field(this, "rootNamesString", jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"))
     jr.set_field(this, "TOTAL", jr.JStr("Total Selected: "))
-    jr.set_field(this, "backgroundColor_MultiSelectPaintable", jr.as_i(jr.call(jr.get_field(jr.call_static("BasicColorFactory", "getInstance_0", []), "GREY"), "intValue_0", [])))
+    jr.set_field(this, "backgroundColor_pMultiSelectPaintable", jr.as_i(jr.call(jr.get_field(jr.call_static("BasicColorFactory", "getInstance_0", []), "GREY"), "intValue_0", [])))
     jr.JNull
 }
 
@@ -79,7 +79,7 @@ fn c1_m11__clear(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m12__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
-        jr.call(l_graphics, "setColor_1", [jr.get_field(this, "backgroundColor_MultiSelectPaintable")])
+        jr.call(l_graphics, "setColor_1", [jr.get_field(this, "backgroundColor_pMultiSelectPaintable")])
         jr.call(l_graphics, "drawRect_4", [jr.call_inherited(this, "MultiSelectPaintable", "getX_0", []), jr.get_inherited(this, "MultiSelectPaintable", "y"), jr.call_inherited(this, "MultiSelectPaintable", "getWidth_0", []), jr.call_inherited(this, "MultiSelectPaintable", "getHeight_0", [])])
         jr.call(l_graphics, "setColor_1", [jr.call_inherited(this, "MultiSelectPaintable", "getColor_0", [])])
         jr.call(l_graphics, "drawString_4", [jr.get_field(this, "TOTAL"), jr.get_inherited(this, "MultiSelectPaintable", "textX"), jr.get_inherited(this, "MultiSelectPaintable", "y"), jr.JInt(0)])
@@ -101,7 +101,7 @@ fn c1_class() -> jr.Class {
         "SelectionHudPaintable",
         [],
         False,
-        [#("rootNameList", jr.JNull), #("totalCharArray", jr.JNull), #("rootNamesString", jr.JNull), #("TOTAL", jr.JNull), #("backgroundColor_MultiSelectPaintable", jr.JInt(0)), #("totalWidth", jr.JInt(0)), #("textLine2Y", jr.JInt(0))],
+        [#("rootNameList", jr.JNull), #("totalCharArray", jr.JNull), #("rootNamesString", jr.JNull), #("TOTAL", jr.JNull), #("backgroundColor_pMultiSelectPaintable", jr.JInt(0)), #("totalWidth", jr.JInt(0)), #("textLine2Y", jr.JInt(0))],
         [],
         [
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m9__updatemeasurement), 
