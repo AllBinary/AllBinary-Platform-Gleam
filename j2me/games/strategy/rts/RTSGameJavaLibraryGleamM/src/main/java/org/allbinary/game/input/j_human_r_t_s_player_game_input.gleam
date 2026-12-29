@@ -137,9 +137,9 @@ fn c1_m20__makeselection(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(l_string_buffer, "append_1", [jr.call(jr.get(l_rts_layer), "getName_0", [])])
             jr.call(l_string_buffer, "append_1", [jr.get_field(this, "SPACE")])
             jr.call(l_string_buffer, "append_1", [jr.get_field(this, "AT")])
-            jr.call(l_string_buffer, "appendint_1", [jr.add(jr.call(l_view_position, "getX_0", []), jr.call(jr.get(l_rts_layer), "getHalfWidth_0", []))])
+            jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.add(jr.call(l_view_position, "getX_0", []), jr.call(jr.get(l_rts_layer), "getHalfWidth_0", [])))])
             jr.call(l_string_buffer, "append_1", [jr.get_field(this, "SPACE")])
-            jr.call(l_string_buffer, "appendint_1", [jr.add(jr.call(l_view_position, "getY_0", []), jr.call(jr.get(l_rts_layer), "getHalfHeight_0", []))])
+            jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.add(jr.call(l_view_position, "getY_0", []), jr.call(jr.get(l_rts_layer), "getHalfHeight_0", [])))])
             jr.call(jr.get_inherited(this, "HumanRTSPlayerGameInput", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.get_field(this, "METHOD")])
             case jr.truth(jr.call(jr.get_field(this, "rectangleCollisionUtil"), "isInside_6", [jr.get(l_rect_x1), jr.get(l_rect_y1), jr.get(l_rect_x2), jr.get(l_rect_y2), jr.add(jr.call(l_view_position, "getX_0", []), jr.call(jr.get(l_rts_layer), "getHalfWidth_0", [])), jr.add(jr.call(l_view_position, "getY_0", []), jr.call(jr.get(l_rts_layer), "getHalfHeight_0", []))])) {
                 True -> {

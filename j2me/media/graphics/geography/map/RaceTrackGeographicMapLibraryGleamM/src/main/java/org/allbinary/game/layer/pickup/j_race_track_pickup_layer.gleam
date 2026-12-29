@@ -39,7 +39,7 @@ fn c1_m5__setdestroyed(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_jinit2(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.super_init("PickupLayer", this, [jr.get_static("RaceTrackPickupLayer", "NAME"), jr.get_static("RemoteInfo", "REMOTE_INFO"), jr.JInt(0), jr.get_static("CountedPickedUpLayerInterfaceFactory", "NULL_COUNTED_PICKUP_LAYER_FACTORY"), jr.call(jr.call_static("NullAnimationFactory", "getFactoryInstance_0", []), "getInstance_1", [jr.JInt(0)]), jr.new("Rectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]), jr.new("TileLayerPositionIntoViewPosition", [])])
+        jr.super_init("PickupLayer", this, [jr.get_static("RaceTrackPickupLayer", "NAME"), jr.get_static("RemoteInfo", "REMOTE_INFO"), jr.JInt(0), jr.get_static("CountedPickedUpLayerInterfaceFactory", "NULL_COUNTED_PICKUP_LAYER_FACTORY"), jr.call(jr.call_static("NullAnimationFactory", "getFactoryInstance_0", []), "getInstance_1", [jr.JInt(0)]), jr.new("GameRectangle", [jr.get_field(jr.call_static("PointFactory", "getInstance_0", []), "ZERO_ZERO"), jr.JInt(0), jr.JInt(0)]), jr.new("TileLayerPositionIntoViewPosition", [])])
         c1_jfields(this)
     this
 }

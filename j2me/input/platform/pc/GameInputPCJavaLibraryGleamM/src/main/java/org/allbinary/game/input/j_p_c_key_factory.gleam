@@ -11,7 +11,7 @@ pub fn jclasses() -> List(jr.Class) {
 fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "keyEventWrapper", jr.call_static("ABKeyEventWrapper", "getInstance_0", []))
     jr.set_field(this, "UNKNOWN", jr.new("PCGameKey", [jr.get_field(jr.get_field(this, "keyEventWrapper"), "VK_UNDEFINED"), jr.JStr("UNKNOWN")]))
-    jr.set_field(this, "ENTER", jr.new("PCGameKey", [jr.JInt(5), jr.JStr("Enter")]))
+    jr.set_field(this, "ENTER", jr.new("PCGameKey", [jr.get_field(jr.get_field(this, "keyEventWrapper"), "VK_ENTER"), jr.JStr("Enter")]))
     jr.set_field(this, "_A", jr.new("PCGameKey", [jr.get_field(jr.get_field(this, "keyEventWrapper"), "VK_A"), jr.JStr("A")]))
     jr.set_field(this, "_B", jr.new("PCGameKey", [jr.get_field(jr.get_field(this, "keyEventWrapper"), "VK_B"), jr.JStr("B")]))
     jr.set_field(this, "_C", jr.new("PCGameKey", [jr.get_field(jr.get_field(this, "keyEventWrapper"), "VK_C"), jr.JStr("C")]))

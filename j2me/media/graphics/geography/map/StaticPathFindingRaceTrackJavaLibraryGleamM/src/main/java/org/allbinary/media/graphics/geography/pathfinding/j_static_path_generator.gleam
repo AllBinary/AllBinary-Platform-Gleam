@@ -57,7 +57,7 @@ fn c1_m6__createlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 jr.set(l_list, jr.new("BasicArrayListD", []))
                 let l_small_integer_singleton_factory = jr.call_static("SmallIntegerSingletonFactory", "getInstance_0", [])
                 let l_geographic_map_cell_position_factory = jr.call(l_geographic_map_interface, "getGeographicMapCellPositionFactory_0", [])
-                let l_id = jr.as_i(jr.add(jr.get_field(jr.call_static("PathData", "getInstance_0", []), "OFFSET"), jr.call(l_map_id_integer, "intValue_0", [])))
+                let l_id = jr.as_i(jr.add(jr.get_field(jr.call_static("GeographicPathData", "getInstance_0", []), "OFFSET"), jr.call(l_map_id_integer, "intValue_0", [])))
                 let l_basic_list = jr.call(l_path_cache_factory, "getOrCreate_1", [jr.call(l_small_integer_singleton_factory, "getAt_1", [l_id])])
                 let l_size = jr.as_i(jr.call(l_basic_list, "size_0", []))
                 let l_path_list = jr.cell(jr.JNull)

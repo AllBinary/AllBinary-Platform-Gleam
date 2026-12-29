@@ -95,7 +95,7 @@ fn c1_class() -> jr.Class {
             jr.Method("onTechEvent_1", ["AllBinaryEventObject"], False, c1_m14__ontechevent), 
             jr.Method("update_0", [], False, c1_m15__update), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m16__paintxy), 
-            jr.Method("jinit_2", ["Image", "CostLayerInterfaceFactoryInterface"], False, c1_jinit11)],
+            jr.Method("jinit_2", ["MidpImage", "CostLayerInterfaceFactoryInterface"], False, c1_jinit11)],
         c1_jfields,
         c1_jclinit,
     )

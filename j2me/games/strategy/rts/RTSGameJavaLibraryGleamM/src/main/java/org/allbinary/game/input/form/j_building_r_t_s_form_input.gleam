@@ -208,7 +208,7 @@ fn c1_m18__attemptbuild(this: jr.V, jargs: List(jr.V)) -> jr.V {
             jr.call(l_string_buffer, "append_1", [jr.JStr(" for: $")])
             jr.call(l_string_buffer, "appendint_1", [l_cost])
             jr.call(l_string_buffer, "append_1", [jr.JStr(" with ")])
-            jr.call(l_string_buffer, "appendint_1", [jr.call(l_capital, "getTotalMoney_0", [])])
+            jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(l_capital, "getTotalMoney_0", []))])
             jr.call(jr.get_inherited(this, "BuildingRTSFormInput", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.JStr("attemptBuild")])
             case jr.truth(jr.le(l_cost, jr.call(l_capital, "getTotalMoney_0", []))) {
             True -> {

@@ -60,7 +60,7 @@ fn c1_class() -> jr.Class {
             jr.Method("visit_1", ["BoundsVisitorInterface"], False, c1_m5__visit), 
             jr.Method("onEvent_1", ["AllBinaryEventObject"], False, c1_m6__onevent), 
             jr.Method("onBoundsChangeEvent_1", ["BoundsChangeEvent"], False, c1_m7__onboundschangeevent), 
-            jr.Method("jinit_1", ["Rectangle"], False, c1_jinit3)],
+            jr.Method("jinit_1", ["GameRectangle"], False, c1_jinit3)],
         c1_jfields,
         c1_jclinit,
     )

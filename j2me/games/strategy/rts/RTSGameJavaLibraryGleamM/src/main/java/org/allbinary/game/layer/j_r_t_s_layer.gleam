@@ -557,16 +557,8 @@ fn c1_jinit39(this: jr.V, jargs: List(jr.V)) -> jr.V {
     this
 }
 
-fn c1_class() -> jr.Class {
-    jr.Class(
-        "RTSLayer",
-        "org.allbinary.game.layer.RTSLayer",
-        "MultiPlayerGameLayer",
-        ["TickableInterface", "GameInputInterface", "GameKeyEventSourceInterface", "RTSInterface", "PathFindingLayerInterface"],
-        False,
-        [#("debug", jr.JBool(False)), #("showMoreCaptionStates", jr.JBool(False)), #("inputProcessorArray", jr.JNull), #("rtsLayer2LogHelper", jr.JNull), #("waypointLogHelperP", jr.JNull), #("waypoint2LogHelperP", jr.JNull), #("waypointRunnableLogHelperP", jr.JNull), #("rtsFormInput", jr.JNull), #("verticleBuildAnimationInterface", jr.JNull), #("rangeAnimation", jr.JNull), #("initRangeAnimation", jr.JNull), #("sensorRangeAnimation", jr.JNull), #("initSensorRangeAnimation", jr.JNull), #("baseAnimationInterface", jr.JNull), #("buildFrameTimeHelper", jr.JNull), #("buildAnimationInterface", jr.JNull), #("animationInterface", jr.JNull), #("initAnimationInterface", jr.JNull), #("indexedButShouldBeRotationAnimationInterface", jr.JNull), #("emptyAnimationInterface", jr.JNull), #("destroyAnimationInterface", jr.JNull), #("fireTimeHelper", jr.JNull), #("rootName", jr.JNull), #("hashtable", jr.JNull), #("BUILD_VALUE", jr.JInt(0)), #("geographicMapCellPositionAreaBase", jr.JNull), #("healthInterface", jr.JNull), #("level", jr.JInt(0)), #("maxLevel", jr.JInt(0)), #("hackVerticleBuild", jr.JInt(0)), #("slightAngle", jr.JInt(0)), #("percentCompleteP", jr.JInt(0)), #("destroyed", jr.JBool(False)), #("selected", jr.JBool(False)), #("rtsLayerUtil", jr.JNull), #("layerDistanceUtil", jr.JNull)],
-        [#("id", jr.as_i(jr.JInt(0))), #("MAIN_INDEX", jr.as_i(jr.JInt(0))), #("SECONDARY_INDEX", jr.as_i(jr.JInt(1)))],
-        [
+fn c1_methods_1(tail: List(jr.Method)) -> List(jr.Method) {
+    [
             jr.Method("createSimulatedInstance_1", ["RemoteInfo"], True, c1_m1__createsimulatedinstance), 
             jr.Method("setAllBinaryGameLayerManager_1", ["AllBinaryGameLayerManager"], False, c1_m40__setallbinarygamelayermanager), 
             jr.Method("updateWaypointBehavior_1", ["BasicGeographicMap"], False, c1_m41__updatewaypointbehavior), 
@@ -630,7 +622,11 @@ fn c1_class() -> jr.Class {
             jr.Method("getTopLeftGeographicMapCellPosition_0", [], False, c1_m101__gettopleftgeographicmapcellposition), 
             jr.Method("getMoveOutOfBuildAreaPath_1", ["GeographicMapCellPosition"], False, c1_m102__getmoveoutofbuildareapath), 
             jr.Method("setClosestGeographicMapCellHistory_1", ["BasicArrayList"], False, c1_m103__setclosestgeographicmapcellhistory), 
-            jr.Method("teleportTo_1", ["GeographicMapCellPosition"], False, c1_m104__teleportto), 
+            jr.Method("teleportTo_1", ["GeographicMapCellPosition"], False, c1_m104__teleportto), ..c1_methods_2(tail)]
+}
+
+fn c1_methods_2(tail: List(jr.Method)) -> List(jr.Method) {
+    [
             jr.Method("setLoad_1", ["int"], False, c1_m105__setload), 
             jr.Method("getSurroundingGeographicMapCellPositionList_0", [], False, c1_m106__getsurroundinggeographicmapcellpositionlist), 
             jr.Method("trackTo_1", ["String"], False, c1_m107__trackto), 
@@ -647,8 +643,20 @@ fn c1_class() -> jr.Class {
             jr.Method("getRootName_0", [], False, c1_m118__getrootname), 
             jr.Method("getRotationAnimationInterface_0", [], False, c1_m119__getrotationanimationinterface), 
             jr.Method("setFrame_1", ["int"], False, c1_m120__setframe), 
-            jr.Method("setRotationAnimationInterface_1", ["RotationAnimation"], False, c1_m121__setrotationanimationinterface), 
-            jr.Method("jinit_16", ["RemoteInfo", "GroupArr", "String", "String", "Health", "RTSFormInput", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "Rectangle", "int", "int", "ViewPositionBase"], False, c1_jinit39)],
+            jr.Method("setRotationAnimationInterface_1", ["RotationAnimation"], False, c1_m121__setrotationanimationinterface), ..tail]
+}
+
+fn c1_class() -> jr.Class {
+    jr.Class(
+        "RTSLayer",
+        "org.allbinary.game.layer.RTSLayer",
+        "MultiPlayerGameLayer",
+        ["TickableInterface", "GameInputInterface", "GameKeyEventSourceInterface", "RTSInterface", "PathFindingLayerInterface"],
+        False,
+        [#("debug", jr.JBool(False)), #("showMoreCaptionStates", jr.JBool(False)), #("inputProcessorArray", jr.JNull), #("rtsLayer2LogHelper", jr.JNull), #("waypointLogHelperP", jr.JNull), #("waypoint2LogHelperP", jr.JNull), #("waypointRunnableLogHelperP", jr.JNull), #("rtsFormInput", jr.JNull), #("verticleBuildAnimationInterface", jr.JNull), #("rangeAnimation", jr.JNull), #("initRangeAnimation", jr.JNull), #("sensorRangeAnimation", jr.JNull), #("initSensorRangeAnimation", jr.JNull), #("baseAnimationInterface", jr.JNull), #("buildFrameTimeHelper", jr.JNull), #("buildAnimationInterface", jr.JNull), #("animationInterface", jr.JNull), #("initAnimationInterface", jr.JNull), #("indexedButShouldBeRotationAnimationInterface", jr.JNull), #("emptyAnimationInterface", jr.JNull), #("destroyAnimationInterface", jr.JNull), #("fireTimeHelper", jr.JNull), #("rootName", jr.JNull), #("hashtable", jr.JNull), #("BUILD_VALUE", jr.JInt(0)), #("geographicMapCellPositionAreaBase", jr.JNull), #("healthInterface", jr.JNull), #("level", jr.JInt(0)), #("maxLevel", jr.JInt(0)), #("hackVerticleBuild", jr.JInt(0)), #("slightAngle", jr.JInt(0)), #("percentCompleteP", jr.JInt(0)), #("destroyed", jr.JBool(False)), #("selected", jr.JBool(False)), #("rtsLayerUtil", jr.JNull), #("layerDistanceUtil", jr.JNull)],
+        [#("id", jr.as_i(jr.JInt(0))), #("MAIN_INDEX", jr.as_i(jr.JInt(0))), #("SECONDARY_INDEX", jr.as_i(jr.JInt(1)))],
+        c1_methods_1([
+            jr.Method("jinit_16", ["RemoteInfo", "GameGroupArr", "String", "String", "Health", "RTSFormInput", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "AnimationInterfaceFactoryInterface", "ProceduralAnimationInterfaceFactoryInterface", "GameRectangle", "int", "int", "ViewPositionBase"], False, c1_jinit39)]),
         c1_jfields,
         c1_jclinit,
     )

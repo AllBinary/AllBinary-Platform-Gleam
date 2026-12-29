@@ -24,9 +24,9 @@ fn c1_m5__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         jr.call(l_string_buffer, "delete_2", [jr.JInt(0), jr.call(l_string_buffer, "length_0", [])])
         jr.call(l_string_buffer, "append_1", [jr.get_field(this, "LAP_STR")])
-        jr.call(l_string_buffer, "appendint_1", [jr.call(l_lap_info, "getCurrentLap_0", [])])
+        jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(l_lap_info, "getCurrentLap_0", []))])
         jr.call(l_string_buffer, "append_1", [jr.get_field(this, "OF_STR")])
-        jr.call(l_string_buffer, "appendint_1", [jr.call(l_lap_info, "getTotalLaps_0", [])])
+        jr.call(l_string_buffer, "appendint_1", [jr.to_i(jr.call(l_lap_info, "getTotalLaps_0", []))])
         jr.set_field(this, "string", jr.call(l_string_buffer, "toString_0", []))
     jr.JNull
 }

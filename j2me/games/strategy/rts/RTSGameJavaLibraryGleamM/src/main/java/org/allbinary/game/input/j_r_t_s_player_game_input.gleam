@@ -145,7 +145,7 @@ fn c1_m21__select(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
             False -> {
             let l_common_labels = jr.call_static("CommonLabels", "getInstance_0", [])
-            jr.call(jr.get_inherited(this, "RTSPlayerGameInput", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Off Of Map -")]), "append_1", [jr.get_field(l_common_labels, "WIDTH_LABEL")]), "appendint_1", [jr.call(l_all_binary_tiled_layer, "getWidth_0", [])]), "append_1", [jr.get_field(l_common_labels, "HEIGHT_LABEL")]), "appendint_1", [jr.call(l_all_binary_tiled_layer, "getHeight_0", [])]), "toString_0", []), this, jr.JStr("select")])
+            jr.call(jr.get_inherited(this, "RTSPlayerGameInput", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Off Of Map -")]), "append_1", [jr.get_field(l_common_labels, "WIDTH_LABEL")]), "appendint_1", [jr.to_i(jr.call(l_all_binary_tiled_layer, "getWidth_0", []))]), "append_1", [jr.get_field(l_common_labels, "HEIGHT_LABEL")]), "appendint_1", [jr.to_i(jr.call(l_all_binary_tiled_layer, "getHeight_0", []))]), "toString_0", []), this, jr.JStr("select")])
             Nil
         }
         }

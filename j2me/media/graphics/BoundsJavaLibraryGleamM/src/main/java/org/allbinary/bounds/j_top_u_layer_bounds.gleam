@@ -60,7 +60,7 @@ fn c1_class() -> jr.Class {
         [],
         [
             jr.Method("visit_1", ["BoundsVisitorInterface"], False, c1_m2__visit), 
-            jr.Method("jinit_1", ["Rectangle"], False, c1_jinit1)],
+            jr.Method("jinit_1", ["GameRectangle"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,
     )

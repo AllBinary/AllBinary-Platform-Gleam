@@ -38,7 +38,7 @@ fn c1_class() -> jr.Class {
         [],
         [
             jr.Method("getRectangle_0", [], False, c1_m2__getrectangle), 
-            jr.Method("jinit_1", ["Rectangle"], False, c1_jinit1)],
+            jr.Method("jinit_1", ["GameRectangle"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,
     )

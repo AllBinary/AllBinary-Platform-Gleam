@@ -58,7 +58,7 @@ fn c1_class() -> jr.Class {
         [
             jr.Method("updateMeasurement_1", ["Graphics"], False, c1_m6__updatemeasurement), 
             jr.Method("paintXY_3", ["Graphics", "int", "int"], False, c1_m7__paintxy), 
-            jr.Method("jinit_2", ["String", "Image"], False, c1_jinit5)],
+            jr.Method("jinit_2", ["String", "MidpImage"], False, c1_jinit5)],
         c1_jfields,
         c1_jclinit,
     )

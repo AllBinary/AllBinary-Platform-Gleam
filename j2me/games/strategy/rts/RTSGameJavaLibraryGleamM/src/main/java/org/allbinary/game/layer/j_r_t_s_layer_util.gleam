@@ -92,7 +92,7 @@ fn c1_m9__getcostexponential(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m10__getweaponpropertiescost(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_weapon_properties] = jargs
-        let l_cost = jr.cell(jr.as_j(jr.add(jr.to_j(jr.add(jr.call(l_weapon_properties, "getDamage_0", []), jr.call(l_weapon_properties, "getRange_0", []))), jr.shr(jr.div(jr.get_field(this, "MAX_RELOAD_TIME"), jr.call(l_weapon_properties, "getReloadTime_0", [])), jr.JInt(1)))))
+        let l_cost = jr.cell(jr.as_j(jr.add(jr.add(jr.call(l_weapon_properties, "getDamage_0", []), jr.call(l_weapon_properties, "getRange_0", [])), jr.shr(jr.div(jr.get_field(this, "MAX_RELOAD_TIME"), jr.call(l_weapon_properties, "getReloadTime_0", [])), jr.JInt(1)))))
         jr.set(l_cost, jr.as_j(jr.call(this, "getCostExponential_1", [jr.get(l_cost)])))
     jr.as_i(jr.to_i(jr.get(l_cost)))
 }

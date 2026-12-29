@@ -93,7 +93,7 @@ fn c1_jinit5(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_mini_tiled_layer = jr.call(jr.get_field(this, "miniGeographicMap"), "getAllBinaryTiledLayer_0", [])
         case jr.truth(jr.ne(jr.call(l_mini_tiled_layer, "getColumns_0", []), jr.call(jr.call_inherited(this, "BaseRaceTrackGeographicMap", "getGeographicMapCellPositionFactory_0", []), "getColumns_0", []))) {
             True -> {
-            let l_error = jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("RaceTrackMap has incorrect Mini Map columns: ")]), "appendint_1", [jr.call(l_mini_tiled_layer, "getColumns_0", [])]), "append_1", [jr.JStr(" != ")]), "appendint_1", [jr.call(jr.call_inherited(this, "BaseRaceTrackGeographicMap", "getGeographicMapCellPositionFactory_0", []), "getColumns_0", [])]), "toString_0", [])
+            let l_error = jr.call(jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("RaceTrackMap has incorrect Mini Map columns: ")]), "appendint_1", [jr.to_i(jr.call(l_mini_tiled_layer, "getColumns_0", []))]), "append_1", [jr.JStr(" != ")]), "appendint_1", [jr.to_i(jr.call(jr.call_inherited(this, "BaseRaceTrackGeographicMap", "getGeographicMapCellPositionFactory_0", []), "getColumns_0", []))]), "toString_0", [])
             let l_common_strings = jr.call_static("CommonStrings", "getInstance_0", [])
             jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.get_field(l_common_strings, "EXCEPTION"), this, jr.get_field(l_common_strings, "CONSTRUCTOR")])
             jr.throw(jr.new("Exception", [l_error]))

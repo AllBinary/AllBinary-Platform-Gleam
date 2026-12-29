@@ -34,7 +34,7 @@ fn c1_m7__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
         }
         case jr.truth(jr.call(l_rts_layer, "isDowngradeable_0", [])) {
             True -> {
-            jr.call(this, "setDownGradeCost_1", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "DOWNGRADE")]), "appendint_1", [jr.call(l_rts_layer, "getDowngradeCost_0", [])]), "toString_0", [])])
+            jr.call(this, "setDownGradeCost_1", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "DOWNGRADE")]), "appendint_1", [jr.to_i(jr.call(l_rts_layer, "getDowngradeCost_0", []))]), "toString_0", [])])
             Nil
         }
             False -> {

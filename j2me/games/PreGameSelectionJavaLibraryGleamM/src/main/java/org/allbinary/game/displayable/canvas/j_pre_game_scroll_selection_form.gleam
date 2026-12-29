@@ -39,7 +39,7 @@ fn c1_class() -> jr.Class {
         [],
         [],
         [
-            jr.Method("init_1", ["Rectangle"], False, c1_m2__init), 
+            jr.Method("init_1", ["GameRectangle"], False, c1_m2__init), 
             jr.Method("jinit_5", ["String", "ABCustomItemArr", "ItemPaintableFactory", "BasicColor", "BasicColor"], False, c1_jinit1)],
         c1_jfields,
         c1_jclinit,

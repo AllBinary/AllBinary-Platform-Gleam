@@ -6,7 +6,7 @@ pub fn jclasses() -> List(jr.Class) {
     [c1_class()]
 }
 
-// class PathData
+// class GeographicPathData
 
 fn c1_jfields(this: jr.V) -> jr.V {
     jr.set_field(this, "OFFSET", jr.as_i(jr.JInt(400)))
@@ -14,12 +14,12 @@ fn c1_jfields(this: jr.V) -> jr.V {
 }
 
 fn c1_jclinit(this: jr.V) -> jr.V {
-    jr.set_static("PathData", "instance", jr.new("PathData", []))
+    jr.set_static("GeographicPathData", "instance", jr.new("GeographicPathData", []))
     jr.JNull
 }
 
 fn c1_m3__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.get_static("PathData", "instance")
+    jr.get_static("GeographicPathData", "instance")
 }
 
 fn c1_jinit(this: jr.V, jargs: List(jr.V)) -> jr.V {
@@ -30,8 +30,8 @@ fn c1_jinit(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_class() -> jr.Class {
     jr.Class(
-        "PathData",
-        "org.allbinary.media.graphics.geography.map.PathData",
+        "GeographicPathData",
+        "org.allbinary.media.graphics.geography.map.GeographicPathData",
         "Object",
         [],
         False,
