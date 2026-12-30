@@ -26,7 +26,7 @@ fn c1_m13__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_is_open_g_l = jr.call(l_features, "isDefault_1", [jr.get_field(jr.call_static("OpenGLFeatureFactory", "getInstance_0", []), "OPENGL")])
         jr.call(jr.get_field(this, "drawStringUtil"), "updateMeasurement_2", [l_graphics, jr.get_field(this, "label")])
         let l__b_o_r_d_e_r = jr.cell(jr.as_i(jr.JInt(0)))
-        case jr.truth(case jr.truth(jr.call_static("J2MEUtil", "isHTML_0", [])) { True -> jr.JBool(True) False -> l_is_open_g_l }) {
+        case jr.truth(case jr.truth(case jr.truth(jr.call_static("J2MEUtil", "isHTML_0", [])) { True -> jr.JBool(True) False -> l_is_open_g_l }) { True -> jr.JBool(True) False -> jr.call(jr.call_static("MyFontProcessor", "getInstance_0", []), "isFontLoaded_0", []) }) {
             True -> {
             jr.set(l__b_o_r_d_e_r, jr.as_i(jr.div(jr.call_static("MyFontProcessor", "defaultCharWidth_1", [l_font]), jr.JInt(2))))
             Nil
@@ -62,6 +62,14 @@ fn c1_m13__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
             False -> Nil
         }
         jr.set_field(this, "offset", jr.as_i(jr.add(jr.shr(jr.get_field(this, "heightOffset"), jr.JInt(1)), case jr.truth(jr.call(jr.call_static("SWTJOGLProcessor", "getInstance_0", []), "isJOGL_0", [])) { True -> jr.JInt(4) False -> jr.JInt(0) })))
+        case jr.truth(jr.not(jr.call_static("TextAnimation", "isFontTextureOffset_0", []))) {
+            True -> {
+            jr.set_field(this, "BORDER", jr.as_i(jr.shr(jr.call(jr.get_field(this, "rectangle"), "getWidth_0", []), jr.JInt(1))))
+            jr.set_field(this, "offset", jr.as_i(jr.shr(jr.sub(jr.call(jr.get_field(this, "rectangle"), "getHeight_0", []), jr.mul(jr.call(l_font, "getHeight_0", []), jr.call(jr.get_field(this, "label"), "length_0", []))), jr.JInt(1))))
+            Nil
+        }
+            False -> Nil
+        }
         jr.set_field(this, "myFontProcessor", jr.call_static("MyFontProcessor", "getInstance_0", []))
     jr.JNull
 }

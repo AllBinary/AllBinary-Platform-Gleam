@@ -9,6 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class MyFontProcessor
 
 fn c1_jfields(this: jr.V) -> jr.V {
+    jr.set_field(this, "fontLoaded", jr.JBool(False))
     jr.JNull
 }
 
@@ -32,7 +33,17 @@ fn c1_m4__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_static("MyFontProcessor", "instance")
 }
 
-fn c1_m5__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m6__isfontloaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
+    jr.get_field(this, "fontLoaded")
+}
+
+fn c1_m7__setfontloaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
+    let assert [l_font_loaded] = jargs
+        jr.set_field(this, "fontLoaded", l_font_loaded)
+    jr.JNull
+}
+
+fn c1_m8__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
     jr.JNull
 }
@@ -50,13 +61,15 @@ fn c1_class() -> jr.Class {
         "Object",
         [],
         False,
-        [],
+        [#("fontLoaded", jr.JBool(False))],
         [#("instance", jr.JNull)],
         [
             jr.Method("defaultCharWidth_1", ["MidpFont"], True, c1_m1__defaultcharwidth), 
             jr.Method("defaultStringWidth_2", ["MidpFont", "int"], True, c1_m2__defaultstringwidth), 
             jr.Method("getInstance_0", [], True, c1_m4__getinstance), 
-            jr.Method("process_1", ["Graphics"], False, c1_m5__process), 
+            jr.Method("isFontLoaded_0", [], False, c1_m6__isfontloaded), 
+            jr.Method("setFontLoaded_1", ["boolean"], False, c1_m7__setfontloaded), 
+            jr.Method("process_1", ["Graphics"], False, c1_m8__process), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,

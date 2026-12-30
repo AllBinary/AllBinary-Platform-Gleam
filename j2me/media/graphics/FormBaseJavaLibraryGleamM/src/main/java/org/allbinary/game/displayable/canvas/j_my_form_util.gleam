@@ -30,7 +30,7 @@ fn c1_m6__updatemeasurement(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_display_info = jr.call_static("DisplayInfoSingleton", "getInstance_0", [])
         let l_features = jr.call_static("Features", "getInstance_0", [])
         let l_is_open_g_l = jr.call(l_features, "isDefault_1", [jr.get_field(jr.call_static("OpenGLFeatureFactory", "getInstance_0", []), "OPENGL")])
-        let l__t_o_t_a_l___c_h_a_r___w_i_d_t_h = jr.as_i(case jr.truth(case jr.truth(jr.call(jr.call_static("SWTJOGLProcessor", "getInstance_0", []), "isJOGL_0", [])) { True -> l_is_open_g_l False -> jr.JBool(False) }) { True -> jr.JInt(2) False -> jr.JInt(3) })
+        let l__t_o_t_a_l___c_h_a_r___w_i_d_t_h = jr.as_i(case jr.truth(case jr.truth(case jr.truth(jr.call(jr.call_static("SWTJOGLProcessor", "getInstance_0", []), "isJOGL_0", [])) { True -> l_is_open_g_l False -> jr.JBool(False) }) { True -> jr.JBool(True) False -> jr.call(jr.call_static("MyFontProcessor", "getInstance_0", []), "isFontLoaded_0", []) }) { True -> jr.JInt(2) False -> jr.JInt(3) })
         let l_width = jr.as_i(jr.call_static("MyFontProcessor", "defaultStringWidth_2", [l_font, l__t_o_t_a_l___c_h_a_r___w_i_d_t_h]))
         let l_point_factory = jr.call_static("PointFactory", "getInstance_0", [])
         case jr.truth(jr.lt(jr.call(l_display_info, "getLastHeight_0", []), jr.JInt(320))) {
