@@ -103,12 +103,12 @@ fn c1_m13__appendat(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m14__remove(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_layer_interface] = jargs
-        {
+        jr.monitor(jr.get_field(this, "anyType"), fn() {
             jr.call(jr.get_field(this, "layerManagerLogging"), "remove_1", [l_layer_interface])
             let l_result = jr.call(jr.get_field(this, "list"), "remove_1", [l_layer_interface])
             jr.call(jr.get_field(this, "layerManagerLogging"), "removeResult_3", [this, l_layer_interface, l_result])
             Nil
-        }
+        })
     jr.JNull
 }
 
@@ -123,13 +123,13 @@ fn c1_m16__getsize(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m17__cleanup(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
+        jr.monitor(jr.get_field(this, "anyType"), fn() {
             jr.call(jr.get_field(this, "list"), "clear_0", [])
             jr.call(jr.get_field(this, "layerManagerLogging"), "clear_0", [])
             jr.call(jr.get_field(this, "tsUtil"), "gc_0", [])
             jr.call(jr.get_field(this, "tsUtil"), "gc_0", [])
             Nil
-        }
+        })
     jr.JNull
 }
 
@@ -137,7 +137,7 @@ fn c1_m18__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_g, l_x, l_y] = jargs
     let l_x = jr.as_i(l_x)
     let l_y = jr.as_i(l_y)
-        {
+        jr.monitor(jr.get_field(this, "anyType"), fn() {
             let l_comp = jr.cell(jr.JNull)
             {
                 let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
@@ -155,7 +155,7 @@ fn c1_m18__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 Nil
             }
             Nil
-        }
+        })
     jr.JNull
 }
 

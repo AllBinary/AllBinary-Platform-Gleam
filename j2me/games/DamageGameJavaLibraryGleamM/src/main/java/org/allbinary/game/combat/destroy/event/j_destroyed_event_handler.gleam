@@ -14,15 +14,22 @@ fn c1_jfields(this: jr.V) -> jr.V {
 }
 
 fn c1_jclinit(this: jr.V) -> jr.V {
+    jr.set_static("DestroyedEventHandler", "CLASS_LOCK_OBJECT", jr.new("SynchObject", []))
     jr.set_static("DestroyedEventHandler", "instance", jr.new("DestroyedEventHandler", []))
     jr.JNull
 }
 
-fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.get_static("DestroyedEventHandler", "instance")
+fn c1_m3__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
+    jr.method(fn() {
+            jr.monitor(jr.get_static("DestroyedEventHandler", "CLASS_LOCK_OBJECT"), fn() {
+            jr.ret(jr.get_static("DestroyedEventHandler", "instance"))
+            Nil
+        })
+        jr.JNull
+    })
 }
 
-fn c1_m5__addlistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m6__addlistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_collidable_destroyable_damageable_layer] = jargs
         case jr.truth(jr.not(jr.call(jr.get_field(this, "list"), "contains_1", [l_collidable_destroyable_damageable_layer]))) {
             True -> {
@@ -34,20 +41,26 @@ fn c1_m5__addlistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m6__removealllisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.get_field(this, "list"), "clear_0", [])
-        jr.call_super("BasicEventHandler", this, "removeAllListeners_0", [])
+fn c1_m7__removealllisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
+        jr.monitor(jr.get_inherited(this, "DestroyedEventHandler", "lockObject"), fn() {
+            jr.call(jr.get_field(this, "list"), "clear_0", [])
+            jr.call_super("BasicEventHandler", this, "removeAllListeners_0", [])
+            Nil
+        })
     jr.JNull
 }
 
-fn c1_m7__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m8__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_listener_interface] = jargs
-        jr.call(jr.get_field(this, "list"), "remove_1", [l_event_listener_interface])
-        jr.call_super("BasicEventHandler", this, "removeListener_1", [l_event_listener_interface])
+        jr.monitor(jr.get_inherited(this, "DestroyedEventHandler", "lockObject"), fn() {
+            jr.call(jr.get_field(this, "list"), "remove_1", [l_event_listener_interface])
+            jr.call_super("BasicEventHandler", this, "removeListener_1", [l_event_listener_interface])
+            Nil
+        })
     jr.JNull
 }
 
-fn c1_m8__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m9__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
         {
             let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
@@ -68,14 +81,14 @@ fn c1_m8__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m9__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m10__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object, l_event_listener_interface] = jargs
         let l_destroyed_event_listener_interface = l_event_listener_interface
         jr.call(l_destroyed_event_listener_interface, "onDestroyed_1", [l_event_object])
     jr.JNull
 }
 
-fn c1_jinit4(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_jinit5(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.super_init("BasicEventHandler", this, [])
     c1_jfields(this)
     this
@@ -89,15 +102,15 @@ fn c1_class() -> jr.Class {
         [],
         False,
         [#("list", jr.JNull)],
-        [#("instance", jr.JNull)],
+        [#("CLASS_LOCK_OBJECT", jr.JNull), #("instance", jr.JNull)],
         [
-            jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("addListener_1", ["CollidableDestroyableDamageableLayer"], False, c1_m5__addlistener), 
-            jr.Method("removeAllListeners_0", [], False, c1_m6__removealllisteners), 
-            jr.Method("removeListener_1", ["EventListenerInterface"], False, c1_m7__removelistener), 
-            jr.Method("fireEvent_1", ["AllBinaryEventObject"], False, c1_m8__fireevent), 
-            jr.Method("process_2", ["AllBinaryEventObject", "EventListenerInterface"], False, c1_m9__process), 
-            jr.Method("jinit_0", [], False, c1_jinit4)],
+            jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
+            jr.Method("addListener_1", ["CollidableDestroyableDamageableLayer"], False, c1_m6__addlistener), 
+            jr.Method("removeAllListeners_0", [], False, c1_m7__removealllisteners), 
+            jr.Method("removeListener_1", ["EventListenerInterface"], False, c1_m8__removelistener), 
+            jr.Method("fireEvent_1", ["AllBinaryEventObject"], False, c1_m9__fireevent), 
+            jr.Method("process_2", ["AllBinaryEventObject", "EventListenerInterface"], False, c1_m10__process), 
+            jr.Method("jinit_0", [], False, c1_jinit5)],
         c1_jfields,
         c1_jclinit,
     )

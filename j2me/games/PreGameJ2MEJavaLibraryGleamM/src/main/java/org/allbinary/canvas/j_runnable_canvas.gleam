@@ -70,10 +70,10 @@ fn c1_m24__setrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.not(jr.get_field(this, "running"))) {
             True -> {
             jr.set_field(this, "thread", jr.get_static("NullThread", "NULL_THREAD"))
-            {
-                jr.call(jr.get_field(this, "threadObjectUtil"), "notifyObject_1", [this])
+            jr.monitor(jr.get_inherited(this, "RunnableCanvas", "lockObject"), fn() {
+                jr.call(jr.get_field(this, "threadObjectUtil"), "notifyObject_1", [jr.get_inherited(this, "RunnableCanvas", "lockObject")])
                 Nil
-            }
+            })
             Nil
         }
             False -> Nil
@@ -84,34 +84,37 @@ fn c1_m24__setrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m25__isrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
+            jr.monitor(jr.get_inherited(this, "RunnableCanvas", "lockObject"), fn() {
             case jr.truth(jr.eq(jr.get_field(this, "thread"), jr.get_field(this, "currentThread"))) {
-            True -> {
-            jr.ret(jr.get_field(this, "running"))
-            Nil
-        }
-            False -> {
-            let l_string_buffer = jr.new("StringMaker", [])
-            jr.call(l_string_buffer, "append_1", [jr.get_field(this, "THREAD")])
-            case jr.truth(jr.ne(jr.get_field(this, "thread"), jr.JNull)) {
                 True -> {
-                jr.call(l_string_buffer, "append_1", [jr.call(jr.get_field(this, "thread"), "toString_0", [])])
+                jr.ret(jr.get_field(this, "running"))
                 Nil
             }
-                False -> Nil
-            }
-            jr.call(l_string_buffer, "append_1", [jr.get_field(this, "NOT_EQUAL")])
-            case jr.truth(jr.ne(jr.get_field(this, "currentThread"), jr.JNull)) {
-                True -> {
-                jr.call(l_string_buffer, "append_1", [jr.call(jr.call_static("StringUtil", "getInstance_0", []), "toString_1", [jr.get_field(this, "currentThread")])])
+                False -> {
+                let l_string_buffer = jr.new("StringMaker", [])
+                jr.call(l_string_buffer, "append_1", [jr.get_field(this, "THREAD")])
+                case jr.truth(jr.ne(jr.get_field(this, "thread"), jr.JNull)) {
+                    True -> {
+                    jr.call(l_string_buffer, "append_1", [jr.call(jr.get_field(this, "thread"), "toString_0", [])])
+                    Nil
+                }
+                    False -> Nil
+                }
+                jr.call(l_string_buffer, "append_1", [jr.get_field(this, "NOT_EQUAL")])
+                case jr.truth(jr.ne(jr.get_field(this, "currentThread"), jr.JNull)) {
+                    True -> {
+                    jr.call(l_string_buffer, "append_1", [jr.call(jr.call_static("StringUtil", "getInstance_0", []), "toString_1", [jr.get_field(this, "currentThread")])])
+                    Nil
+                }
+                    False -> Nil
+                }
+                jr.call(jr.get_inherited(this, "RunnableCanvas", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.get_field(this, "IS_RUNNING")])
+                jr.ret(jr.JBool(False))
                 Nil
             }
-                False -> Nil
             }
-            jr.call(jr.get_inherited(this, "RunnableCanvas", "logUtil"), "putF_3", [jr.call(l_string_buffer, "toString_0", []), this, jr.get_field(this, "IS_RUNNING")])
-            jr.ret(jr.JBool(False))
             Nil
-        }
-        }
+        })
         jr.JNull
     })
 }
@@ -156,10 +159,10 @@ fn c1_m32__shownotify(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m34__stopwaiting(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "notified", jr.JBool(True))
-        {
-            jr.call(jr.get_field(this, "threadObjectUtil"), "notifyObject_1", [this])
+        jr.monitor(jr.get_inherited(this, "RunnableCanvas", "lockObject"), fn() {
+            jr.call(jr.get_field(this, "threadObjectUtil"), "notifyObject_1", [jr.get_inherited(this, "RunnableCanvas", "lockObject")])
             Nil
-        }
+        })
         jr.call_inherited(this, "RunnableCanvas", "repaint_0", [])
     jr.JNull
 }
@@ -167,22 +170,25 @@ fn c1_m34__stopwaiting(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m35__waitonnotify(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_wait] = jargs
     let l_wait = jr.as_j(l_wait)
-        case jr.truth(jr.not(jr.get_field(this, "notified"))) {
-            True -> {
-            case jr.truth(jr.gt(l_wait, jr.JLong(0))) {
+        jr.monitor(jr.get_inherited(this, "RunnableCanvas", "lockObject"), fn() {
+            case jr.truth(jr.not(jr.get_field(this, "notified"))) {
                 True -> {
-                jr.call(jr.get_field(this, "threadObjectUtil"), "waitObjectFor_2", [this, l_wait])
+                case jr.truth(jr.gt(l_wait, jr.JLong(0))) {
+                    True -> {
+                    jr.call(jr.get_field(this, "threadObjectUtil"), "waitObjectFor_2", [jr.get_inherited(this, "RunnableCanvas", "lockObject"), l_wait])
+                    Nil
+                }
+                    False -> {
+                    jr.call(jr.get_field(this, "threadObjectUtil"), "waitObject_1", [jr.get_inherited(this, "RunnableCanvas", "lockObject")])
+                    Nil
+                }
+                }
                 Nil
             }
-                False -> {
-                jr.call(jr.get_field(this, "threadObjectUtil"), "waitObject_1", [this])
-                Nil
-            }
+                False -> Nil
             }
             Nil
-        }
-            False -> Nil
-        }
+        })
     jr.JNull
 }
 

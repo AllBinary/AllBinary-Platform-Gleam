@@ -19,61 +19,70 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 
 fn c1_m4__onpressgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.try_catch(fn() {
-            jr.call_super("CommandFormInputProcessor", this, "onPressGameKeyEvent_1", [l_game_key_event])
-            case jr.truth(jr.call(jr.get_field(this, "timeHelper"), "isTimeTNT_0", [])) {
-                True -> {
-                jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "processInputList_0", [])
-                jr.call(jr.get_field(jr.get_field(this, "gameCommandCanvas"), "repaintBehavior"), "onChangeRepaint_1", [jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "getCanvas_0", [])])
+        jr.monitor(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "lockObject"), fn() {
+            jr.try_catch(fn() {
+                jr.call_super("CommandFormInputProcessor", this, "onPressGameKeyEvent_1", [l_game_key_event])
+                case jr.truth(jr.call(jr.get_field(this, "timeHelper"), "isTimeTNT_0", [])) {
+                    True -> {
+                    jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "processInputList_0", [])
+                    jr.call(jr.get_field(jr.get_field(this, "gameCommandCanvas"), "repaintBehavior"), "onChangeRepaint_1", [jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "getCanvas_0", [])])
+                    Nil
+                }
+                    False -> Nil
+                }
                 Nil
-            }
-                False -> Nil
-            }
+            }, [#(["Exception"], fn(l_e) { {
+                jr.call(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "gameInputStrings"), "ON_PRESS_GAME_KEY"), l_e])
+                Nil
+            } })], fn() { Nil })
             Nil
-        }, [#(["Exception"], fn(l_e) { {
-            jr.call(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "gameInputStrings"), "ON_PRESS_GAME_KEY"), l_e])
-            Nil
-        } })], fn() { Nil })
+        })
     jr.JNull
 }
 
 fn c1_m5__ondowngamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.try_catch(fn() {
-            jr.call_super("CommandFormInputProcessor", this, "onDownGameKeyEvent_1", [l_game_key_event])
-            case jr.truth(jr.call(jr.get_field(this, "timeHelper"), "isTimeTNT_0", [])) {
-                True -> {
-                jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "processInputList_0", [])
-                jr.call(jr.get_field(jr.get_field(this, "gameCommandCanvas"), "repaintBehavior"), "onChangeRepaint_1", [jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "getCanvas_0", [])])
+        jr.monitor(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "lockObject"), fn() {
+            jr.try_catch(fn() {
+                jr.call_super("CommandFormInputProcessor", this, "onDownGameKeyEvent_1", [l_game_key_event])
+                case jr.truth(jr.call(jr.get_field(this, "timeHelper"), "isTimeTNT_0", [])) {
+                    True -> {
+                    jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "processInputList_0", [])
+                    jr.call(jr.get_field(jr.get_field(this, "gameCommandCanvas"), "repaintBehavior"), "onChangeRepaint_1", [jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "getCanvas_0", [])])
+                    Nil
+                }
+                    False -> Nil
+                }
                 Nil
-            }
-                False -> Nil
-            }
+            }, [#(["Exception"], fn(l_e) { {
+                jr.call(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "gameInputStrings"), "ON_DOWN_GAME_KEY"), l_e])
+                Nil
+            } })], fn() { Nil })
             Nil
-        }, [#(["Exception"], fn(l_e) { {
-            jr.call(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "gameInputStrings"), "ON_DOWN_GAME_KEY"), l_e])
-            Nil
-        } })], fn() { Nil })
+        })
     jr.JNull
 }
 
 fn c1_m6__onupgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.try_catch(fn() {
-            jr.call_super("CommandFormInputProcessor", this, "onUpGameKeyEvent_1", [l_game_key_event])
-            case jr.truth(jr.call(jr.get_field(this, "timeHelper"), "isTimeTNT_0", [])) {
-                True -> {
-                jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "processInputList_0", [])
-                jr.call(jr.get_field(jr.get_field(this, "gameCommandCanvas"), "repaintBehavior"), "onChangeRepaint_1", [jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "getCanvas_0", [])])
+        jr.monitor(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "lockObject"), fn() {
+            jr.try_catch(fn() {
+                jr.call_super("CommandFormInputProcessor", this, "onUpGameKeyEvent_1", [l_game_key_event])
+                case jr.truth(jr.call(jr.get_field(this, "timeHelper"), "isTimeTNT_0", [])) {
+                    True -> {
+                    jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "processInputList_0", [])
+                    jr.call(jr.get_field(jr.get_field(this, "gameCommandCanvas"), "repaintBehavior"), "onChangeRepaint_1", [jr.call_inherited(this, "ImmediateCommandFormInputProcessor", "getCanvas_0", [])])
+                    Nil
+                }
+                    False -> Nil
+                }
                 Nil
-            }
-                False -> Nil
-            }
+            }, [#(["Exception"], fn(l_e) { {
+                jr.call(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "gameInputStrings"), "ON_UP_GAME_KEY"), l_e])
+                Nil
+            } })], fn() { Nil })
             Nil
-        }, [#(["Exception"], fn(l_e) { {
-            jr.call(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "ImmediateCommandFormInputProcessor", "gameInputStrings"), "ON_UP_GAME_KEY"), l_e])
-            Nil
-        } })], fn() { Nil })
+        })
     jr.JNull
 }
 

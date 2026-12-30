@@ -31,7 +31,7 @@ fn c1_m8__addlistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m9__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_gl] = jargs
         jr.set_field(this, "gl", l_gl)
-        {
+        jr.monitor(jr.get_field(this, "lock_OpenGLImageCache"), fn() {
             {
                 let l_index = jr.cell(jr.as_i(jr.sub(jr.call(jr.get_field(this, "list"), "size_0", []), jr.JInt(1))))
                 jr.for_simple(fn() { jr.ge(jr.get(l_index), jr.JInt(0)) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, True) Nil }, fn() {
@@ -48,7 +48,7 @@ fn c1_m9__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 Nil
             }
             Nil
-        }
+        })
     jr.JNull
 }
 
@@ -72,7 +72,7 @@ fn c1_m10__createimage(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set(l_height, jr.as_i(jr.get(l_texture_size)))
         let l_image2 = jr.call(jr.get_field(this, "imageCache"), "get_3", [l_caller, jr.get(l_width), jr.get(l_height)])
         let l_image = jr.call(jr.get_field(this, "preResourceImageUtil"), "encapsulate_1", [l_image2])
-        {
+        jr.monitor(jr.get_field(this, "lock_OpenGLImageCache"), fn() {
             case jr.truth(jr.ne(l_image, jr.get_static("NullImage", "NULL_IMAGE"))) {
                 True -> {
                 jr.call(jr.get_field(this, "list"), "add_1", [l_image])
@@ -81,7 +81,7 @@ fn c1_m10__createimage(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 False -> Nil
             }
             Nil
-        }
+        })
     l_image
 }
 
@@ -89,7 +89,7 @@ fn c1_m11__createimagefrominputstream(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_key, l_input_stream] = jargs
         let l_cached_image = jr.call(jr.get_field(this, "imageCache"), "getWithKey_1", [l_key])
         let l_image = jr.call(jr.get_field(this, "preResourceImageUtil"), "encapsulate_1", [l_cached_image])
-        {
+        jr.monitor(jr.get_field(this, "lock_OpenGLImageCache"), fn() {
             case jr.truth(jr.ne(l_image, jr.get_static("NullImage", "NULL_IMAGE"))) {
                 True -> {
                 jr.call(jr.get_field(this, "list"), "add_1", [l_image])
@@ -98,7 +98,7 @@ fn c1_m11__createimagefrominputstream(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 False -> Nil
             }
             Nil
-        }
+        })
     l_image
 }
 
@@ -109,7 +109,7 @@ fn c1_m12__getglp(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m13__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_image] = jargs
         jr.try_catch(fn() {
-            {
+            jr.monitor(jr.get_field(this, "lock_OpenGLImageCache"), fn() {
                 case jr.truth(jr.call(jr.get_field(this, "list"), "contains_1", [l_image])) {
                     True -> {
                     jr.throw(jr.new("RuntimeException", []))
@@ -119,7 +119,7 @@ fn c1_m13__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 }
                 jr.call(jr.get_field(this, "list"), "add_1", [l_image])
                 Nil
-            }
+            })
             jr.call(jr.get_field(this, "renderer"), "add_1", [l_image])
             Nil
         }, [#(["Exception"], fn(l_e) { {

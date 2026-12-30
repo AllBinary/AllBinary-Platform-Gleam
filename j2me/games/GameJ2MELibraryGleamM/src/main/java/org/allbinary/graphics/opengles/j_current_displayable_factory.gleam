@@ -99,7 +99,7 @@ fn c1_m23__clearrunnable(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m24__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
+        jr.monitor(this, fn() {
             let l_common_seps = jr.call_static("CommonSeps", "getInstance_0", [])
             let l_features = jr.call_static("Features", "getInstance_0", [])
             let l_string_maker = jr.new("StringMaker", [])
@@ -131,7 +131,7 @@ fn c1_m24__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
             }
             }
             Nil
-        }
+        })
     jr.JNull
 }
 

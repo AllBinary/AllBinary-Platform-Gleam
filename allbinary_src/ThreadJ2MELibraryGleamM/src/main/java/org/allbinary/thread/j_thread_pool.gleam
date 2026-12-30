@@ -9,6 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class ThreadPool
 
 fn c1_jfields(this: jr.V) -> jr.V {
+    jr.set_field(this, "lockObject", jr.new("Object", []))
     jr.set_field(this, "logUtil", jr.call_static("LogUtil", "getInstance_0", []))
     jr.set_field(this, "commonStrings", jr.call_static("CommonStrings", "getInstance_0", []))
     jr.set_field(this, "NULL_RUNNABLE", jr.call_static("NullRunnable", "getInstance_0", []))
@@ -24,7 +25,7 @@ fn c1_jclinit(this: jr.V) -> jr.V {
     jr.JNull
 }
 
-fn c1_m16__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m17__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.not(jr.get_field(this, "isAlive"))) {
             True -> {
             jr.set_field(this, "isAlive", jr.JBool(True))
@@ -47,14 +48,14 @@ fn c1_m16__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m17__runaprioritytask(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m18__runaprioritytask(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.throw(jr.new("RuntimeException", []))
     jr.JNull
 }
 
-fn c1_m18__runtaskwithpriority(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m19__runtaskwithpriority(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_task] = jargs
-        {
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
             case jr.truth(jr.not(jr.get_field(this, "isAlive"))) {
                 True -> {
                 jr.call(this, "init_0", [])
@@ -94,19 +95,19 @@ fn c1_m18__runtaskwithpriority(this: jr.V, jargs: List(jr.V)) -> jr.V {
                     Nil
                 }
                 }
-                jr.call_inherited(this, "ThreadPool", "notify_0", [])
+                jr.call(jr.get_field(this, "lockObject"), "notify_0", [])
                 Nil
             }
                 False -> Nil
             }
             Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m19__runtask(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m20__runtask(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_task] = jargs
-        {
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
             case jr.truth(jr.not(jr.get_field(this, "isAlive"))) {
                 True -> {
                 jr.call(this, "init_0", [])
@@ -117,19 +118,19 @@ fn c1_m19__runtask(this: jr.V, jargs: List(jr.V)) -> jr.V {
             case jr.truth(jr.ne(l_task, jr.JNull)) {
                 True -> {
                 jr.call(jr.get_field(this, "taskQueue"), "add_1", [l_task])
-                jr.call_inherited(this, "ThreadPool", "notify_0", [])
+                jr.call(jr.get_field(this, "lockObject"), "notify_0", [])
                 Nil
             }
                 False -> Nil
             }
             Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m20__gettask(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m21__gettask(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
-            {
+            jr.monitor(jr.get_field(this, "lockObject"), fn() {
             jr.while_simple(fn() { jr.eq(jr.call(jr.get_field(this, "taskQueue"), "size_0", []), jr.JInt(0)) }, fn() {
                 case jr.truth(jr.not(jr.get_field(this, "isAlive"))) {
                     True -> {
@@ -138,19 +139,19 @@ fn c1_m20__gettask(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 }
                     False -> Nil
                 }
-                jr.call_inherited(this, "ThreadPool", "wait_0", [])
+                jr.call(jr.get_field(this, "lockObject"), "wait_0", [])
                 Nil
             })
             let l_runnable = jr.call(jr.get_field(this, "taskQueue"), "removeAt_1", [jr.JInt(0)])
             jr.ret(l_runnable)
             Nil
-        }
+        })
         jr.JNull
     })
 }
 
-fn c1_m21__clear(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
+fn c1_m22__clear(this: jr.V, jargs: List(jr.V)) -> jr.V {
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
             case jr.truth(jr.get_field(this, "isAlive")) {
                 True -> {
                 jr.call(jr.get_field(this, "taskQueue"), "clear_0", [])
@@ -159,36 +160,37 @@ fn c1_m21__clear(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 False -> Nil
             }
             Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m22__close(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
+fn c1_m23__close(this: jr.V, jargs: List(jr.V)) -> jr.V {
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
             case jr.truth(jr.get_field(this, "isAlive")) {
                 True -> {
                 jr.set_field(this, "isAlive", jr.JBool(False))
                 jr.call(jr.get_field(this, "taskQueue"), "clear_0", [])
+                jr.call(jr.get_field(this, "lockObject"), "notifyAll_0", [])
                 Nil
             }
                 False -> Nil
             }
             Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m23__join(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
+fn c1_m24__join(this: jr.V, jargs: List(jr.V)) -> jr.V {
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
             jr.set_field(this, "isAlive", jr.JBool(False))
             jr.call(jr.get_field(this, "taskQueue"), "clear_0", [])
-            jr.call_inherited(this, "ThreadPool", "notifyAll_0", [])
+            jr.call(jr.get_field(this, "lockObject"), "notifyAll_0", [])
             Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m24__isbusy(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m25__isbusy(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.method(fn() {
             case jr.truth(jr.not(jr.get_field(this, "isAlive"))) {
             True -> {
@@ -216,11 +218,11 @@ fn c1_m24__isbusy(this: jr.V, jargs: List(jr.V)) -> jr.V {
     })
 }
 
-fn c1_m25__threadstarted(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m26__threadstarted(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m26__threadstopped(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m27__threadstopped(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.eq(jr.get_field(this, "numThreads"), jr.JInt(1))) {
             True -> {
             jr.set_field(this, "isAlive", jr.JBool(False))
@@ -232,21 +234,21 @@ fn c1_m26__threadstopped(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m27__starttask(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m28__starttask(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_task] = jargs
     jr.JNull
 }
 
-fn c1_m28__completedtask(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m29__completedtask(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_task] = jargs
     jr.JNull
 }
 
-fn c1_m29__createname(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m30__createname(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.call(jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(this, "poolName")]), "append_1", [jr.get_static("ThreadPool", "ROOT_NAME")]), "appendint_1", [jr.incr(fn() { jr.get_field(this, "threadID") }, fn(jv) { jr.set_field(this, "threadID", jv) }, 1, True)]), "toString_0", [])
 }
 
-fn c1_jinit15(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_jinit16(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_pool_name, l_num_threads, l_priority] = jargs
     let l_num_threads = jr.as_i(l_num_threads)
     let l_priority = jr.as_i(l_priority)
@@ -265,24 +267,24 @@ fn c1_class() -> jr.Class {
         "Object",
         [],
         False,
-        [#("logUtil", jr.JNull), #("commonStrings", jr.JNull), #("NULL_RUNNABLE", jr.JNull), #("threadPoolStrings", jr.JNull), #("threadObjectUtil", jr.JNull), #("poolName", jr.JNull), #("priority", jr.JInt(0)), #("isAlive", jr.JBool(False)), #("taskQueue", jr.JNull), #("threadID", jr.JInt(0)), #("numThreads", jr.JInt(0)), #("runningTask", jr.JBool(False))],
+        [#("lockObject", jr.JNull), #("logUtil", jr.JNull), #("commonStrings", jr.JNull), #("NULL_RUNNABLE", jr.JNull), #("threadPoolStrings", jr.JNull), #("threadObjectUtil", jr.JNull), #("poolName", jr.JNull), #("priority", jr.JInt(0)), #("isAlive", jr.JBool(False)), #("taskQueue", jr.JNull), #("threadID", jr.JInt(0)), #("numThreads", jr.JInt(0)), #("runningTask", jr.JBool(False))],
         [#("ROOT_NAME", jr.JStr("-PooledThread-")), #("NORMAL_PRIORITY", jr.JInt(0))],
         [
-            jr.Method("init_0", [], False, c1_m16__init), 
-            jr.Method("runAPriorityTask_0", [], False, c1_m17__runaprioritytask), 
-            jr.Method("runTaskWithPriority_1", ["PriorityRunnable"], False, c1_m18__runtaskwithpriority), 
-            jr.Method("runTask_1", ["Runnable"], False, c1_m19__runtask), 
-            jr.Method("getTask_0", [], False, c1_m20__gettask), 
-            jr.Method("clear_0", [], False, c1_m21__clear), 
-            jr.Method("close_0", [], False, c1_m22__close), 
-            jr.Method("join_0", [], False, c1_m23__join), 
-            jr.Method("isBusy_0", [], False, c1_m24__isbusy), 
-            jr.Method("threadStarted_0", [], False, c1_m25__threadstarted), 
-            jr.Method("threadStopped_0", [], False, c1_m26__threadstopped), 
-            jr.Method("startTask_1", ["Runnable"], False, c1_m27__starttask), 
-            jr.Method("completedTask_1", ["Runnable"], False, c1_m28__completedtask), 
-            jr.Method("createName_0", [], False, c1_m29__createname), 
-            jr.Method("jinit_3", ["String", "int", "int"], False, c1_jinit15)],
+            jr.Method("init_0", [], False, c1_m17__init), 
+            jr.Method("runAPriorityTask_0", [], False, c1_m18__runaprioritytask), 
+            jr.Method("runTaskWithPriority_1", ["PriorityRunnable"], False, c1_m19__runtaskwithpriority), 
+            jr.Method("runTask_1", ["Runnable"], False, c1_m20__runtask), 
+            jr.Method("getTask_0", [], False, c1_m21__gettask), 
+            jr.Method("clear_0", [], False, c1_m22__clear), 
+            jr.Method("close_0", [], False, c1_m23__close), 
+            jr.Method("join_0", [], False, c1_m24__join), 
+            jr.Method("isBusy_0", [], False, c1_m25__isbusy), 
+            jr.Method("threadStarted_0", [], False, c1_m26__threadstarted), 
+            jr.Method("threadStopped_0", [], False, c1_m27__threadstopped), 
+            jr.Method("startTask_1", ["Runnable"], False, c1_m28__starttask), 
+            jr.Method("completedTask_1", ["Runnable"], False, c1_m29__completedtask), 
+            jr.Method("createName_0", [], False, c1_m30__createname), 
+            jr.Method("jinit_3", ["String", "int", "int"], False, c1_jinit16)],
         c1_jfields,
         c1_jclinit,
     )

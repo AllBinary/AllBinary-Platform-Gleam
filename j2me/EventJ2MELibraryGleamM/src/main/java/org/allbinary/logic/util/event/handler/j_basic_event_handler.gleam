@@ -9,6 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class BasicEventHandler
 
 fn c1_jfields(this: jr.V) -> jr.V {
+    jr.set_field(this, "lockObject", jr.new("Object", []))
     jr.set_field(this, "logUtil", jr.call_static("LogUtil", "getInstance_0", []))
     jr.set_field(this, "commonStrings", jr.call_static("CommonStrings", "getInstance_0", []))
     jr.set_field(this, "eventStrings", jr.call_static("EventStrings", "getInstance_0", []))
@@ -19,12 +20,12 @@ fn c1_jclinit(this: jr.V) -> jr.V {
     jr.JNull
 }
 
-fn c1_m6__removealllisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m7__removealllisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.set_field(this, "eventListenerInterfaceList", jr.new("BasicArrayListD", []))
     jr.JNull
 }
 
-fn c1_m7__addlisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m8__addlisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_vector] = jargs
         let l_event_listener_interface = jr.cell(jr.JNull)
         let l_size = jr.as_i(jr.call(l_vector, "size_0", []))
@@ -40,7 +41,7 @@ fn c1_m7__addlisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m8__removelisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m9__removelisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_vector] = jargs
         let l_event_listener_interface = jr.cell(jr.JNull)
         let l_size = jr.as_i(jr.call(l_vector, "size_0", []))
@@ -56,7 +57,7 @@ fn c1_m8__removelisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m9__addlistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m10__addlistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_listener_interface] = jargs
         case jr.truth(jr.not(jr.call(jr.get_field(this, "eventListenerInterfaceList"), "contains_1", [l_event_listener_interface]))) {
             True -> {
@@ -68,7 +69,7 @@ fn c1_m9__addlistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m10__addlistenerinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m11__addlistenerinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_listener_interface] = jargs
         case jr.truth(jr.not(jr.call(jr.get_field(this, "eventListenerInterfaceList"), "contains_1", [l_event_listener_interface]))) {
             True -> {
@@ -80,19 +81,19 @@ fn c1_m10__addlistenerinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m11__removelistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m12__removelistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_listener_interface] = jargs
         jr.call(jr.get_field(this, "eventListenerInterfaceList"), "remove_1", [l_event_listener_interface])
     jr.JNull
 }
 
-fn c1_m12__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m13__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_listener_interface] = jargs
         jr.call(jr.get_field(this, "eventListenerInterfaceList"), "remove_1", [l_event_listener_interface])
     jr.JNull
 }
 
-fn c1_m13__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m14__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
         let l_event_listener_interface = jr.cell(jr.JNull)
         let l_index = jr.cell(jr.as_i(jr.JInt(0)))
@@ -111,17 +112,17 @@ fn c1_m13__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m14__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m15__process(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object, l_event_listener_interface] = jargs
         jr.call(l_event_listener_interface, "onEvent_1", [l_event_object])
     jr.JNull
 }
 
-fn c1_m15__geteventlistenerinterfacelistp(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m16__geteventlistenerinterfacelistp(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_field(this, "eventListenerInterfaceList")
 }
 
-fn c1_m16__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m17__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
         let l_string_buffer = jr.new("StringMaker", [])
         jr.call(l_string_buffer, "append_1", [jr.get_field(jr.get_field(this, "eventStrings"), "TOTAL_LISTENERS")])
         jr.call(l_string_buffer, "appendint_1", [jr.call(jr.get_field(this, "eventListenerInterfaceList"), "size_0", [])])
@@ -143,7 +144,7 @@ fn c1_m16__tostring(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.call(l_string_buffer, "toString_0", [])
 }
 
-fn c1_jinit5(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_jinit6(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.super_init("Object", this, [])
     c1_jfields(this)
         jr.set_field(this, "eventListenerInterfaceList", jr.new("BasicArrayListD", []))
@@ -157,21 +158,21 @@ fn c1_class() -> jr.Class {
         "Object",
         ["BasicEventHandlerInterface"],
         False,
-        [#("logUtil", jr.JNull), #("commonStrings", jr.JNull), #("eventStrings", jr.JNull), #("eventListenerInterfaceList", jr.JNull)],
+        [#("lockObject", jr.JNull), #("logUtil", jr.JNull), #("commonStrings", jr.JNull), #("eventStrings", jr.JNull), #("eventListenerInterfaceList", jr.JNull)],
         [],
         [
-            jr.Method("removeAllListeners_0", [], False, c1_m6__removealllisteners), 
-            jr.Method("addListeners_1", ["BasicArrayList"], False, c1_m7__addlisteners), 
-            jr.Method("removeListeners_1", ["BasicArrayList"], False, c1_m8__removelisteners), 
-            jr.Method("addListenerSingleThreaded_1", ["EventListenerInterface"], False, c1_m9__addlistenersinglethreaded), 
-            jr.Method("addListenerInterface_1", ["EventListenerInterface"], False, c1_m10__addlistenerinterface), 
-            jr.Method("removeListenerSingleThreaded_1", ["EventListenerInterface"], False, c1_m11__removelistenersinglethreaded), 
-            jr.Method("removeListener_1", ["EventListenerInterface"], False, c1_m12__removelistener), 
-            jr.Method("fireEvent_1", ["AllBinaryEventObject"], False, c1_m13__fireevent), 
-            jr.Method("process_2", ["AllBinaryEventObject", "EventListenerInterface"], False, c1_m14__process), 
-            jr.Method("getEventListenerInterfaceListP_0", [], False, c1_m15__geteventlistenerinterfacelistp), 
-            jr.Method("toString_0", [], False, c1_m16__tostring), 
-            jr.Method("jinit_0", [], False, c1_jinit5)],
+            jr.Method("removeAllListeners_0", [], False, c1_m7__removealllisteners), 
+            jr.Method("addListeners_1", ["BasicArrayList"], False, c1_m8__addlisteners), 
+            jr.Method("removeListeners_1", ["BasicArrayList"], False, c1_m9__removelisteners), 
+            jr.Method("addListenerSingleThreaded_1", ["EventListenerInterface"], False, c1_m10__addlistenersinglethreaded), 
+            jr.Method("addListenerInterface_1", ["EventListenerInterface"], False, c1_m11__addlistenerinterface), 
+            jr.Method("removeListenerSingleThreaded_1", ["EventListenerInterface"], False, c1_m12__removelistenersinglethreaded), 
+            jr.Method("removeListener_1", ["EventListenerInterface"], False, c1_m13__removelistener), 
+            jr.Method("fireEvent_1", ["AllBinaryEventObject"], False, c1_m14__fireevent), 
+            jr.Method("process_2", ["AllBinaryEventObject", "EventListenerInterface"], False, c1_m15__process), 
+            jr.Method("getEventListenerInterfaceListP_0", [], False, c1_m16__geteventlistenerinterfacelistp), 
+            jr.Method("toString_0", [], False, c1_m17__tostring), 
+            jr.Method("jinit_0", [], False, c1_jinit6)],
         c1_jfields,
         c1_jclinit,
     )

@@ -52,7 +52,13 @@ fn c1_m4__createcanvas(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m7__isgameover(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.JBool(False)
+    jr.method(fn() {
+            jr.monitor(jr.get_inherited(this, "NullGameCanvas", "lockObject"), fn() {
+            jr.ret(jr.JBool(False))
+            Nil
+        })
+        jr.JNull
+    })
 }
 
 fn c1_m9__setrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
@@ -62,16 +68,28 @@ fn c1_m9__setrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m10__isrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.get_field(this, "runningNull")
+    jr.method(fn() {
+            jr.monitor(jr.get_inherited(this, "NullGameCanvas", "lockObject"), fn() {
+            jr.ret(jr.get_field(this, "runningNull"))
+            Nil
+        })
+        jr.JNull
+    })
 }
 
 fn c1_m11__pause(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call_inherited(this, "NullGameCanvas", "setPaused_1", [jr.JBool(True)])
+        jr.monitor(jr.get_inherited(this, "NullGameCanvas", "lockObject"), fn() {
+            jr.call_inherited(this, "NullGameCanvas", "setPaused_1", [jr.JBool(True)])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m12__unpause(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call_inherited(this, "NullGameCanvas", "setPaused_1", [jr.JBool(False)])
+        jr.monitor(jr.get_inherited(this, "NullGameCanvas", "lockObject"), fn() {
+            jr.call_inherited(this, "NullGameCanvas", "setPaused_1", [jr.JBool(False)])
+            Nil
+        })
     jr.JNull
 }
 

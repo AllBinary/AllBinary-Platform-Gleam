@@ -26,22 +26,31 @@ fn c1_m4__close(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m5__onpressgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_super("PlayerGameInput", this, "onPressGameKeyEvent_1", [l_game_key_event])
-        jr.call_inherited(this, "HighScoresCanvasInputProcessor", "update_0", [])
+        jr.monitor(jr.get_inherited(this, "HighScoresCanvasInputProcessor", "lockObject"), fn() {
+            jr.call_super("PlayerGameInput", this, "onPressGameKeyEvent_1", [l_game_key_event])
+            jr.call_inherited(this, "HighScoresCanvasInputProcessor", "update_0", [])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m6__ondowngamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_super("PlayerGameInput", this, "onDownGameKeyEvent_1", [l_game_key_event])
-        jr.call_inherited(this, "HighScoresCanvasInputProcessor", "update_0", [])
+        jr.monitor(jr.get_inherited(this, "HighScoresCanvasInputProcessor", "lockObject"), fn() {
+            jr.call_super("PlayerGameInput", this, "onDownGameKeyEvent_1", [l_game_key_event])
+            jr.call_inherited(this, "HighScoresCanvasInputProcessor", "update_0", [])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m7__onupgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_super("PlayerGameInput", this, "onUpGameKeyEvent_1", [l_game_key_event])
-        jr.call_inherited(this, "HighScoresCanvasInputProcessor", "update_0", [])
+        jr.monitor(jr.get_inherited(this, "HighScoresCanvasInputProcessor", "lockObject"), fn() {
+            jr.call_super("PlayerGameInput", this, "onUpGameKeyEvent_1", [l_game_key_event])
+            jr.call_inherited(this, "HighScoresCanvasInputProcessor", "update_0", [])
+            Nil
+        })
     jr.JNull
 }
 

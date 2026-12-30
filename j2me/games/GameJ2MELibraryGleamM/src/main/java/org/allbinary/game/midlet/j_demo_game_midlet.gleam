@@ -61,22 +61,28 @@ fn c1_m8__postdemosetup(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m9__setdemo(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.get_inherited(this, "DemoGameMidlet", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "DemoGameMidlet", "commonStrings"), "START"), this, jr.JStr("setDemo")])
-        let l_progress_canvas = jr.call_static("ProgressCanvasFactory", "getInstance_0", [])
-        jr.call(l_progress_canvas, "start_0", [])
-        jr.call(jr.call_static("PrimaryThreadPool", "getInstance_0", []), "runTask_1", [jr.new("DemoRunnable", [this])])
+        jr.monitor(jr.get_inherited(this, "DemoGameMidlet", "lockObject"), fn() {
+            jr.call(jr.get_inherited(this, "DemoGameMidlet", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "DemoGameMidlet", "commonStrings"), "START"), this, jr.JStr("setDemo")])
+            let l_progress_canvas = jr.call_static("ProgressCanvasFactory", "getInstance_0", [])
+            jr.call(l_progress_canvas, "start_0", [])
+            jr.call(jr.call_static("PrimaryThreadPool", "getInstance_0", []), "runTask_1", [jr.new("DemoRunnable", [this])])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m10__creategame(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        let l__c_r_e_a_t_e___g_a_m_e = jr.JStr("createGame")
-        jr.call(jr.get_inherited(this, "DemoGameMidlet", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "DemoGameMidlet", "commonStrings"), "START"), this, l__c_r_e_a_t_e___g_a_m_e])
-        let l_progress_canvas = jr.call_static("ProgressCanvasFactory", "getInstance_0", [])
-        jr.call(l_progress_canvas, "start_0", [])
-        let l_hashtable = jr.call_inherited(this, "DemoGameMidlet", "getStartStateHashtable_0", [])
-        jr.call_inherited(this, "DemoGameMidlet", "setStartStateHashtable_1", [jr.get_field(jr.call_static("StdUtil", "getInstance_0", []), "NULL_TABLE")])
-        jr.call(jr.call_static("PrimaryThreadPool", "getInstance_0", []), "runTask_1", [jr.new("CreateGameRunnable", [this, l_hashtable])])
-        jr.call(jr.get_inherited(this, "DemoGameMidlet", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "DemoGameMidlet", "commonStrings"), "END"), this, l__c_r_e_a_t_e___g_a_m_e])
+        jr.monitor(jr.get_inherited(this, "DemoGameMidlet", "lockObject"), fn() {
+            let l__c_r_e_a_t_e___g_a_m_e = jr.JStr("createGame")
+            jr.call(jr.get_inherited(this, "DemoGameMidlet", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "DemoGameMidlet", "commonStrings"), "START"), this, l__c_r_e_a_t_e___g_a_m_e])
+            let l_progress_canvas = jr.call_static("ProgressCanvasFactory", "getInstance_0", [])
+            jr.call(l_progress_canvas, "start_0", [])
+            let l_hashtable = jr.call_inherited(this, "DemoGameMidlet", "getStartStateHashtable_0", [])
+            jr.call_inherited(this, "DemoGameMidlet", "setStartStateHashtable_1", [jr.get_field(jr.call_static("StdUtil", "getInstance_0", []), "NULL_TABLE")])
+            jr.call(jr.call_static("PrimaryThreadPool", "getInstance_0", []), "runTask_1", [jr.new("CreateGameRunnable", [this, l_hashtable])])
+            jr.call(jr.get_inherited(this, "DemoGameMidlet", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "DemoGameMidlet", "commonStrings"), "END"), this, l__c_r_e_a_t_e___g_a_m_e])
+            Nil
+        })
     jr.JNull
 }
 

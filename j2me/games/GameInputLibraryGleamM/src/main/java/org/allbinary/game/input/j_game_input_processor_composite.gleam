@@ -18,14 +18,17 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 }
 
 fn c1_m4__update(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.try_catch(fn() {
-            let l_list = jr.call_inherited(this, "GameInputProcessorComposite", "getGameKeyEventList_0", [])
-            jr.call(jr.get_field(this, "gameInputProcessorInterface"), "onInput_1", [l_list])
+        jr.monitor(jr.get_inherited(this, "GameInputProcessorComposite", "lockObject"), fn() {
+            jr.try_catch(fn() {
+                let l_list = jr.call_inherited(this, "GameInputProcessorComposite", "getGameKeyEventList_0", [])
+                jr.call(jr.get_field(this, "gameInputProcessorInterface"), "onInput_1", [l_list])
+                Nil
+            }, [#(["Exception"], fn(l_e) { {
+                jr.call(jr.get_inherited(this, "GameInputProcessorComposite", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "GameInputProcessorComposite", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "GameInputProcessorComposite", "commonStrings"), "UPDATE"), l_e])
+                Nil
+            } })], fn() { Nil })
             Nil
-        }, [#(["Exception"], fn(l_e) { {
-            jr.call(jr.get_inherited(this, "GameInputProcessorComposite", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "GameInputProcessorComposite", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.get_inherited(this, "GameInputProcessorComposite", "commonStrings"), "UPDATE"), l_e])
-            Nil
-        } })], fn() { Nil })
+        })
     jr.JNull
 }
 

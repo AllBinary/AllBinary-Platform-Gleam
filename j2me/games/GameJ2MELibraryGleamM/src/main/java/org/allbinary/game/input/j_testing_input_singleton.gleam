@@ -9,6 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class TestingInputSingleton
 
 fn c1_jfields(this: jr.V) -> jr.V {
+    jr.set_field(this, "lockObject", jr.new("SynchObject", []))
     jr.set_field(this, "inputProcessorArray", jr.new_array("L", 1, [jr.get_field(jr.call_static("InputFactory", "getInstance_0", []), "MAX")]))
     jr.set_field(this, "testInputPaintable", jr.call_static("NullPaintable", "getInstance_0", []))
     jr.JNull
@@ -19,15 +20,15 @@ fn c1_jclinit(this: jr.V) -> jr.V {
     jr.JNull
 }
 
-fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m3__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_static("TestingInputSingleton", "instance")
 }
 
-fn c1_m6__initinputprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m7__initinputprocessors(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m7__initinputprocessorsfortestinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m8__initinputprocessorsfortestinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_a_test_input_interface] = jargs
         let l_test_input_interface = l_a_test_input_interface
         jr.set_field(this, "testInputPaintable", l_test_input_interface)
@@ -41,42 +42,48 @@ fn c1_m7__initinputprocessorsfortestinput(this: jr.V, jargs: List(jr.V)) -> jr.V
     jr.JNull
 }
 
-fn c1_m8__processinputlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m9__processinputlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_allbinary_layer_manager, l_list] = jargs
-        let l_key = jr.cell(jr.as_i(jr.JInt(0)))
-        let l_game_key_event = jr.cell(jr.JNull)
-        let l_size = jr.as_i(jr.call(l_list, "size_0", []))
-        {
-            let l_index = jr.cell(jr.as_i(jr.JInt(0)))
-            jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
-            jr.set(l_game_key_event, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
-            jr.set(l_key, jr.as_i(jr.call(jr.get(l_game_key_event), "getKey_0", [])))
-            jr.call(jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get(l_key)), "processEvent_2", [l_allbinary_layer_manager, jr.get_static("GameKeyEvent", "NONE")])
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
+            let l_key = jr.cell(jr.as_i(jr.JInt(0)))
+            let l_game_key_event = jr.cell(jr.JNull)
+            let l_size = jr.as_i(jr.call(l_list, "size_0", []))
+            {
+                let l_index = jr.cell(jr.as_i(jr.JInt(0)))
+                jr.for_simple(fn() { jr.lt(jr.get(l_index), l_size) }, fn() { jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True) Nil }, fn() {
+                jr.set(l_game_key_event, jr.aget(jr.get_field(l_list, "objectArray"), jr.get(l_index)))
+                jr.set(l_key, jr.as_i(jr.call(jr.get(l_game_key_event), "getKey_0", [])))
+                jr.call(jr.aget(jr.get_field(this, "inputProcessorArray"), jr.get(l_key)), "processEvent_2", [l_allbinary_layer_manager, jr.get_static("GameKeyEvent", "NONE")])
+                Nil
+            })
+                Nil
+            }
             Nil
         })
-            Nil
-        }
     jr.JNull
 }
 
-fn c1_m9__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m10__processinput(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_allbinary_layer_manager] = jargs
-        jr.call(this, "processInputList_2", [l_allbinary_layer_manager, jr.call_inherited(this, "TestingInputSingleton", "getGameKeyEventList_0", [])])
-        jr.call(jr.call_inherited(this, "TestingInputSingleton", "getGameKeyEventList_0", []), "clear_0", [])
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
+            jr.call(this, "processInputList_2", [l_allbinary_layer_manager, jr.call_inherited(this, "TestingInputSingleton", "getGameKeyEventList_0", [])])
+            jr.call(jr.call_inherited(this, "TestingInputSingleton", "getGameKeyEventList_0", []), "clear_0", [])
+            Nil
+        })
     jr.JNull
 }
 
-fn c1_m10__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m11__paint(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_graphics] = jargs
         jr.call(jr.get_field(this, "testInputPaintable"), "paint_1", [l_graphics])
     jr.JNull
 }
 
-fn c1_m11__implmentsgameinputinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m12__implmentsgameinputinterface(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JBool(True)
 }
 
-fn c1_jinit4(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_jinit5(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.super_init("AllBinaryGameLayer", this, [jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"), jr.get_static("RectangleFactory", "SINGLETON"), jr.call_static("ViewPosition", "getInstanceD_0", [])])
         c1_jfields(this)
         jr.call_static("GameInputProcessorUtil", "init_1", [jr.get_field(this, "inputProcessorArray")])
@@ -90,17 +97,17 @@ fn c1_class() -> jr.Class {
         "AllBinaryGameLayer",
         ["GameInputInterface"],
         False,
-        [#("inputProcessorArray", jr.JNull), #("testInputPaintable", jr.JNull)],
+        [#("lockObject", jr.JNull), #("inputProcessorArray", jr.JNull), #("testInputPaintable", jr.JNull)],
         [#("instance", jr.JNull)],
         [
-            jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("initInputProcessors_0", [], False, c1_m6__initinputprocessors), 
-            jr.Method("initInputProcessorsForTestInput_1", ["TestInputInterface"], False, c1_m7__initinputprocessorsfortestinput), 
-            jr.Method("processInputList_2", ["AllBinaryLayerManager", "BasicArrayList"], False, c1_m8__processinputlist), 
-            jr.Method("processInput_1", ["AllBinaryLayerManager"], False, c1_m9__processinput), 
-            jr.Method("paint_1", ["Graphics"], False, c1_m10__paint), 
-            jr.Method("implmentsGameInputInterface_0", [], False, c1_m11__implmentsgameinputinterface), 
-            jr.Method("jinit_0", [], False, c1_jinit4)],
+            jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
+            jr.Method("initInputProcessors_0", [], False, c1_m7__initinputprocessors), 
+            jr.Method("initInputProcessorsForTestInput_1", ["TestInputInterface"], False, c1_m8__initinputprocessorsfortestinput), 
+            jr.Method("processInputList_2", ["AllBinaryLayerManager", "BasicArrayList"], False, c1_m9__processinputlist), 
+            jr.Method("processInput_1", ["AllBinaryLayerManager"], False, c1_m10__processinput), 
+            jr.Method("paint_1", ["Graphics"], False, c1_m11__paint), 
+            jr.Method("implmentsGameInputInterface_0", [], False, c1_m12__implmentsgameinputinterface), 
+            jr.Method("jinit_0", [], False, c1_jinit5)],
         c1_jfields,
         c1_jclinit,
     )

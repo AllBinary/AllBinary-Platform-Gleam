@@ -19,23 +19,26 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 }
 
 fn c1_m4__removealllisteners(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        let l_event_listener_interface = jr.cell(jr.get_static("NullEventListener", "NULL_EVENT_LISTENER"))
-        let l_list = jr.get_inherited(this, "GameNotificationEventHandler", "eventListenerInterfaceList")
-        case jr.truth(jr.gt(jr.call(l_list, "size_0", []), jr.JInt(0))) {
-            True -> {
-            jr.set(l_event_listener_interface, jr.aget(jr.get_field(l_list, "objectArray"), jr.JInt(0)))
+        jr.monitor(jr.get_inherited(this, "GameNotificationEventHandler", "lockObject"), fn() {
+            let l_event_listener_interface = jr.cell(jr.get_static("NullEventListener", "NULL_EVENT_LISTENER"))
+            let l_list = jr.get_inherited(this, "GameNotificationEventHandler", "eventListenerInterfaceList")
+            case jr.truth(jr.gt(jr.call(l_list, "size_0", []), jr.JInt(0))) {
+                True -> {
+                jr.set(l_event_listener_interface, jr.aget(jr.get_field(l_list, "objectArray"), jr.JInt(0)))
+                Nil
+            }
+                False -> Nil
+            }
+            jr.call_super("BasicEventHandler", this, "removeAllListeners_0", [])
+            case jr.truth(jr.ne(jr.get(l_event_listener_interface), jr.get_static("NullEventListener", "NULL_EVENT_LISTENER"))) {
+                True -> {
+                jr.call_inherited(this, "GameNotificationEventHandler", "addListenerInterface_1", [jr.get(l_event_listener_interface)])
+                Nil
+            }
+                False -> Nil
+            }
             Nil
-        }
-            False -> Nil
-        }
-        jr.call_super("BasicEventHandler", this, "removeAllListeners_0", [])
-        case jr.truth(jr.ne(jr.get(l_event_listener_interface), jr.get_static("NullEventListener", "NULL_EVENT_LISTENER"))) {
-            True -> {
-            jr.call_inherited(this, "GameNotificationEventHandler", "addListenerInterface_1", [jr.get(l_event_listener_interface)])
-            Nil
-        }
-            False -> Nil
-        }
+        })
     jr.JNull
 }
 

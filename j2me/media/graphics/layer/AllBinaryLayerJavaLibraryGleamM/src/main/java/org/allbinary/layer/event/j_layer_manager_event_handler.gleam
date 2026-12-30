@@ -72,36 +72,39 @@ fn c1_m8__fireevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m11__firedeleteevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_object] = jargs
-        {
-            let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
-            jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
-            jr.try_catch(fn() {
-                let l_layer_manager_event_listener = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
-                jr.call(l_layer_manager_event_listener, "onDeleteLayerManagerEvent_1", [l_event_object])
+        jr.monitor(jr.get_inherited(this, "LayerManagerEventHandler", "lockObject"), fn() {
+            {
+                let l_index = jr.cell(jr.as_i(jr.call(jr.get_field(this, "list"), "size_0", [])))
+                jr.for_simple(fn() { jr.ge(jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, -1, False), jr.JInt(0)) }, fn() { Nil }, fn() {
+                jr.try_catch(fn() {
+                    let l_layer_manager_event_listener = jr.aget(jr.get_field(jr.get_field(this, "list"), "objectArray"), jr.get(l_index))
+                    jr.call(l_layer_manager_event_listener, "onDeleteLayerManagerEvent_1", [l_event_object])
+                    Nil
+                }, [#(["Exception"], fn(l_e) { {
+                    jr.call(jr.get_inherited(this, "LayerManagerEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "LayerManagerEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+                    Nil
+                } })], fn() { Nil })
                 Nil
-            }, [#(["Exception"], fn(l_e) { {
-                jr.call(jr.get_inherited(this, "LayerManagerEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "LayerManagerEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+            })
                 Nil
-            } })], fn() { Nil })
-            Nil
-        })
-            Nil
-        }
-        let l_event_listener_interface_list = jr.get_inherited(this, "LayerManagerEventHandler", "eventListenerInterfaceList")
-        let l_event_listener_interface = jr.cell(jr.JNull)
-        let l_layer_manager_event_listener_interface = jr.cell(jr.JNull)
-        let l_listener_index = jr.cell(jr.as_i(jr.JInt(0)))
-        jr.while_simple(fn() { jr.lt(jr.get(l_listener_index), jr.call(l_event_listener_interface_list, "size_0", [])) }, fn() {
-            jr.try_catch(fn() {
-                jr.set(l_event_listener_interface, jr.aget(jr.get_field(l_event_listener_interface_list, "objectArray"), jr.get(l_listener_index)))
-                jr.set(l_layer_manager_event_listener_interface, jr.get(l_event_listener_interface))
-                jr.call(jr.get(l_layer_manager_event_listener_interface), "onDeleteLayerManagerEvent_1", [l_event_object])
+            }
+            let l_event_listener_interface_list = jr.get_inherited(this, "LayerManagerEventHandler", "eventListenerInterfaceList")
+            let l_event_listener_interface = jr.cell(jr.JNull)
+            let l_layer_manager_event_listener_interface = jr.cell(jr.JNull)
+            let l_listener_index = jr.cell(jr.as_i(jr.JInt(0)))
+            jr.while_simple(fn() { jr.lt(jr.get(l_listener_index), jr.call(l_event_listener_interface_list, "size_0", [])) }, fn() {
+                jr.try_catch(fn() {
+                    jr.set(l_event_listener_interface, jr.aget(jr.get_field(l_event_listener_interface_list, "objectArray"), jr.get(l_listener_index)))
+                    jr.set(l_layer_manager_event_listener_interface, jr.get(l_event_listener_interface))
+                    jr.call(jr.get(l_layer_manager_event_listener_interface), "onDeleteLayerManagerEvent_1", [l_event_object])
+                    Nil
+                }, [#(["Exception"], fn(l_e) { {
+                    jr.call(jr.get_inherited(this, "LayerManagerEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "LayerManagerEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
+                    Nil
+                } })], fn() { Nil })
+                jr.incr(fn() { jr.get(l_listener_index) }, fn(jv) { jr.set(l_listener_index, jv) }, 1, True)
                 Nil
-            }, [#(["Exception"], fn(l_e) { {
-                jr.call(jr.get_inherited(this, "LayerManagerEventHandler", "logUtil"), "put_4", [jr.get_field(jr.get_inherited(this, "LayerManagerEventHandler", "commonStrings"), "EXCEPTION"), this, jr.get_field(jr.call_static("EventStrings", "getInstance_0", []), "FIRE_EVENT"), l_e])
-                Nil
-            } })], fn() { Nil })
-            jr.incr(fn() { jr.get(l_listener_index) }, fn(jv) { jr.set(l_listener_index, jv) }, 1, True)
+            })
             Nil
         })
     jr.JNull

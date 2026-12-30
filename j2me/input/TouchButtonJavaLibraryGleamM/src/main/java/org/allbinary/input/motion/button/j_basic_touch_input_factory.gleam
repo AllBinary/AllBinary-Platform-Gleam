@@ -9,6 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class BasicTouchInputFactory
 
 fn c1_jfields(this: jr.V) -> jr.V {
+    jr.set_field(this, "lockObject", jr.new("SynchObject", []))
     jr.set_field(this, "logUtil", jr.call_static("LogUtil", "getInstance_0", []))
     jr.set_field(this, "initialized", jr.JBool(False))
     jr.set_field(this, "list", jr.new("BasicArrayListD", []))
@@ -20,7 +21,7 @@ fn c1_jclinit(this: jr.V) -> jr.V {
     jr.JNull
 }
 
-fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m3__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
         case jr.truth(jr.eq(jr.get_static("BasicTouchInputFactory", "instance"), jr.get_field(jr.call_static("NullUtil", "getInstance_0", []), "NULL_OBJECT"))) {
             True -> {
             jr.set_static("BasicTouchInputFactory", "instance", jr.new("BasicTouchInputFactory", []))
@@ -31,39 +32,42 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_static("BasicTouchInputFactory", "instance")
 }
 
-fn c1_m20__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m21__init(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input_to_game_key_mapping] = jargs
-        case jr.truth(jr.not(jr.get_field(this, "initialized"))) {
-            True -> {
-            jr.set_field(this, "initialized", jr.JBool(True))
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "UP")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "LEFT")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "RIGHT")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "DOWN")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_TWO")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_FOUR")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_THREE")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_ONE")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_FIVE")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_SIX")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_SIX")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_SEVEN_TESTING_ONLY")])
-            jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_EIGHT_TESTING_ONLY")])
-            jr.call(this, "updateAllFromList_2", [jr.get_field(this, "list"), l_input_to_game_key_mapping])
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
+            case jr.truth(jr.not(jr.get_field(this, "initialized"))) {
+                True -> {
+                jr.set_field(this, "initialized", jr.JBool(True))
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "UP")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "LEFT")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "RIGHT")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "DOWN")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_TWO")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_FOUR")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_THREE")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_ONE")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_FIVE")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_SIX")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_SIX")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_SEVEN_TESTING_ONLY")])
+                jr.call(jr.get_field(this, "list"), "add_1", [jr.get_field(this, "SPECIAL_BUTTON_EIGHT_TESTING_ONLY")])
+                jr.call(this, "updateAllFromList_2", [jr.get_field(this, "list"), l_input_to_game_key_mapping])
+                Nil
+            }
+                False -> Nil
+            }
             Nil
-        }
-            False -> Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m21__updateall(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m22__updateall(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_input_to_game_key_mapping] = jargs
         jr.call(this, "updateAllFromList_2", [jr.get_field(this, "list"), l_input_to_game_key_mapping])
     jr.JNull
 }
 
-fn c1_m22__updateallfromlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m23__updateallfromlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_list, l_input_to_game_key_mapping] = jargs
         jr.call(jr.get_field(this, "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.call_static("CommonLabels", "getInstance_0", []), "START_LABEL")]), "appendint_1", [jr.call(l_list, "size_0", [])]), "toString_0", []), this, jr.JStr("updateAll")])
         let l_touch_button_input = jr.cell(jr.JNull)
@@ -79,11 +83,11 @@ fn c1_m22__updateallfromlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JNull
 }
 
-fn c1_m23__getlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m24__getlist(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_field(this, "list")
 }
 
-fn c1_jinit19(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_jinit20(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.super_init("Object", this, [])
     c1_jfields(this)
         let l__m_a_x = jr.as_i(jr.get_field(jr.call_static("InputFactory", "getInstance_0", []), "MAX"))
@@ -110,15 +114,15 @@ fn c1_class() -> jr.Class {
         "Object",
         [],
         False,
-        [#("logUtil", jr.JNull), #("SPECIAL_BUTTON_SEVEN_TESTING_ONLY", jr.JNull), #("SPECIAL_BUTTON_EIGHT_TESTING_ONLY", jr.JNull), #("SPECIAL_BUTTON_SIX", jr.JNull), #("SPECIAL_BUTTON_FIVE", jr.JNull), #("SPECIAL_BUTTON_FOUR", jr.JNull), #("SPECIAL_BUTTON_THREE", jr.JNull), #("SPECIAL_BUTTON_TWO", jr.JNull), #("SPECIAL_BUTTON_ONE", jr.JNull), #("UP", jr.JNull), #("LEFT", jr.JNull), #("RIGHT", jr.JNull), #("DOWN", jr.JNull), #("NONE", jr.JNull), #("initialized", jr.JBool(False)), #("list", jr.JNull)],
+        [#("lockObject", jr.JNull), #("logUtil", jr.JNull), #("SPECIAL_BUTTON_SEVEN_TESTING_ONLY", jr.JNull), #("SPECIAL_BUTTON_EIGHT_TESTING_ONLY", jr.JNull), #("SPECIAL_BUTTON_SIX", jr.JNull), #("SPECIAL_BUTTON_FIVE", jr.JNull), #("SPECIAL_BUTTON_FOUR", jr.JNull), #("SPECIAL_BUTTON_THREE", jr.JNull), #("SPECIAL_BUTTON_TWO", jr.JNull), #("SPECIAL_BUTTON_ONE", jr.JNull), #("UP", jr.JNull), #("LEFT", jr.JNull), #("RIGHT", jr.JNull), #("DOWN", jr.JNull), #("NONE", jr.JNull), #("initialized", jr.JBool(False)), #("list", jr.JNull)],
         [#("instance", jr.JNull)],
         [
-            jr.Method("getInstance_0", [], True, c1_m2__getinstance), 
-            jr.Method("init_1", ["InputToGameKeyMapping"], False, c1_m20__init), 
-            jr.Method("updateAll_1", ["InputToGameKeyMapping"], False, c1_m21__updateall), 
-            jr.Method("updateAllFromList_2", ["BasicArrayList", "InputToGameKeyMapping"], False, c1_m22__updateallfromlist), 
-            jr.Method("getList_0", [], False, c1_m23__getlist), 
-            jr.Method("jinit_0", [], False, c1_jinit19)],
+            jr.Method("getInstance_0", [], True, c1_m3__getinstance), 
+            jr.Method("init_1", ["InputToGameKeyMapping"], False, c1_m21__init), 
+            jr.Method("updateAll_1", ["InputToGameKeyMapping"], False, c1_m22__updateall), 
+            jr.Method("updateAllFromList_2", ["BasicArrayList", "InputToGameKeyMapping"], False, c1_m23__updateallfromlist), 
+            jr.Method("getList_0", [], False, c1_m24__getlist), 
+            jr.Method("jinit_0", [], False, c1_jinit20)],
         c1_jfields,
         c1_jclinit,
     )

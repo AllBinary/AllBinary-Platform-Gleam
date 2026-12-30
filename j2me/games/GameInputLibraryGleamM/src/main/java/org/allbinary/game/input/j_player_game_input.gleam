@@ -19,38 +19,56 @@ fn c1_jclinit(this: jr.V) -> jr.V {
 
 fn c1_m4__onpressgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_inherited(this, "PlayerGameInput", "add_1", [l_game_key_event])
-        jr.call_inherited(this, "PlayerGameInput", "addForRemoval_1", [l_game_key_event])
+        jr.monitor(jr.get_inherited(this, "PlayerGameInput", "lockObject"), fn() {
+            jr.call_inherited(this, "PlayerGameInput", "add_1", [l_game_key_event])
+            jr.call_inherited(this, "PlayerGameInput", "addForRemoval_1", [l_game_key_event])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m5__ondowngamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_inherited(this, "PlayerGameInput", "add_1", [l_game_key_event])
+        jr.monitor(jr.get_inherited(this, "PlayerGameInput", "lockObject"), fn() {
+            jr.call_inherited(this, "PlayerGameInput", "add_1", [l_game_key_event])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m6__ondownkeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_inherited(this, "PlayerGameInput", "add_1", [l_game_key_event])
-        jr.call_inherited(this, "PlayerGameInput", "addForRemoval_1", [l_game_key_event])
+        jr.monitor(jr.get_inherited(this, "PlayerGameInput", "lockObject"), fn() {
+            jr.call_inherited(this, "PlayerGameInput", "add_1", [l_game_key_event])
+            jr.call_inherited(this, "PlayerGameInput", "addForRemoval_1", [l_game_key_event])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m7__ondownkey(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.call_static("CommonLabels", "getInstance_0", []), "START_LABEL")]), "append_1", [jr.call(l_game_key_event, "toString_0", [])]), "toString_0", []), this, jr.get_field(jr.get_field(this, "gameInputStrings"), "ON_DOWN_GAME_KEY")])
+        jr.monitor(jr.get_inherited(this, "PlayerGameInput", "lockObject"), fn() {
+            jr.call_static("PreLogUtil", "put_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.get_field(jr.call_static("CommonLabels", "getInstance_0", []), "START_LABEL")]), "append_1", [jr.call(l_game_key_event, "toString_0", [])]), "toString_0", []), this, jr.get_field(jr.get_field(this, "gameInputStrings"), "ON_DOWN_GAME_KEY")])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m8__onupgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
-        jr.call_inherited(this, "PlayerGameInput", "addForRemoval_1", [l_game_key_event])
+        jr.monitor(jr.get_inherited(this, "PlayerGameInput", "lockObject"), fn() {
+            jr.call_inherited(this, "PlayerGameInput", "addForRemoval_1", [l_game_key_event])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m9__onupkeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
+        jr.monitor(jr.get_inherited(this, "PlayerGameInput", "lockObject"), fn() {
+            Nil
+        })
     jr.JNull
 }
 

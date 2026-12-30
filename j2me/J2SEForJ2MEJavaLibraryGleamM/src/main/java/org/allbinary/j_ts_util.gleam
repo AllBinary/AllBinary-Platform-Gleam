@@ -51,11 +51,11 @@ fn c1_m7__getrecord(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let l_record_id = jr.as_i(l_record_id)
         let l_record_store = l_any_type
         let l_data = jr.cell(jr.JNull)
-        {
+        jr.monitor(this, fn() {
             jr.set(l_data, jr.new_array("B", 1, [jr.call(l_record_store, "getRecordSize_1", [l_record_id])]))
             jr.call(l_record_store, "getRecord_3", [l_record_id, jr.get(l_data), jr.JInt(0)])
             Nil
-        }
+        })
     case jr.truth(jr.lt(jr.alen(jr.get(l_data)), jr.JInt(1))) { True -> jr.get_field(jr.call_static("NullUtil", "getInstance_0", []), "NULL_BYTE_ARRAY") False -> jr.get(l_data) }
 }
 

@@ -288,14 +288,20 @@ fn c1_m53__removegamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m54__pause(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(this, "close_0", [])
-        jr.call_inherited(this, "StartCanvas", "setPaused_1", [jr.JBool(True)])
+        jr.monitor(jr.get_inherited(this, "StartCanvas", "lockObject"), fn() {
+            jr.call(this, "close_0", [])
+            jr.call_inherited(this, "StartCanvas", "setPaused_1", [jr.JBool(True)])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m55__unpause(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(this, "open_0", [])
-        jr.call_inherited(this, "StartCanvas", "setPaused_1", [jr.JBool(False)])
+        jr.monitor(jr.get_inherited(this, "StartCanvas", "lockObject"), fn() {
+            jr.call(this, "open_0", [])
+            jr.call_inherited(this, "StartCanvas", "setPaused_1", [jr.JBool(False)])
+            Nil
+        })
     jr.JNull
 }
 
@@ -360,7 +366,10 @@ fn c1_m63__paintthreed(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m64__processgameover(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.get_inherited(this, "StartCanvas", "logUtil"), "putF_3", [jr.JStr("Not Implemented since not a game"), this, jr.JStr("setGameOver")])
+        jr.monitor(jr.get_inherited(this, "StartCanvas", "lockObject"), fn() {
+            jr.call(jr.get_inherited(this, "StartCanvas", "logUtil"), "putF_3", [jr.JStr("Not Implemented since not a game"), this, jr.JStr("setGameOver")])
+            Nil
+        })
     jr.JNull
 }
 

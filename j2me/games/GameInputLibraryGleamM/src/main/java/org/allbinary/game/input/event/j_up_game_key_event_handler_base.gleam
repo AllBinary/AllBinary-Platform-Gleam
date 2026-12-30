@@ -44,8 +44,11 @@ fn c1_m5__removelistenersinglethreaded(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m6__removelistener(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_event_listener_interface] = jargs
-        jr.call(jr.get_field(this, "list"), "remove_1", [l_event_listener_interface])
-        jr.call_super("BasicEventHandler", this, "removeListener_1", [l_event_listener_interface])
+        jr.monitor(jr.get_inherited(this, "UpGameKeyEventHandlerBase", "lockObject"), fn() {
+            jr.call(jr.get_field(this, "list"), "remove_1", [l_event_listener_interface])
+            jr.call_super("BasicEventHandler", this, "removeListener_1", [l_event_listener_interface])
+            Nil
+        })
     jr.JNull
 }
 

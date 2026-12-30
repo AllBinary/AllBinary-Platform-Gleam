@@ -289,21 +289,27 @@ fn c1_m88__updatemenu2(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m89__pause(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.get_field(this, "gameBehavior"), "pause_1", [this])
-        jr.call(this, "closeMenu_0", [])
-        jr.call_super("RunnableCanvas", this, "pause_0", [])
-        jr.call(jr.get_field(this, "touchButtonFactory"), "toggle_2", [jr.call(this, "isPaused_0", []), jr.call(jr.call_static("BasicArrayListUtil", "getInstance_0", []), "getImmutableInstance_0", [])])
-        jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "tsUtil"), "gc_0", [])
+        jr.monitor(jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject"), fn() {
+            jr.call(jr.get_field(this, "gameBehavior"), "pause_1", [this])
+            jr.call(this, "closeMenu_0", [])
+            jr.call_super("RunnableCanvas", this, "pause_0", [])
+            jr.call(jr.get_field(this, "touchButtonFactory"), "toggle_2", [jr.call(this, "isPaused_0", []), jr.call(jr.call_static("BasicArrayListUtil", "getInstance_0", []), "getImmutableInstance_0", [])])
+            jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "tsUtil"), "gc_0", [])
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m90__unpause(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "AllBinaryGameCanvas", "commonStrings"), "START"), this, jr.get_field(jr.get_field(this, "gameStrings"), "UNPAUSE")])
-        jr.call(this, "closeMenu_0", [])
-        jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "tsUtil"), "gc_0", [])
-        jr.call_super("RunnableCanvas", this, "unPause_0", [])
-        jr.call(jr.get_field(this, "touchButtonFactory"), "toggle_2", [jr.call(this, "isPaused_0", []), jr.call(jr.call_static("BasicArrayListUtil", "getInstance_0", []), "getImmutableInstance_0", [])])
-        jr.call(jr.get_field(this, "gameBehavior"), "unPause_1", [this])
+        jr.monitor(jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject"), fn() {
+            jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "logUtil"), "putF_3", [jr.get_field(jr.get_inherited(this, "AllBinaryGameCanvas", "commonStrings"), "START"), this, jr.get_field(jr.get_field(this, "gameStrings"), "UNPAUSE")])
+            jr.call(this, "closeMenu_0", [])
+            jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "tsUtil"), "gc_0", [])
+            jr.call_super("RunnableCanvas", this, "unPause_0", [])
+            jr.call(jr.get_field(this, "touchButtonFactory"), "toggle_2", [jr.call(this, "isPaused_0", []), jr.call(jr.call_static("BasicArrayListUtil", "getInstance_0", []), "getImmutableInstance_0", [])])
+            jr.call(jr.get_field(this, "gameBehavior"), "unPause_1", [this])
+            Nil
+        })
     jr.JNull
 }
 
@@ -380,6 +386,15 @@ fn c1_m97__open(this: jr.V, jargs: List(jr.V)) -> jr.V {
 fn c1_m98__close(this: jr.V, jargs: List(jr.V)) -> jr.V {
         jr.call(jr.get_field(this, "basicMotionGesturesHandler"), "removeListener_1", [jr.get_field(this, "menuInputProcessor")])
         jr.call(jr.get_field(this, "gameKeyEventHandler"), "removeListener_1", [jr.get_field(this, "menuInputProcessor")])
+        let l_popup_menu_input_processor = jr.call(this, "getPopupMenuInputProcessor_0", [])
+        case jr.truth(jr.ne(l_popup_menu_input_processor, jr.get_field(this, "menuInputProcessor"))) {
+            True -> {
+            jr.call(jr.get_field(this, "basicMotionGesturesHandler"), "removeListener_1", [l_popup_menu_input_processor])
+            jr.call(jr.get_field(this, "gameKeyEventHandler"), "removeListener_1", [l_popup_menu_input_processor])
+            Nil
+        }
+            False -> Nil
+        }
         jr.call(jr.get_field(this, "primaryPlayerQueue"), "clear_0", [])
         jr.call(jr.get_field(this, "secondaryPlayerQueue"), "clear_0", [])
     jr.JNull
@@ -475,33 +490,36 @@ fn c1_m104__mediainit(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m105__initconfigurable(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_abe_client_information] = jargs
-        let l_progress_canvas = jr.call_static("ProgressCanvasFactory", "getInstance_0", [])
-        jr.call(l_progress_canvas, "addNormalPortion_2", [jr.JInt(50), jr.JStr("Setting Configurables")])
-        jr.call(jr.call_static("GameInitializationUtil", "getInstance_0", []), "initGame_3", [l_abe_client_information, this, jr.get_field(this, "gameInitializationInterfaceFactoryInterface")])
-        let l_game_feature_factory = jr.call_static("GameFeatureFactory", "getInstance_0", [])
-        let l_changed_game_feature_listener = jr.call_static("ChangedGameFeatureListener", "getInstance_0", [])
-        case jr.truth(jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_game_feature_factory, "SOUND")])) {
-            True -> {
-            let l_features = jr.call_static("Features", "getInstance_0", [])
-            jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Sound Changing To: ")]), "appendboolean_1", [jr.call(l_features, "isFeature_1", [jr.get_field(l_game_feature_factory, "SOUND")])]), "toString_0", []), this, jr.JStr("initConfigurable")])
-            jr.call(this, "mediaInit_0", [])
-            jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_game_feature_factory, "SOUND")])
+        jr.monitor(jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject"), fn() {
+            let l_progress_canvas = jr.call_static("ProgressCanvasFactory", "getInstance_0", [])
+            jr.call(l_progress_canvas, "addNormalPortion_2", [jr.JInt(50), jr.JStr("Setting Configurables")])
+            jr.call(jr.call_static("GameInitializationUtil", "getInstance_0", []), "initGame_3", [l_abe_client_information, this, jr.get_field(this, "gameInitializationInterfaceFactoryInterface")])
+            let l_game_feature_factory = jr.call_static("GameFeatureFactory", "getInstance_0", [])
+            let l_changed_game_feature_listener = jr.call_static("ChangedGameFeatureListener", "getInstance_0", [])
+            case jr.truth(jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_game_feature_factory, "SOUND")])) {
+                True -> {
+                let l_features = jr.call_static("Features", "getInstance_0", [])
+                jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "logUtil"), "putF_3", [jr.call(jr.call(jr.call(jr.new("StringMaker", []), "append_1", [jr.JStr("Sound Changing To: ")]), "appendboolean_1", [jr.call(l_features, "isFeature_1", [jr.get_field(l_game_feature_factory, "SOUND")])]), "toString_0", []), this, jr.JStr("initConfigurable")])
+                jr.call(this, "mediaInit_0", [])
+                jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_game_feature_factory, "SOUND")])
+                Nil
+            }
+                False -> Nil
+            }
+            let l_sensor_feature_factory = jr.call_static("SensorFeatureFactory", "getInstance_0", [])
+            case jr.truth(case jr.truth(case jr.truth(jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_sensor_feature_factory, "ORIENTATION_SENSORS")])) { True -> jr.JBool(True) False -> jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_sensor_feature_factory, "NO_ORIENTATION")]) }) { True -> jr.JBool(True) False -> jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_sensor_feature_factory, "SIMULATED_ORIENTATION_SENSORS")]) }) {
+                True -> {
+                jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_sensor_feature_factory, "NO_ORIENTATION")])
+                jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_sensor_feature_factory, "ORIENTATION_SENSORS")])
+                jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_sensor_feature_factory, "SIMULATED_ORIENTATION_SENSORS")])
+                Nil
+            }
+                False -> Nil
+            }
+            let l_resource_loading_level_factory = jr.call_static("ResourceLoadingLevelFactory", "getInstance_0", [])
+            jr.call(this, "loadResourceLoadingLevel_1", [jr.get_field(l_resource_loading_level_factory, "LOAD_GAME")])
             Nil
-        }
-            False -> Nil
-        }
-        let l_sensor_feature_factory = jr.call_static("SensorFeatureFactory", "getInstance_0", [])
-        case jr.truth(case jr.truth(case jr.truth(jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_sensor_feature_factory, "ORIENTATION_SENSORS")])) { True -> jr.JBool(True) False -> jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_sensor_feature_factory, "NO_ORIENTATION")]) }) { True -> jr.JBool(True) False -> jr.call(l_changed_game_feature_listener, "isChangedFeature_1", [jr.get_field(l_sensor_feature_factory, "SIMULATED_ORIENTATION_SENSORS")]) }) {
-            True -> {
-            jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_sensor_feature_factory, "NO_ORIENTATION")])
-            jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_sensor_feature_factory, "ORIENTATION_SENSORS")])
-            jr.call(l_changed_game_feature_listener, "remove_1", [jr.get_field(l_sensor_feature_factory, "SIMULATED_ORIENTATION_SENSORS")])
-            Nil
-        }
-            False -> Nil
-        }
-        let l_resource_loading_level_factory = jr.call_static("ResourceLoadingLevelFactory", "getInstance_0", [])
-        jr.call(this, "loadResourceLoadingLevel_1", [jr.get_field(l_resource_loading_level_factory, "LOAD_GAME")])
+        })
     jr.JNull
 }
 
@@ -697,12 +715,21 @@ fn c1_m118__setlayermanager(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m119__isgameover(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.get_field(this, "gameOver")
+    jr.method(fn() {
+            jr.monitor(jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject"), fn() {
+            jr.ret(jr.get_field(this, "gameOver"))
+            Nil
+        })
+        jr.JNull
+    })
 }
 
 fn c1_m120__setgameover(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_over] = jargs
-        jr.set_field(this, "gameOver", l_game_over)
+        jr.monitor(jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject"), fn() {
+            jr.set_field(this, "gameOver", l_game_over)
+            Nil
+        })
     jr.JNull
 }
 
@@ -1157,10 +1184,10 @@ fn c1_m169__processgame(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m170__notifydonepainting(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
-            jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "threadObjectUtil"), "notifyObject_1", [this])
+        jr.monitor(jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject"), fn() {
+            jr.call(jr.get_inherited(this, "AllBinaryGameCanvas", "threadObjectUtil"), "notifyObject_1", [jr.get_inherited(this, "AllBinaryGameCanvas", "lockObject")])
             Nil
-        }
+        })
     jr.JNull
 }
 

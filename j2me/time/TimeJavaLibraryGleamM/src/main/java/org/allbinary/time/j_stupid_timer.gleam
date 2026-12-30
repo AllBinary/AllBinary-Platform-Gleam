@@ -42,10 +42,10 @@ fn c1_m6__visit(this: jr.V, jargs: List(jr.V)) -> jr.V {
                 False -> Nil
             }
             jr.incr(fn() { jr.get(l_index) }, fn(jv) { jr.set(l_index, jv) }, 1, True)
-            {
+            jr.monitor(this, fn() {
                 jr.call(jr.get_field(this, "threadObjectUtil"), "waitObjectFor_2", [this, jr.JInt(1800)])
                 Nil
-            }
+            })
             case jr.truth(jr.call(l_time_delay_helper, "isTimeTNT_0", [])) {
                 True -> {
                 jr.set(l_took_too_long, jr.JBool(True))
@@ -70,10 +70,10 @@ fn c1_m6__visit(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m7__stopwaiting(this: jr.V, jargs: List(jr.V)) -> jr.V {
-        {
+        jr.monitor(this, fn() {
             jr.call(jr.get_field(this, "threadObjectUtil"), "notifyObject_1", [this])
             Nil
-        }
+        })
     jr.JNull
 }
 

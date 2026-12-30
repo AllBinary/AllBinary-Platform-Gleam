@@ -23,11 +23,17 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 
 fn c1_m4__ondowngamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
+        jr.monitor(jr.get_inherited(this, "NoPlayerGameInput", "lockObject"), fn() {
+            Nil
+        })
     jr.JNull
 }
 
 fn c1_m5__onupgamekeyevent(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_game_key_event] = jargs
+        jr.monitor(jr.get_inherited(this, "NoPlayerGameInput", "lockObject"), fn() {
+            Nil
+        })
     jr.JNull
 }
 

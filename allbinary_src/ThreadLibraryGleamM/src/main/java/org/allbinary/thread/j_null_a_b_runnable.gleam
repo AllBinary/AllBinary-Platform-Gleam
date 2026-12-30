@@ -22,7 +22,13 @@ fn c1_m2__getinstance(this: jr.V, jargs: List(jr.V)) -> jr.V {
 }
 
 fn c1_m3__isrunning(this: jr.V, jargs: List(jr.V)) -> jr.V {
-    jr.JBool(False)
+    jr.method(fn() {
+            jr.monitor(jr.get_inherited(this, "NullABRunnable", "lockObject"), fn() {
+            jr.ret(jr.JBool(False))
+            Nil
+        })
+        jr.JNull
+    })
 }
 
 fn c1_jinit(this: jr.V, jargs: List(jr.V)) -> jr.V {

@@ -9,6 +9,7 @@ pub fn jclasses() -> List(jr.Class) {
 // class AppUrlGlobals
 
 fn c1_jfields(this: jr.V) -> jr.V {
+    jr.set_field(this, "lockObject", jr.new("SynchObject", []))
     jr.set_field(this, "path", jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING"))
     jr.JNull
 }
@@ -18,32 +19,35 @@ fn c1_jclinit(this: jr.V) -> jr.V {
     jr.JNull
 }
 
-fn c1_m3__istestingmode(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m4__istestingmode(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.JBool(False)
 }
 
-fn c1_m4__getwebapppath(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m5__getwebapppath(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_field(this, "path")
 }
 
-fn c1_m5__setwebapppath(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m6__setwebapppath(this: jr.V, jargs: List(jr.V)) -> jr.V {
     let assert [l_path] = jargs
-        jr.set_field(this, "path", l_path)
-        case jr.truth(jr.not(case jr.truth(jr.call(jr.get_field(this, "path"), "endsWith_1", [jr.JStr("\\")])) { True -> jr.JBool(True) False -> jr.call(jr.get_field(this, "path"), "endsWith_1", [jr.JStr("/")]) })) {
-            True -> {
-            jr.set_field(this, "path", jr.concat(jr.get_field(this, "path"), jr.JStr("\\")))
+        jr.monitor(jr.get_field(this, "lockObject"), fn() {
+            jr.set_field(this, "path", l_path)
+            case jr.truth(jr.not(case jr.truth(jr.call(jr.get_field(this, "path"), "endsWith_1", [jr.JStr("\\")])) { True -> jr.JBool(True) False -> jr.call(jr.get_field(this, "path"), "endsWith_1", [jr.JStr("/")]) })) {
+                True -> {
+                jr.set_field(this, "path", jr.concat(jr.get_field(this, "path"), jr.JStr("\\")))
+                Nil
+            }
+                False -> Nil
+            }
             Nil
-        }
-            False -> Nil
-        }
+        })
     jr.JNull
 }
 
-fn c1_m6__gettesthtmlpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m7__gettesthtmlpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_field(jr.call_static("StringUtil", "getInstance_0", []), "EMPTY_STRING")
 }
 
-fn c1_m7__getmainpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
+fn c1_m8__getmainpath(this: jr.V, jargs: List(jr.V)) -> jr.V {
     jr.get_field(this, "path")
 }
 
@@ -60,14 +64,14 @@ fn c1_class() -> jr.Class {
         "UrlGlobalsInterface",
         [],
         False,
-        [#("path", jr.JNull)],
+        [#("lockObject", jr.JNull), #("path", jr.JNull)],
         [#("NULL_APP_URL_GLOBALS", jr.JNull)],
         [
-            jr.Method("isTestingMode_0", [], False, c1_m3__istestingmode), 
-            jr.Method("getWebappPath_0", [], False, c1_m4__getwebapppath), 
-            jr.Method("setWebappPath_1", ["String"], False, c1_m5__setwebapppath), 
-            jr.Method("getTestHtmlPath_0", [], False, c1_m6__gettesthtmlpath), 
-            jr.Method("getMainPath_0", [], False, c1_m7__getmainpath), 
+            jr.Method("isTestingMode_0", [], False, c1_m4__istestingmode), 
+            jr.Method("getWebappPath_0", [], False, c1_m5__getwebapppath), 
+            jr.Method("setWebappPath_1", ["String"], False, c1_m6__setwebapppath), 
+            jr.Method("getTestHtmlPath_0", [], False, c1_m7__gettesthtmlpath), 
+            jr.Method("getMainPath_0", [], False, c1_m8__getmainpath), 
             jr.Method("jinit_0", [], False, c1_jinit)],
         c1_jfields,
         c1_jclinit,
